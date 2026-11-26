@@ -63,7 +63,11 @@ func _use():
 			notification_context.status=group.get_string("name")
 			break
 	
-	notification_context.face=tile_info.face_info.get_face_text(0,true)
+	if tile_info.has_status(TileStatus.DICE):
+		var pips=tile_info.get_status(TileStatus.DICE).pips
+		notification_context.face="%s pip dice"%pips
+	else:
+		notification_context.face=tile_info.face_info.get_face_text(0,true)
 	
 	print("notification face: ",notification_context.face)
 	

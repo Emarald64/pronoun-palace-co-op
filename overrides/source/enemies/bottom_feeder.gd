@@ -2,7 +2,7 @@ extends "res://source/enemies/bottom_feeder.gd"
 
 
 func suck_tile(tile: Tile):
-	tile.disable_shadow()
+	tile.set_shadow_enabled(false)
 	await tile.tween_position(tile_marker.global_position, 0.35)
 
 	uneaten_tiles -= 1

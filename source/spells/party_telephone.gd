@@ -1,10 +1,5 @@
 extends CoopSpell
 
-
-#func set_status_tooltips():
-	#status_tooltips = [TileStatus.DEFAULT]
-
-
 func _use():
 	var tiles=word_builder.tiles
 	var tile_save_datas:=[]
@@ -31,4 +26,4 @@ func _use():
 	
 
 func is_usable():
-	return super.is_usable() and word_builder.can_submit() and word_builder.get_words().sub_lists.size()==1
+	return super.is_usable() and word_builder.can_submit() and word_builder.get_words().sub_lists.size()==1 and not word_builder.word_holder.tiles.is_empty()

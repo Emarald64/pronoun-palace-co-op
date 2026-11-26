@@ -1,5 +1,7 @@
 extends Main
 
+const force_candy_round=false
+
 var dead_players:Array[int]=[]
 var players_compleated_floor:Array[int]=[]
 var original_id:=0
@@ -32,7 +34,7 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	if Input.is_key_pressed(KEY_R) and candy_round:
-		revive()
+		revive(false)
 	
 	if Input.is_key_pressed(KEY_P):
 		all_players_compleated_floor.emit()
@@ -87,7 +89,7 @@ func player_death():
 	deaths+=1
 	print("I died")
 	tile_board.clear_targets()
-	if dead_players.size()+players_compleated_floor.size()+1>=Game.players.size():
+	if not force_candy_round and dead_players.size()+players_compleated_floor.size()+1>=Game.players.size():
 		# all players have either completed the floor or died
 		if players_compleated_floor.is_empty():
 			await super()
@@ -97,10 +99,11 @@ func player_death():
 		return
 	elif enemy.id==Enemies.NOBODY:
 		await super()
-	elif dead_players.size()+1<Game.players.size():
+	elif dead_players.size()+1<Game.players.size() or force_candy_round:
 		candy_round=true
 		
-		# where I'd turn the player into a ghost, IF I HAD ONE
+		# ghost aquired :D
+		make_player_ghost_after_death()
 		
 		tile_board.unlock_restock()
 		await tile_board.fill_board()
@@ -113,8 +116,15 @@ func player_death():
 		candy_round=true
 		revive()
 
+func make_player_ghost_after_death():
+	#await get_tree().create_timer(2).timeout
+	await player.stopped_flinching
+	player.sprite.show()
+	player.sprite.sprite.hide()
+	player.anim_player.play("ghost_appear")
+	player.anim_player.queue("ghost_idle")
 
-func revive():
+func revive(end_battle_:=true):
 	assert(candy_round,"tried to revive while not in candy round")
 	await CallbackManager.await_callbacks([CallbackManager.get_mod_callback_id(CoOp.CALLBACKS.REVIVE_EARLY)],null)
 	
@@ -130,16 +140,19 @@ func revive():
 	word_builder.update()
 	await player.heal(maxi(word_builder.heighest_candy_round_value,1))
 	await tile_board.reroll_board()
-	player.sprite.show()
 	is_player_turn=true
-	player.anim_player.clear_queue()
-	player.anim_player.play("idle")
+	#player.anim_player.clear_queue()
+	player.anim_player.play_backwards("ghost_appear")
+	await player.anim_player.animation_stopped
+	player.sprite.sprite.show()
+	player._play_idle()
 	await player.health_bar.appear()
 	
 	await CallbackManager.await_callbacks([CallbackManager.get_mod_callback_id(CoOp.CALLBACKS.REVIVE_LATE)],null)
 	
 	word_builder.heighest_candy_round_value=0
-	end_battle()
+	if end_battle_:
+		end_battle()
 
 
 func kill_the_player_for_real():
@@ -224,6 +237,8 @@ func load_save_data(run_save):
 
 func start_run():
 	await super()
+	player.hide_sprite_on_death=false
+	
 	var non_sync_rng=RNG.new()
 	non_sync_rng.seed=rng.game.seed^(multiplayer.get_unique_id()-1)
 	spell_select.rng.clown=load("res://mods/co-op/source/f#ed_up_clown_rng.gd").new()

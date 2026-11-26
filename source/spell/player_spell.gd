@@ -77,6 +77,6 @@ func _on_player_selection_started():
 	if spell.is_active():
 		if not main.spell_banner.is_active():
 			if old_spell:
-				main.spell_banner.slide_in(old_spell)
+				main.spell_banner.show_standard_banner(old_spell)
 			else:
-				main.spell_banner.slide_in(spell)
+				main.spell_banner.show_standard_banner(spell)

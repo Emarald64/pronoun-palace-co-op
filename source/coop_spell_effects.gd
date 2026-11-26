@@ -71,6 +71,7 @@ func recive_word(tiles:Array,word:String)->void:
 	await phone_board.slide_in()
 	await phone_board.wait_for_idle()
 	phone_board.finish_animating()
+	phone_board.ghost_mode=tile_board.ghost_mode
 	in_coop_spell_animation=false
 
 @rpc("any_peer")

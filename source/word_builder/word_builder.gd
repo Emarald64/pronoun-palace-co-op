@@ -73,7 +73,7 @@ func get_peer_priority(peer_id:int)->int:
 	return priority
 
 func send_attack_and_wait()->void:
-	peer_submitted_word.rpc(get_attack_value(),defense,is_submitting,player.health,words_list.words,bruise)
+	peer_submitted_word.rpc(get_attack_value(),defense,is_submitting,player.health,get_words().words,bruise)
 	var enemy=main.enemy
 	if (submitted_count+main.dead_players.size())<len(Game.players)-1:
 		#var verses_label=$"../VersusLabel"
@@ -182,7 +182,7 @@ func get_attack_value()->int:
 @rpc("any_peer")
 func resend_submitted():
 	if waiting_for_peers_to_submit:
-		peer_submitted_word.rpc_id(multiplayer.get_remote_sender_id(),get_attack_value(),defense,can_submit(),player.health,words_list.words,bruise)
+		peer_submitted_word.rpc_id(multiplayer.get_remote_sender_id(),get_attack_value(),defense,can_submit(),player.health,get_words().words,bruise)
 	else:
 		peer_stats_updated.rpc_id(multiplayer.get_remote_sender_id(),get_attack_value(),defense+player.defense,can_submit(),false,player.health,bruise)
 
@@ -260,7 +260,7 @@ func update_stats() -> void :
 			current_candy_round_value/=2
 		if current_candy_round_value>heighest_candy_round_value and can_submit():
 			heighest_candy_round_value=current_candy_round_value
-			heighest_cany_round_tiles=tiles.filter(func (tile:Tile)->bool:return TileStatus.CANDY in tile.statuses)
+			heighest_cany_round_tiles=tiles.filter(func (tile:Tile)->bool:return tile.has_status(TileStatus.CANDY))
 	else:
 		peer_stats_updated.rpc(get_attack_value(),defense,can_submit(),false,player.health,bruise)
 		main.peers_ui.update_total_damage_counter(get_attack_value())

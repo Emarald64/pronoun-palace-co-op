@@ -9,29 +9,11 @@ func _ready():
 	)
 
 
-func display_intent():
-	var damage = get_attack_damage()
-	if preparing_turn:
-		damage = sprite.get_live_npcs(true).size()
-		if damage == 0:
-			return
-
-	add_intent(get_intent(), {
-		damage = damage, 
-		original_damage = moves.pathfind.damage, 
-		reduce_by = 1, 
-		per_health = moves.pathfind.npc_health*(Game.players.size()-main.dead_players.size())
-	})
-
-func get_damage_taken():
-	var taken = damage_taken
-	if main.is_player_turn or word_builder.waiting_for_peers_to_submit:
-		taken += word_builder.damage
-	for attack in word_builder.peer_attacks.values():
-		taken+=attack.damage
-	
-	return taken
-
-
-func get_damage_penalty():
-	return max(0, get_damage_taken() / (moves.pathfind.npc_health*maxi(1,Game.players.size()-main.dead_players.size())))
+func get_concentration_penalty(reduced_per_health: int, damage: int = get_incoming_damage()) -> int:
+	return super(
+		reduced_per_health*(Game.players.size()-main.dead_players.size()),
+		damage+word_builder.peer_attacks.values().reduce(
+			func (acc:int,peer_attack_info)->int:
+				return peer_attack_info.damage+acc,
+			0)
+		)

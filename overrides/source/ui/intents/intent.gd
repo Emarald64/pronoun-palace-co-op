@@ -39,6 +39,13 @@ func update_sprite():
 					sprite.frame = StatusIntentFrame[status]
 					break
 
+func update_label():
+	label.text = get_label()
+	if intent is int and intent == Intent.RAD and Game.balance.rad_count > 1:
+		label_offset.position = Vector2(4, 0)
+	else:
+		label_offset.position = Vector2(0, 0)
+
 func matches(other_intent, other_context):
 	if typeof(other_intent)!=typeof(intent):
 		return false

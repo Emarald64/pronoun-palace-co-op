@@ -553,7 +553,7 @@ func _on_word_submitted(words: WordList, _damage: int, _ending_turn: bool) -> vo
 		echo_tiles=last_move_tiles
 		last_move_tiles=[]
 		tile_copies=[]
-		for tile in word_builder.tiles:
+		for tile in word_builder.get_all_tiles():
 			var save_data=tile.get_save_data()
 			last_move_tiles.append(save_data)
 			var tile_copy=tile_board.create_tile()
@@ -567,7 +567,7 @@ func _on_word_submitted(words: WordList, _damage: int, _ending_turn: bool) -> vo
 			tile_copy.create_tween().set_ease(Tween.EASE_IN_OUT).tween_property(tile_copy,"position",tile_copy.position+Vector2(0,30),.5)
 	elif next_move == "solo_echo":
 		echo_tiles=last_move_tiles
-		last_move_tiles=word_builder.tiles.map(func (tile:Tile):return tile.get_save_data())
+		last_move_tiles=word_builder.get_all_tiles().map(func (tile:Tile):return tile.get_save_data())
 
 @rpc("any_peer")
 func recive_phone_a_friend_data(tiles:Array):
@@ -719,7 +719,7 @@ func get_multitude_damage_taken():
 	return taken
 
 func get_multitude_attack_damage():
-	return max(0, moves.solo_concentration.damage - get_multitude_damage_taken()/(moves.solo_concentration.reduce_by_per_player*(Game.players.size()-main.dead_players.size())))
+	return maxi(0, moves.solo_concentration.damage - get_multitude_damage_taken()/(moves.solo_concentration.reduce_by_per_player*(Game.players.size()-main.dead_players.size())))
 
 func solo_concentration():
 	if Game.players.size()<=main.dead_players.size()+1:
