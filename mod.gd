@@ -173,14 +173,14 @@ const BUGS=[
 	#76561198041843538,#Ciirulean
 	76561198172774482,#DeadInfinity
 	#76561198273453230,#RENREN
-	76561198150996567,#Finley
-	76561198025169706,#SeaCharmeleon
-	76561198796950574,#Pearl
+	#76561198150996567,#Finley
+	#76561198025169706,#SeaCharmeleon
+	#76561198796950574,#Pearl
 ]
 
 const CUSTOM_CHARACTER_ICONS:Dictionary[int,Texture2D]={
 	76561198041843538:preload("res://mods/co-op/arte/ui/player_icons/cadence.png"),#Ciirulean
-	76561198172774482:preload("res://mods/co-op/arte/ui/player_icons/hazel.png"),#DeadInfinity
+	76561198172774482:preload("res://mods/co-op/arte/ui/player_icons/hazel.tres"),#DeadInfinity
 	76561198273453230:preload("res://mods/co-op/arte/ui/player_icons/renren.png"),#RENREN
 	76561198984198927:preload("res://mods/co-op/arte/ui/player_icons/xander.png"),#Xanderath
 	76561198057895955:preload("res://mods/co-op/arte/ui/player_icons/starblock.png"),#Starblock
@@ -352,17 +352,17 @@ func load_options_save_data(data: Dictionary) -> void:
 
 
 static func is_bug(peer_id:int)->bool:
-	return Game.players[peer_id].steam_id in BUGS and not Game.players[peer_id].dont_bug_me
+	return Game.players[peer_id]==Globals.CHARACTERS.CRYPTOLOGIST or (Game.players[peer_id].steam_id in BUGS and not Game.players[peer_id].dont_bug_me)
 
 
 static func get_character_icon(peer_id:int,use_steam_avatar:=false)->Texture2D:
 	var steam_id=Game.players[peer_id].steam_id
 	if steam_id in CUSTOM_CHARACTER_ICONS and not Game.players[peer_id].dont_bug_me:
 		return CUSTOM_CHARACTER_ICONS[steam_id]
-	elif steam_id in BUGS and not Game.players[peer_id].dont_bug_me:
-		return load("res://mods/co-op/arte/ui/bug.png")
+	#elif steam_id in BUGS and not Game.players[peer_id].dont_bug_me:
+		#return load("res://mods/co-op/arte/ui/bug.png")
 	else:
-		if use_steam_avatar and steam_id>0:
+		if use_steam_avatar and steam_id != 0:
 			#set steam avatar
 			var steam_avatar=await Bridge.get_avatar(steam_id)
 			if steam_avatar.get_size()!=Vector2.ZERO:

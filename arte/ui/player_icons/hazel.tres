@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dmu2bhi2gdjr8"]
+
+[ext_resource type="Texture2D" uid="uid://i7gug4rimjhl" path="res://arte/ui/enemy_icons.png" id="1_674qm"]
+
+[resource]
+atlas = ExtResource("1_674qm")
+region = Rect2(375, 1, 32, 32)
