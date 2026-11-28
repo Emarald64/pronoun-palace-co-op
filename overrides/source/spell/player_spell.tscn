@@ -6,4 +6,7 @@
 [node name="PlayerSpell" unique_id=1782343782 instance=ExtResource("1_iav6w")]
 script = ExtResource("2_ysagc")
 
+[node name="ImaginaryRevealTimer" type="Timer" parent="." index="2" unique_id=27146276]
+one_shot = true
+
 [editable path="SpellPaper"]
