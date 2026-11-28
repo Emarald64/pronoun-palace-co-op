@@ -1,6 +1,6 @@
 extends Main
 
-const force_candy_round=false
+const force_candy_round=true
 
 var dead_players:Array[int]=[]
 var players_compleated_floor:Array[int]=[]
@@ -34,7 +34,7 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	if Input.is_key_pressed(KEY_R) and candy_round:
-		revive(false)
+		revive(true,false)
 	
 	if Input.is_key_pressed(KEY_P):
 		all_players_compleated_floor.emit()
@@ -94,8 +94,7 @@ func player_death():
 		if players_compleated_floor.is_empty():
 			await super()
 		else:
-			candy_round=true
-			revive()
+			instant_death_revive()
 		return
 	elif enemy.id==Enemies.NOBODY:
 		await super()
@@ -113,18 +112,23 @@ func player_death():
 			await Game.timeout(0.1)
 		start_player_action()
 	else:
-		candy_round=true
-		revive()
+		instant_death_revive()
+
+func instant_death_revive():
+	candy_round=true
+	player.sprite.show()
+	revive(false)
 
 func make_player_ghost_after_death():
 	#await get_tree().create_timer(2).timeout
 	await player.stopped_flinching
+	AudioManager.play_sound(Sounds.CHIMERA.GHOST)
 	player.sprite.show()
 	player.sprite.sprite.hide()
 	player.anim_player.play("ghost_appear")
 	player.anim_player.queue("ghost_idle")
 
-func revive(end_battle_:=true):
+func revive(unghost:=true,end_battle_:=true):
 	assert(candy_round,"tried to revive while not in candy round")
 	await CallbackManager.await_callbacks([CallbackManager.get_mod_callback_id(CoOp.CALLBACKS.REVIVE_EARLY)],null)
 	
@@ -138,14 +142,30 @@ func revive(end_battle_:=true):
 	await word_builder.intent_container.clear_intents()
 	word_builder.submitted_count=0
 	word_builder.update()
-	await player.heal(maxi(word_builder.heighest_candy_round_value,1))
 	await tile_board.reroll_board()
 	is_player_turn=true
 	#player.anim_player.clear_queue()
-	player.anim_player.play_backwards("ghost_appear")
-	await player.anim_player.animation_stopped
+	if unghost:
+		player.anim_player.play_backwards("ghost_appear")
+		await player.anim_player.animation_stopped
+		AudioManager.play_sound(Sounds.CHIMERA.GHOST)
+		
+		player.sprite.blood_explode_poof(Globals.COLORS.ASH)
+		
+		## create reverced poof cloud
+		#var poof_cloud:AnimatedSprite2D=player.BigPoofcloud.instantiate()
+		#poof_cloud.set_script(null)
+		#add_child(poof_cloud)
+		#var center=Util.get_collision_object_rect(player.sprite.bleed_area).get_center()
+		#player.sprite.spawn_big_blood_explosion(Globals.COLORS.ASH,center)
+		#poof_cloud.modulate=Globals.COLORS.ASH
+		#poof_cloud.play_backwards("default")
+		await get_tree().create_timer(.5).timeout
+		#poof_cloud.animation_looped.connect(poof_cloud.queue_free)
+	
 	player.sprite.sprite.show()
 	player._play_idle()
+	player.heal(maxi(word_builder.heighest_candy_round_value,1))
 	await player.health_bar.appear()
 	
 	await CallbackManager.await_callbacks([CallbackManager.get_mod_callback_id(CoOp.CALLBACKS.REVIVE_LATE)],null)
@@ -204,24 +224,10 @@ func increment_floor():
 	print("incrementing floor")
 	await super()
 
-#func spawn_enemy(enemy_name):
-	#if enemy_name==Enemies.NOBODY:
-		#var enemy_scene=load("res://mods/co-op/source/enemies/nobody_coop.tscn")
-		#enemy = enemy_scene.instantiate()
-#
-		#Game.enemy = enemy
-		#last_enemy_id = enemy.id
-#
-		#enemy.action_finished.connect(_on_enemy_action_finished)
-		#enemy_marker.add_child(enemy)
-		#enemy_info_bar.set_battle_unit(enemy)
-		#enemy.set_intent_container( %EnemyIntentContainer)
-	#else:
-		#super(enemy_name)
-
 
 func is_game_actionable(include_spell_select: = false, include_summary_continue: = false, include_tutorial: = false):
 	return (not coop_spell_effects.in_coop_spell_animation or not include_spell_select) and super(include_spell_select,include_summary_continue,include_tutorial)
+
 
 func load_save_data(run_save):
 	super(run_save)
