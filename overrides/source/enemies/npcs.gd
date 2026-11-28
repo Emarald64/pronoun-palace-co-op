@@ -11,7 +11,7 @@ func _ready():
 
 func get_concentration_penalty(reduced_per_health: int, damage: int = get_incoming_damage()) -> int:
 	return super(
-		reduced_per_health*(Game.players.size()-main.dead_players.size()),
+		reduced_per_health*maxi(1,Game.players.size()-main.dead_players.size()),
 		damage+word_builder.peer_attacks.values().reduce(
 			func (acc:int,peer_attack_info)->int:
 				return peer_attack_info.damage+acc,

@@ -1,6 +1,6 @@
 extends Main
 
-const force_candy_round=true
+const force_candy_round=false
 
 var dead_players:Array[int]=[]
 var players_compleated_floor:Array[int]=[]
@@ -41,8 +41,9 @@ func _process(_delta: float) -> void:
 
 func start_battle(skipping_transition = false):
 	super(skipping_transition)
-	enemy.max_health*=Game.players.size()
-	enemy.health=enemy.max_health
+	if enemy.id != Enemies.BIG_SISTER:
+		enemy.max_health*=Game.players.size()
+		enemy.health=enemy.max_health
 
 func _on_peer_disconnected(id:int):
 	print(id," disconnected")

@@ -27,9 +27,6 @@ script = ExtResource("3_hfx5h")
 [node name="WordBuilder" parent="GameUILayer" parent_id_path=PackedInt32Array(1903357470) index="4" unique_id=952275895]
 script = ExtResource("2_rhwav")
 
-[node name="EnemyIntentContainer" parent="GameUILayer" parent_id_path=PackedInt32Array(1903357470) index="7" unique_id=112413146]
-realign_with_word_length = false
-
 [node name="PeersUI" parent="GameUILayer" parent_id_path=PackedInt32Array(1903357470) index="16" unique_id=925131084 instance=ExtResource("5_2w87v")]
 unique_name_in_owner = true
 
@@ -48,15 +45,6 @@ grow_vertical = 1
 [node name="GameTooltips" parent="HUDLayer" parent_id_path=PackedInt32Array(1601018930) index="4" unique_id=530533761]
 mouse_filter = 2
 
-[node name="Label" parent="MenuLayer/PauseMenu/ResumeButton/HoverOffset/Panel/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(87354898, 210692313) index="0" unique_id=244723960]
-theme_override_font_sizes/font_size = 7
-text = "menu/pause/resume"
-
-[node name="ActionGlyph" parent="MenuLayer/PauseMenu/ResumeButton/HoverOffset/Panel" parent_id_path=PackedInt32Array(87354898, 1166464853) index="4" unique_id=1185166845]
-offset_left = -5.0
-offset_right = 11.0
-action = &"menu_back"
-
 [node name="FixDesync" parent="MenuLayer/PauseMenu" parent_id_path=PackedInt32Array(574455430) index="1" unique_id=159128984 groups=["multipanel_position_exclude"] instance=ExtResource("8_2w87v")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -73,4 +61,3 @@ script = ExtResource("9_o8jme")
 [connection signal="pressed" from="MenuLayer/PauseMenu/FixDesync" to="." method="fix_desyncs"]
 
 [editable path="GameUILayer/TileBoard"]
-[editable path="MenuLayer/PauseMenu/ResumeButton"]
