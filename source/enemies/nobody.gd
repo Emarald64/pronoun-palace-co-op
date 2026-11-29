@@ -22,7 +22,7 @@ signal recived_spell_data
 signal recived_swap_info
 
 # for solo attacks
-var echo_tiles:=[]
+#var echo_tiles:=[]
 var given_word:String
 
 func _init():
@@ -269,7 +269,7 @@ func display_intent():
 			if tile_board.num_columns!=4:
 				add_intent(Intent.SHRINK_BOARD, {size_x = 4, size_y = 4})
 		"solo_echo":
-			add_intent(CoOp.INTENTS.ECHO,{first_time=echo_tiles.is_empty()})
+			add_intent(CoOp.INTENTS.ECHO,{first_time=recived_phone_a_friend_data.is_empty()})
 			#add_intent("echo_cursed", {count=moves.solo_echo.cursed,status=TileStatus.CURSED})
 			add_intent(Intent.APPLY_STATUS, {
 				name_override=CoOp.INTENTS.ECHO_CURSED,
@@ -362,7 +362,7 @@ func swap_big():
 			tile_board.insert_tile(new_tiles[coord],coord+Vector2i(0,-2),false)
 		
 		
-		await tile_board.set_size(5, 4,3,0,false,0,TileBoard.ExpandMode.BOTTOM_LEFT)
+		await tile_board.set_size(5, 4,null,null,false,0,TileBoard.ExpandMode.BOTTOM_LEFT)
 		
 		#tile_board.prepare_to_animate()
 		#var tween=create_tween().set_trans(Tween.TRANS_QUART)
@@ -439,8 +439,8 @@ func swap_small():
 	else:
 		hit_player(moves.swap.first_damage)
 	
-	# 1 free defense tile
 	dooming_rows.clear()
+	# 1 free defense tile
 	tile_board.top_up_bag(TileType.DEFENSE, 1)
 	
 	#tile_board.settle_board(true)
@@ -550,10 +550,10 @@ func add_recived_spell(attack:=true):
 func _on_word_submitted(words: WordList, _damage: int, _ending_turn: bool) -> void:
 	super(words,_damage,_ending_turn)
 	if next_move=="phone_a_friend_send":
-		echo_tiles=last_move_tiles
+		#echo_tiles=last_move_tiles
 		last_move_tiles=[]
 		tile_copies=[]
-		for tile in word_builder.get_all_tiles():
+		for tile in word_builder.word_holder.tiles:
 			var save_data=tile.get_save_data()
 			last_move_tiles.append(save_data)
 			var tile_copy=tile_board.create_tile()
@@ -566,8 +566,8 @@ func _on_word_submitted(words: WordList, _damage: int, _ending_turn: bool) -> vo
 		for tile_copy in tile_copies:
 			tile_copy.create_tween().set_ease(Tween.EASE_IN_OUT).tween_property(tile_copy,"position",tile_copy.position+Vector2(0,30),.5)
 	elif next_move == "solo_echo":
-		echo_tiles=last_move_tiles
-		last_move_tiles=word_builder.get_all_tiles().map(func (tile:Tile):return tile.get_save_data())
+		#echo_tiles=last_move_tiles
+		recived_phone_a_friend_data=word_builder.word_holder.tiles.map(func (tile:Tile):return tile.get_save_data())
 
 @rpc("any_peer")
 func recive_phone_a_friend_data(tiles:Array):
@@ -599,9 +599,9 @@ func phone_a_friend_send():
 			await Game.timeout(.1)
 	await wait_for_idle()
 
-func phone_a_friend_recive():
+func phone_a_friend_recive(echo:=false):
 	dooming_rows.clear()
-	if recived_phone_a_friend_data.is_empty():
+	if not echo and recived_phone_a_friend_data.is_empty():
 		get_tree().create_timer(10).timeout.connect(recived_swap_info.emit)
 		await recived_swap_info
 	if recived_phone_a_friend_data.is_empty():
@@ -611,14 +611,19 @@ func phone_a_friend_recive():
 				faces=[letter],
 				type=tile_board.pop_from_bag()
 			})
-	var cursed_tiles=recived_phone_a_friend_data.duplicate()
+	var recived_tile_info:Array = recived_phone_a_friend_data.map(
+		func (recieved_tile_data:Dictionary)->TileInfo:
+			InputSanity.preprocess_tile_data(recieved_tile_data)
+			var tile_info:=TileInfo.from_save(recieved_tile_data)
+			InputSanity.process_tile_info(tile_info)
+			return tile_info
+			)
+	var cursed_tiles = recived_tile_info.filter(func (tile_info:TileInfo)->bool:
+		return tile_info.has_status(TileStatus.DEFAULT)
+		)
 	rng.move.shuffle(cursed_tiles)
-	order_tile_data(cursed_tiles)
-	for tile_data in cursed_tiles.slice(0,moves.phone_a_friend_recive.cursed_num):
-		if "statuses" in tile_data:
-			tile_data.statuses.append(TileStatus.CURSED)
-		else:
-			tile_data.statuses=[TileStatus.CURSED]
+	for tile_data:TileInfo in cursed_tiles.slice(0,moves.phone_a_friend_recive.cursed_num):
+		tile_data.add_status(TileStatus.CURSED)
 	
 	#hit_player(moves.phone_a_friend_recive.damage)
 	AudioManager.play_sound(Sounds.PROLE_SERVICE.RING)
@@ -630,10 +635,8 @@ func phone_a_friend_recive():
 		var cord=Vector2i(i%width,height-(i/width)-1)
 		var tile=tile_board.create_tile()
 		main.add_child(tile)
-		var tile_data=recived_phone_a_friend_data[i]
-		InputSanity.preprocess_tile_data(tile_data)
-		tile.load_save_data(tile_data)
-		InputSanity.process_spell_data(tile.tile_info)
+		var tile_info=recived_tile_info[i]
+		tile.set_tile_info(tile_info)
 		#if tile in cursed_tiles:
 			#tile.add_status(Globals.TileStatus.CURSED)
 		tile.launch(PHONE_POS,tile_board.get_coord_position(cord),randf_range(80,100),cord)
@@ -645,22 +648,6 @@ func phone_a_friend_recive():
 	await Game.tile_board.settle_board()
 	await Game.tile_board.fill_board()
 	await wait_for_idle()
-
-static func order_tile_data(tile_datas:Array)->Array:
-	tile_datas=tile_datas.filter(func (tile_data:Dictionary)->bool:
-		if not "statuses" in tile_data:
-			return false
-		
-		for status_id in tile_data.statuses:
-			if status_id in EFFECT_PRIORITY.STATUS_ONLY[-1]:
-				return false
-		return true
-	)
-	
-	tile_datas.sort_custom(func (a,b)->bool:
-		return get_effect_priority(a.get("statuses",[]))>get_effect_priority(b.get("statuses",[]))
-	)
-	return tile_datas
 
 static func get_effect_priority(tile_effects,priority_list: Array=EFFECT_PRIORITY.STATUS_ONLY) -> int:
 	if tile_effects==null:
@@ -744,44 +731,7 @@ func solo_concentration():
 
 func solo_echo():
 	#echo
-	dooming_rows.clear()
-	if echo_tiles.is_empty():
-		given_word=WordUtility.dictionary.pick_random_flag_word(WordDictionary.WordFlags.COMMON, 6, rng.move)
-		for letter in given_word:
-			echo_tiles.append({
-				faces=[letter],
-				type=tile_board.pop_from_bag()
-			})
-	var cursed_tiles=echo_tiles.duplicate()
-	rng.move.shuffle(cursed_tiles)
-	order_tile_data(cursed_tiles)
-	for tile_data in cursed_tiles.slice(0,moves.solo_echo.cursed_num):
-		if "statuses" in tile_data:
-			tile_data.statuses.append(TileStatus.CURSED)
-		else:
-			tile_data.statuses=[TileStatus.CURSED]
-	
-	AudioManager.play_sound(Sounds.PROLE_SERVICE.RING)
-	await Game.timeout(1.2)
-	await animate_attack()
-	await reset_board()
-	if not echo_tiles.is_empty():
-		var width=tile_board.num_columns
-		var height=tile_board.num_rows
-		for i in mini(echo_tiles.size(),width*height):
-			var cord=Vector2i(i%width,height-(i/width)-1)
-			var tile=tile_board.create_tile()
-			main.add_child(tile)
-			tile.load_save_data(echo_tiles[i])
-			tile.launch(PHONE_POS,tile_board.get_coord_position(cord),randf_range(80,100),cord)
-			tile.impacted.connect(_on_projectile_impacted)
-			tile.impacted.connect(AudioManager.play_sound.bind(Sounds.PROLE_SERVICE.TONE))
-			await Game.timeout(0.16)
-		await all_projectiles_impacted
-		await Game.tile_board.settle_board()
-	hit_player(moves.solo_echo.damage)
-	damage_taken=0
-	await wait_for_idle()
+	await phone_a_friend_recive(true)
 
 func solo_attack():
 	await animate_attack()

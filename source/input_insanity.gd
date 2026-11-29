@@ -23,6 +23,7 @@ static func is_valid_face(face:String)->bool:
 static func preprocess_tile_data(tile_data:Dictionary):
 	if "statuses" in tile_data:
 		# remove non-existant statuses
+		#tile_data.statuses.filter(func (status_id:String)->bool:return StatusRegistry.has_data(status_id))
 		for status in tile_data.statuses.keys():
 			if not StatusRegistry.has_data(status):
 				tile_data.statuses.erase(status)
