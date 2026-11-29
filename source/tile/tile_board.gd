@@ -10,7 +10,7 @@ func _ready():
 
 func _add_tile_at(column, instant = false):
 	#print("using custom add tile function")
-	var queued_tile=queue.queue[Vector2i(column,0)]
+	var queued_tile:=queue.queue[Vector2i(column,0)]
 	if main.enemy!=null and main.enemy.id==Enemies.NOBODY:
 		var tile_coord = drop_from_coords(Vector2i(column, num_rows))
 		if tile_coord.y in main.enemy.dooming_rows:
@@ -20,8 +20,9 @@ func _add_tile_at(column, instant = false):
 			if defense_tile!=(queued_tile.type==TileType.DEFENSE):
 				queued_tile.type=TileType.DEFENSE if defense_tile else TileType.DAMAGE
 			if "statuses" in queued_tile and TileStatus.CRIT in queued_tile.statuses:
-				queued_tile.statuses.erase(TileStatus.CRIT)
+				queued_tile.remove_status(TileStatus.CRIT)
 				crit_chance*=Game.player.get_crit_chance().DIVIDE_BY
+			#print("tile with face "+queued_tile.faces[0]+" in doomed row")
 	#if "faces" in queued_tile \
 	#and (queued_tile.faces.is_empty() or queued_tile.faces[0]==" ") \
 	#and ("statuses" not in queued_tile or queued_tile.statuses.any(func (status_id:String)->bool:

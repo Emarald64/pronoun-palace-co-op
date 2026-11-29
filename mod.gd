@@ -111,6 +111,19 @@ const SPELL_CATEGORIES:Dictionary[String,Array]={
 		
 		SPELLS.POSTAGE_STAMP,
 		SPELLS.BUG_SPRAY,
+		
+		#Globals.SPELLS.BUG13,
+		Globals.SPELLS.PLAYER_PIANO,
+		Globals.SPELLS.TILDE,
+		Globals.SPELLS.DIRTY_BOMB,
+		Globals.SPELLS.HEAT_SUPPRESSANTS,
+		Globals.SPELLS.TEN_HORSE_BRUSH,
+		Globals.SPELLS.ESP_BLOCKER,
+		Globals.SPELLS.NUCLEAR_FOOTBALL,
+		Globals.SPELLS.POLTEROID,
+		Globals.SPELLS.TRIALWARE,
+		Globals.SPELLS.PAIN_DISPENSER,
+		#Globals.SPELLS.WINE_GLASS,
 		#"proverbpalace:cold_case",
 		#"proverbpalace:booster_shot",
 		#"proverbpalace:discombobulator",
@@ -118,7 +131,6 @@ const SPELL_CATEGORIES:Dictionary[String,Array]={
 		#"proverbpalace:cat_tail",
 	],
 	SPELL_CATEGORY.COOP:[
-		SPELLS.PARTY_TELEPHONE,
 		SPELLS.PARTY_TELEPHONE,
 		SPELLS.POSTAGE_STAMP,
 		SPELLS.BLUE_BOX,

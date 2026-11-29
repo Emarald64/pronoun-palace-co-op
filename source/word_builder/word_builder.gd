@@ -54,7 +54,7 @@ func peer_stats_updated(peer_damage:int,peer_defense:int,valid:bool,submitted:bo
 	peer_attacks[id]=attack_info
 	
 	main.peers_ui.update_damage_indecator(id,attack_info)
-	main.peers_ui.update_total_damage_counter(get_attack_value())
+	main.peers_ui.update_total_damage_counter(get_total_damage())
 	
 	if submitted:
 		submitted_count+=1
@@ -64,12 +64,12 @@ func peer_stats_updated(peer_damage:int,peer_defense:int,valid:bool,submitted:bo
 
 func get_peer_priority(peer_id:int)->int: 
 	if peer_id not in peer_attacks:
-		return -100000000
-	var priority:int=peer_attacks[peer_id].damage*1000+peer_attacks[peer_id].defense
-	if peer_attacks[peer_id].valid:
-		priority+=1000000
+		return -200000
 	if peer_id in main.dead_players:
-		priority-=2000000
+		return -100000
+	var priority:int=peer_attacks[peer_id].damage*1000+peer_attacks[peer_id].defense
+	#if peer_attacks[peer_id].valid:
+		#priority+=1000000
 	return priority
 
 func send_attack_and_wait()->void:
@@ -118,18 +118,20 @@ func send_attack_and_wait()->void:
 				bite_healing+=enemy.moves.bite.damage-peer_attack.defense+peer_attack.bruise
 			#damage_indecators[id].hide()
 	print("attacking for ",damage," id: ",multiplayer.get_unique_id())
-	peer_attacks.clear()
 	main.peers_ui.reset_peers()
 	others_queued_words.clear()
 	submitted_count=0
-	bonus_damage=0
 	#if main.enemy.id==Enemies.NOBODY and damage>=main.enemy.health:
 		##Beat the shit out of Nobody when killing her
 		#for i in mini(8,Game.players.size()-main.dead_players.size()-1):
 			#await player.attack(enemy,damage)
 	if not is_submitting:
 		await player.attack(enemy,damage)
+		peer_attacks.clear()
+		bonus_damage=0
 	if bite_healing>0 and damage<enemy.health:
+		if enemy.id==Enemies.CHIMERA and bite_healing + enemy.health> enemy.max_health:
+			enemy.max_health=bite_healing + enemy.health
 		enemy.heal(bite_healing)
 
 func submit_word() -> void :
@@ -138,7 +140,7 @@ func submit_word() -> void :
 
 func on_player_turn_ending() -> void :
 	main.coop_spell_effects.party_telephone_word=""
-	if not main.candy_round and player.health>0:
+	if not main.candy_round:
 		await send_attack_and_wait()
 		
 		# clear out of board tiles from party phone
@@ -158,9 +160,10 @@ func confirm_word(do_end_turn: = true, do_charge_spells: = true):
 		damage=0
 	await super(do_end_turn,do_charge_spells)
 	
-	var current_encounter=main.run_stats.get_current_encounter()
-	if current_encounter!=null:
-		current_encounter.damage[-1]=last_turn_damage
+	if do_end_turn:
+		var current_encounter=main.run_stats.get_current_encounter()
+		if current_encounter!=null:
+			current_encounter.damage[-1]=last_turn_damage
 
 func player_disconnected(id:int)->void:
 	if id in peer_attacks:
@@ -258,12 +261,24 @@ func update_stats() -> void :
 		var current_candy_round_value:int=self_heal
 		if player.id==Globals.CHARACTERS.CHILD:
 			current_candy_round_value/=2
+		
 		if current_candy_round_value>heighest_candy_round_value and can_submit():
 			heighest_candy_round_value=current_candy_round_value
 			heighest_cany_round_tiles=tiles.filter(func (tile:Tile)->bool:return tile.has_status(TileStatus.CANDY))
 	else:
-		peer_stats_updated.rpc(get_attack_value(),defense,can_submit(),false,player.health,bruise)
-		main.peers_ui.update_total_damage_counter(get_attack_value())
+		if is_submitting:
+			damage=get_total_damage()
+			peer_attacks.clear()
+			bonus_damage=0
+		elif main.is_player_turn:
+			peer_stats_updated.rpc(get_attack_value(),defense,can_submit(),false,player.health,bruise)
+			main.peers_ui.update_total_damage_counter(get_total_damage())
+
+func get_total_damage()->int:
+	return peer_attacks.values().reduce(
+		func (accum:int,peer_attack)->int:
+			return accum+peer_attack.damage
+	,get_attack_value())
 
 #func clear_word(charges_spells: = true):
 	#await super(charges_spells)
@@ -271,4 +286,11 @@ func update_stats() -> void :
 
 func _on_finished_updating_stats(_words):
 	if main.candy_round:
-		add_intent(CoOp.INTENTS.CANDY_ROUND_HEALING,{heal=heighest_candy_round_value, halved=player.id==Globals.CHARACTERS.CHILD},heighest_cany_round_tiles.filter(func (tile):return is_instance_valid(tile)))
+		add_intent(
+			CoOp.INTENTS.CANDY_ROUND_HEALING,
+			{
+				heal=heighest_candy_round_value,
+				halved=player.id==Globals.CHARACTERS.CHILD
+			},
+			heighest_cany_round_tiles.filter(func (tile):return is_instance_valid(tile))
+		)

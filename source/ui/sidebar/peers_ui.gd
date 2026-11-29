@@ -59,17 +59,6 @@ func update_damage_indecator(id:int,data:Dictionary):
 		damage_indecator_holder.move_child(damage_indecator,index)
 
 func update_total_damage_counter(total_damage:int):
-	#var total_damage=damage
-	if Game.enemy!=null and Game.enemy.id==Enemies.HOUSEBROKEN and Game.enemy.passcode in Game.word_builder.get_words().words:
-		var health_scaling=Game.enemy._get_health_scaling()
-		total_damage+=health_scaling[clampi(Game.balance.enemy_health,0,health_scaling.size()-1)]
-	
-	total_damage=word_builder.peer_attacks.values().reduce(
-		func (accum:int,peer_attack)->int:
-			return accum+peer_attack.damage
-	,total_damage)
-	
-	#if total_damage>0:
 	total_attack_container.show()
 	total_attack_label.text=str(total_damage)
 

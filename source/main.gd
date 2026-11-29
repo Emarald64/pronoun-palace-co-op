@@ -13,6 +13,7 @@ signal player_died(id:int)
 #signal peer_set_spells(success:bool)
 
 var candy_round:=false
+var is_player_ghost:=false
 
 # end summary stats
 var strawman_taps:int=0
@@ -34,7 +35,7 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	if Input.is_key_pressed(KEY_R) and candy_round:
-		revive(true,false)
+		revive(false)
 	
 	if Input.is_key_pressed(KEY_P):
 		all_players_compleated_floor.emit()
@@ -96,14 +97,16 @@ func player_death():
 			await super()
 		else:
 			instant_death_revive()
-		return
 	elif enemy.id==Enemies.NOBODY:
 		await super()
 	elif dead_players.size()+1<Game.players.size() or force_candy_round:
 		candy_round=true
 		
 		# ghost aquired :D
-		make_player_ghost_after_death()
+		
+		# don't turn into a ghost if the chimera just ate it
+		if not (enemy!=null and enemy.id==Enemies.CHIMERA and enemy.last_move=="bite" and player.defense<enemy.moves.bite.damage):
+			make_player_ghost_after_death()
 		
 		tile_board.unlock_restock()
 		await tile_board.fill_board()
@@ -118,7 +121,7 @@ func player_death():
 func instant_death_revive():
 	candy_round=true
 	player.sprite.show()
-	revive(false)
+	revive()
 
 func make_player_ghost_after_death():
 	#await get_tree().create_timer(2).timeout
@@ -128,8 +131,9 @@ func make_player_ghost_after_death():
 	player.sprite.sprite.hide()
 	player.anim_player.play("ghost_appear")
 	player.anim_player.queue("ghost_idle")
+	is_player_ghost=true
 
-func revive(unghost:=true,end_battle_:=true):
+func revive(end_battle_:=true):
 	assert(candy_round,"tried to revive while not in candy round")
 	await CallbackManager.await_callbacks([CallbackManager.get_mod_callback_id(CoOp.CALLBACKS.REVIVE_EARLY)],null)
 	
@@ -146,7 +150,7 @@ func revive(unghost:=true,end_battle_:=true):
 	await tile_board.reroll_board()
 	is_player_turn=true
 	#player.anim_player.clear_queue()
-	if unghost:
+	if is_player_ghost:
 		player.anim_player.play_backwards("ghost_appear")
 		await player.anim_player.animation_stopped
 		AudioManager.play_sound(Sounds.CHIMERA.GHOST)
@@ -163,6 +167,7 @@ func revive(unghost:=true,end_battle_:=true):
 		#poof_cloud.play_backwards("default")
 		await get_tree().create_timer(.5).timeout
 		#poof_cloud.animation_looped.connect(poof_cloud.queue_free)
+		is_player_ghost=false
 	
 	player.sprite.sprite.show()
 	player._play_idle()
@@ -247,7 +252,7 @@ func start_run():
 	player.hide_sprite_on_death=false
 	
 	var non_sync_rng=RNG.new()
-	non_sync_rng.seed=rng.game.seed^(multiplayer.get_unique_id()-1)
+	non_sync_rng.seed=rng.game.randi()^(multiplayer.get_unique_id()-1)
 	spell_select.rng.clown=load("res://mods/co-op/source/f#ed_up_clown_rng.gd").new()
 	spell_select.reseed(non_sync_rng)
 	rng.spell.reseed(non_sync_rng)
