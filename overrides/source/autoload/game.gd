@@ -94,7 +94,8 @@ func merge_saves(host_save:Dictionary,local_save:Dictionary):
 			"background",
 			"enemy",
 			"showing_act_end_summary",
-			"rng"
+			"rng",
+			"act_event_index"
 		]
 		
 		if host_save.metadata.seed!=local_save.metadata.seed:
