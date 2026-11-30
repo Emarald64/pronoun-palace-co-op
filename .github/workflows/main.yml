@@ -1,5 +1,5 @@
 name: "Pack Mod"
-on: workflow_dispatch
+on: push
 
 env:
   GODOT_VERSION: 4.7.2
