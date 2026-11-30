@@ -31,7 +31,6 @@ func lobby_updated():
 	update_characters(Steam.getLobbyData(lobby_id,"characters"))
 
 func update_characters(characters:String):
-	characters="lexicographer,jubilist,fisher,addict,child,jubilist,lexicographer,jubilist,fisher,addict"
 	print("lobby ",lobby_id," character list ", characters)
 	var new_character_icons:Array;
 	for character in characters.split(",").slice(0,9):
