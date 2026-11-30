@@ -5,7 +5,7 @@ const ID="co-op"
 #const id=ID
 const NAMESPACE=ID+":"
 const AUTHOR="Xanderath"
-const COOP_VERSION="1.4 beta1 - 11/28"
+const COOP_VERSION="1.4 beta2 - 11/30"
 
 const PEER_SELECTION_TYPE=3
 
