@@ -1,6 +1,6 @@
 extends Main
 
-const force_candy_round=false
+const force_candy_round=true
 
 var dead_players:Array[int]=[]
 var players_compleated_floor:Array[int]=[]
@@ -87,7 +87,7 @@ func player_death():
 	if candy_round:
 		return 
 	peer_died.rpc()
-	word_builder.player_attacks.clear()
+	word_builder.peer_attacks.clear()
 	peers_ui.reset_peers()
 	deaths+=1
 	print("I died")

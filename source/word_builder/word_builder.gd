@@ -37,7 +37,7 @@ func peer_submitted_word(peer_damage:int,peer_defense:int,valid:bool,health:int,
 	
 	
 	#submitted_count+=1
-	if get_submitted_player_count()+main.dead_players.size()>=len(Game.players)-1:
+	if have_all_other_players_submitted():
 		all_peers_submitted.emit()
 
 @rpc("any_peer","unreliable_ordered")
@@ -80,7 +80,7 @@ func get_peer_priority(peer_id:int)->int:
 func send_attack_and_wait()->void:
 	peer_submitted_word.rpc(get_attack_value(),defense,is_submitting,player.health,get_words().words,bruise)
 	var enemy=main.enemy
-	if (get_submitted_player_count()+main.dead_players.size())<len(Game.players)-1:
+	if not have_all_other_players_submitted():
 		#var verses_label=$"../VersusLabel"
 		word_hint.label.text=StringManager.get_string("mod/co-op/misc/word_hint/wait_for_submit")
 		word_hint.appear()
@@ -139,11 +139,11 @@ func send_attack_and_wait()->void:
 			enemy.max_health=bite_healing + enemy.health
 		enemy.heal(bite_healing)
 
-func get_submitted_player_count()->int:
-	return peer_attacks.values().reduce(
-		func (acc:int,peer_attack_info)->int:
-			return acc+peer_attack_info.submitted
-	,0)
+func have_all_other_players_submitted()->int:
+	return peer_attacks.keys().all(
+		func (player_id)->bool:
+			return peer_attacks[player_id].submitted || player_id in main.dead_players
+	)
 
 func submit_word() -> void :
 	if not main.candy_round:
@@ -151,7 +151,7 @@ func submit_word() -> void :
 
 func on_player_turn_ending() -> void :
 	main.coop_spell_effects.party_telephone_word=""
-	if not main.candy_round:
+	if not main.candy_round and not player.is_dead:
 		await send_attack_and_wait()
 		
 		# clear out of board tiles from party phone
@@ -179,7 +179,7 @@ func confirm_word(do_end_turn: = true, do_charge_spells: = true):
 func player_disconnected(id:int)->void:
 	peer_attacks.erase(id)
 	main.peers_ui.remove_peer(id)
-	if get_submitted_player_count()+main.dead_players.size()>=len(Game.players)-1:
+	if have_all_other_players_submitted():
 		all_peers_submitted.emit()
 
 func get_attack_value()->int:
@@ -263,7 +263,12 @@ func add_warning(warning_id: String, context: Dictionary = {}) -> void:
 	super(warning_id,context)
 
 func update_stats() -> void :
+	# hide crit chance durring candy round
+	var show_crit_chance=SaveManager.get_show_crit_chance_enabled()
+	if main.candy_round:
+		SaveManager.set_show_crit_chance_enabled(false)
 	super()
+	
 	if not main.candy_round:
 		if is_submitting:
 			damage=get_total_damage()
@@ -272,6 +277,9 @@ func update_stats() -> void :
 		elif main.is_player_turn:
 			peer_stats_updated.rpc(get_attack_value(),defense,can_submit(),false,player.health,bruise)
 			main.peers_ui.update_total_damage_counter(get_total_damage())
+	else:
+		SaveManager.set_show_crit_chance_enabled(show_crit_chance)
+
 
 func get_total_damage()->int:
 	return peer_attacks.values().reduce(
