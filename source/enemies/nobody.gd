@@ -253,9 +253,7 @@ func display_intent():
 				status=TileStatus.CURSED
 			})
 			add_intent(Intent.ATTACK, {damage=moves.phone_a_friend_send.damage})
-		"attack_big":
-			add_intent(Intent.ATTACK, get_general_attack_intent_context())
-		"attack_small":
+		"attack_big","attack_small":
 			add_intent(Intent.ATTACK, get_general_attack_intent_context())
 		"solo_concentration":
 			add_intent(Intent.CONCENTRATION,{
@@ -277,7 +275,7 @@ func display_intent():
 				count=moves.solo_echo.cursed_num,
 				status=TileStatus.CURSED
 			})
-			add_intent(Intent.ATTACK,{damage=moves.solo_attack.damage})
+			#add_intent(Intent.ATTACK,{damage=moves.solo_attack.damage})
 			if tile_board.num_columns!=4:
 				add_intent(Intent.SHRINK_BOARD, {size_x = 4, size_y = 4})
 		"solo_attack":
@@ -589,6 +587,8 @@ func phone_a_friend_send():
 		await all_projectiles_impacted
 
 	if last_move_tiles.size()<moves.phone_a_friend_recive.cursed_num:
+		#var statusless_sent_tiles=last_move_tiles.reduce(func (acc:int,tile_save)->bool:return "statuses" not in last_move_tiles,0)
+		
 		var cursed_tiles=get_tiles({
 			amount = moves.phone_a_friend_recive.cursed_num-last_move_tiles.size(), 
 			effect_priority = EFFECT_PRIORITY.STATUS_ONLY, 
@@ -604,6 +604,8 @@ func phone_a_friend_recive(echo:=false):
 	if not echo and recived_phone_a_friend_data.is_empty():
 		get_tree().create_timer(10).timeout.connect(recived_swap_info.emit)
 		await recived_swap_info
+	
+	# pick random word if no word is available
 	if recived_phone_a_friend_data.is_empty():
 		var word=WordUtility.dictionary.pick_random_flag_word(WordDictionary.WordFlags.COMMON, 6, rng.move)
 		for letter in word:
@@ -611,21 +613,23 @@ func phone_a_friend_recive(echo:=false):
 				faces=[letter],
 				type=tile_board.pop_from_bag()
 			})
+	
 	var recived_tile_info:Array = recived_phone_a_friend_data.map(
 		func (recieved_tile_data:Dictionary)->TileInfo:
 			InputSanity.preprocess_tile_data(recieved_tile_data)
 			var tile_info:=TileInfo.from_save(recieved_tile_data)
 			InputSanity.process_tile_info(tile_info)
 			return tile_info
-			)
-	var cursed_tiles = recived_tile_info.filter(func (tile_info:TileInfo)->bool:
-		return tile_info.has_status(TileStatus.DEFAULT)
-		)
+	)
+	
+	var cursed_tiles = recived_tile_info.duplicate()
+	cursed_tiles.sort_custom(func (a:TileInfo,b:TileInfo)->bool:
+		return get_effect_priority(a)<get_effect_priority(b)
+	)
 	rng.move.shuffle(cursed_tiles)
 	for tile_data:TileInfo in cursed_tiles.slice(0,moves.phone_a_friend_recive.cursed_num):
 		tile_data.add_status(TileStatus.CURSED)
 	
-	#hit_player(moves.phone_a_friend_recive.damage)
 	AudioManager.play_sound(Sounds.PROLE_SERVICE.RING)
 	await Game.timeout(1.2)
 	await animate_attack()
@@ -649,15 +653,15 @@ func phone_a_friend_recive(echo:=false):
 	await Game.tile_board.fill_board()
 	await wait_for_idle()
 
-static func get_effect_priority(tile_effects,priority_list: Array=EFFECT_PRIORITY.STATUS_ONLY) -> int:
-	if tile_effects==null:
+static func get_effect_priority(tile_info:TileInfo,priority_list: Array=EFFECT_PRIORITY.STATUS_ONLY) -> int:
+	if tile_info.has_status(TileStatus.DEFAULT):
 		return 999
 	for priority in range(priority_list.size() - 1, -1, -1):
 		var effect = priority_list[priority]
 		if effect is Array:
-			if effect.any(func (x:String)->bool:return x in tile_effects):
+			if effect.any(tile_info.has_status):
 				return priority + 1
-		elif effect in tile_effects:
+		elif tile_info.has_status(effect):
 			return priority + 1
 	return 999
 
