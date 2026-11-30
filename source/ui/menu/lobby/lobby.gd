@@ -24,11 +24,11 @@ func _on_start_appearing()->void:
 		%LobbyID.text="Lobby ID: "+Marshalls.raw_to_base64(lobby_id_array)
 		Steam.setLobbyMemberData(Game.steam_lobby_id,"character",Game.player_info.character)
 		Bridge.set_rich_presence_key("steam_player_group",str(Game.steam_lobby_id))
-		Bridge.set_rich_presence_key("steam_player_group_size",str(Game.players.size()))
+		#Bridge.set_rich_presence_key("steam_player_group_size",str(Game.players.size()))
 
 func add_player(id:int,player_info:Dictionary)->void:
 	if id not in player_blocks:
-		Bridge.set_rich_presence_key("steam_player_group_size",str(Game.players.size()))
+		#Bridge.set_rich_presence_key("steam_player_group_size",str(Game.players.size()))
 		var block=lobby_player_scene.instantiate()
 		block.set_player_info(player_info,id)
 		%Players.add_child(block)
@@ -36,7 +36,7 @@ func add_player(id:int,player_info:Dictionary)->void:
 		if player_info.steam_id and player_info.steam_id!=Bridge.own_user_id:
 			Steam.setPlayedWith(player_info.steam_id)
 		if Game.steam_lobby_id:
-			Bridge.set_rich_presence_key("steam_player_group_size",str(Game.players.size()))
+			#Bridge.set_rich_presence_key("steam_player_group_size",str(Game.players.size()))
 			if multiplayer.is_server():
 				var character_list=",".join(Game.players.values().map(func (player_data:Dictionary)->String:return player_data.character))
 				Steam.setLobbyData(Game.steam_lobby_id,"characters",character_list)

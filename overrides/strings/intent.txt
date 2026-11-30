@@ -54,4 +54,4 @@
 	
 	:description:
 		Prevent submitting a word and continuing though the fight.
-		When the other players have killed the enemy, you will heal for {heal}, {"half of" if halved} the highest healing value you've obtained.
+		When the other players have killed the enemy, you will heal for {heal}, {"half of " if halved}the highest healing value you've obtained.
