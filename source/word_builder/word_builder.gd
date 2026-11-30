@@ -6,7 +6,7 @@ var player_total_damage:Dictionary[int,int]={}
 #@export var damage_indecator_holder:Control
 #@export var total_attack_label:Label
 #@export var total_attack_container:Control
-var submitted_count:=0
+#var submitted_count:=0
 var last_turn_damage:=0
 
 var bonus_damage:=0
@@ -35,10 +35,19 @@ func peer_submitted_word(peer_damage:int,peer_defense:int,valid:bool,health:int,
 	others_queued_words[multiplayer.get_remote_sender_id()]=words
 	peer_stats_updated(peer_damage,peer_defense,valid,true,health,peer_bruise)
 	
+	
+	#submitted_count+=1
+	if get_submitted_player_count()+main.dead_players.size()>=len(Game.players)-1:
+		all_peers_submitted.emit()
 
 @rpc("any_peer","unreliable_ordered")
 func peer_stats_updated(peer_damage:int,peer_defense:int,valid:bool,submitted:bool,health:int,peer_bruise:int):
+	if main.candy_round:
+		return
 	var id=multiplayer.get_remote_sender_id()
+	if id not in Game.players:
+		push_error("recived stats from non-registed player %s"%id)
+		breakpoint
 	var attack_info={
 		damage=peer_damage,
 		defense=peer_defense,
@@ -56,10 +65,6 @@ func peer_stats_updated(peer_damage:int,peer_defense:int,valid:bool,submitted:bo
 	main.peers_ui.update_damage_indecator(id,attack_info)
 	main.peers_ui.update_total_damage_counter(get_total_damage())
 	
-	if submitted:
-		submitted_count+=1
-		if submitted_count+main.dead_players.size()>=len(Game.players)-1:
-			all_peers_submitted.emit()
 	peer_attack_updated.emit(id,submitted)
 
 func get_peer_priority(peer_id:int)->int: 
@@ -75,7 +80,7 @@ func get_peer_priority(peer_id:int)->int:
 func send_attack_and_wait()->void:
 	peer_submitted_word.rpc(get_attack_value(),defense,is_submitting,player.health,get_words().words,bruise)
 	var enemy=main.enemy
-	if (submitted_count+main.dead_players.size())<len(Game.players)-1:
+	if (get_submitted_player_count()+main.dead_players.size())<len(Game.players)-1:
 		#var verses_label=$"../VersusLabel"
 		word_hint.label.text=StringManager.get_string("mod/co-op/misc/word_hint/wait_for_submit")
 		word_hint.appear()
@@ -120,7 +125,7 @@ func send_attack_and_wait()->void:
 	print("attacking for ",damage," id: ",multiplayer.get_unique_id())
 	main.peers_ui.reset_peers()
 	others_queued_words.clear()
-	submitted_count=0
+	#submitted_count=0
 	#if main.enemy.id==Enemies.NOBODY and damage>=main.enemy.health:
 		##Beat the shit out of Nobody when killing her
 		#for i in mini(8,Game.players.size()-main.dead_players.size()-1):
@@ -133,6 +138,12 @@ func send_attack_and_wait()->void:
 		if enemy.id==Enemies.CHIMERA and bite_healing + enemy.health> enemy.max_health:
 			enemy.max_health=bite_healing + enemy.health
 		enemy.heal(bite_healing)
+
+func get_submitted_player_count()->int:
+	return peer_attacks.values().reduce(
+		func (acc:int,peer_attack_info)->int:
+			return acc+peer_attack_info.submitted
+	,0)
 
 func submit_word() -> void :
 	if not main.candy_round:
@@ -166,13 +177,9 @@ func confirm_word(do_end_turn: = true, do_charge_spells: = true):
 			current_encounter.damage[-1]=last_turn_damage
 
 func player_disconnected(id:int)->void:
-	if id in peer_attacks:
-		var attack=peer_attacks[id]
-		if attack.submitted:
-			submitted_count-=1
-		peer_attacks.erase(id)
+	peer_attacks.erase(id)
 	main.peers_ui.remove_peer(id)
-	if submitted_count+main.dead_players.size()>=len(Game.players)-1:
+	if get_submitted_player_count()+main.dead_players.size()>=len(Game.players)-1:
 		all_peers_submitted.emit()
 
 func get_attack_value()->int:
@@ -257,15 +264,7 @@ func add_warning(warning_id: String, context: Dictionary = {}) -> void:
 
 func update_stats() -> void :
 	super()
-	if main.candy_round:
-		var current_candy_round_value:int=self_heal
-		if player.id==Globals.CHARACTERS.CHILD:
-			current_candy_round_value/=2
-		
-		if current_candy_round_value>heighest_candy_round_value and can_submit():
-			heighest_candy_round_value=current_candy_round_value
-			heighest_cany_round_tiles=tiles.filter(func (tile:Tile)->bool:return tile.has_status(TileStatus.CANDY))
-	else:
+	if not main.candy_round:
 		if is_submitting:
 			damage=get_total_damage()
 			peer_attacks.clear()
@@ -286,6 +285,14 @@ func get_total_damage()->int:
 
 func _on_finished_updating_stats(_words):
 	if main.candy_round:
+		var current_candy_round_value:int=self_heal
+		if player.id==Globals.CHARACTERS.CHILD:
+			current_candy_round_value/=2
+		
+		if current_candy_round_value>heighest_candy_round_value and can_submit():
+			heighest_candy_round_value=current_candy_round_value
+			heighest_cany_round_tiles=tiles.filter(func (tile:Tile)->bool:return tile.has_status(TileStatus.CANDY))
+		
 		add_intent(
 			CoOp.INTENTS.CANDY_ROUND_HEALING,
 			{

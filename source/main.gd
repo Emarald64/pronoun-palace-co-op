@@ -35,7 +35,7 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	if Input.is_key_pressed(KEY_R) and candy_round:
-		revive(false)
+		revive(true)
 	
 	if Input.is_key_pressed(KEY_P):
 		all_players_compleated_floor.emit()
@@ -87,7 +87,8 @@ func player_death():
 	if candy_round:
 		return 
 	peer_died.rpc()
-	word_builder.submitted_count=0
+	word_builder.player_attacks.clear()
+	peers_ui.reset_peers()
 	deaths+=1
 	print("I died")
 	tile_board.clear_targets()
@@ -109,6 +110,7 @@ func player_death():
 			make_player_ghost_after_death()
 		
 		tile_board.unlock_restock()
+		tile_board.clear_targets()
 		await tile_board.fill_board()
 		for tile in tile_board.get_tiles():
 			tile.randomize_if_faceless(rng.mod)
@@ -152,8 +154,9 @@ func revive(end_battle_:=true):
 	#player.anim_player.clear_queue()
 	if is_player_ghost:
 		player.anim_player.play_backwards("ghost_appear")
-		await player.anim_player.animation_stopped
+		await get_tree().create_timer(0.5).timeout
 		AudioManager.play_sound(Sounds.CHIMERA.GHOST)
+		await player.anim_player.animation_stopped
 		
 		player.sprite.blood_explode_poof(Globals.COLORS.ASH)
 		
@@ -178,6 +181,7 @@ func revive(end_battle_:=true):
 	
 	word_builder.heighest_candy_round_value=0
 	if end_battle_:
+		await enemy.animate_flinch_lethal()
 		end_battle()
 
 
@@ -290,6 +294,7 @@ func merge_and_load_save(host_save:Dictionary):
 	#await screen_wipe.screen_covered
 	Game.sync_start=true
 	get_tree().change_scene_to_file("res://mods/co-op/source/Purgatory.tscn")
+
 
 func finish_run(is_victory: = false):
 	if is_victory or (enemy!=null and enemy.id==Enemies.NOBODY):
