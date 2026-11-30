@@ -111,12 +111,12 @@ func set_spells(spells:Array):
 			InputSanity.process_spell_data(spell)
 		spell_container.load_save_data(spells)
 		for player_spell in spell_container.player_spells:
-			player_spell.spell_paper.gain()
+			player_spell.spell.animate_charge.emit()
 		request_replied.emit(true)
 
 @rpc("any_peer")
-func set_spell_and_send_data(spell:Dictionary,recive_index:int,reply_index:=-1):
-	InputSanity.process_spell_data(spell)
+func set_spell_and_send_data(spell_data:Dictionary,recive_index:int,reply_index:=-1):
+	InputSanity.process_spell_data(spell_data)
 	if reply_index!=-1:
 		if main.player.active_spell==spell_container.get_spells()[recive_index] and main.player.active_spell.id!=CoOp.SPELLS.REMOTE_OBJECT:
 			#already using spell that is being replaced, cancel
@@ -127,8 +127,9 @@ func set_spell_and_send_data(spell:Dictionary,recive_index:int,reply_index:=-1):
 		coop_notifications.add_spell_notification(CoOp.SPELLS.REMOTE_OBJECT,{spell=spell_container.player_spells[recive_index].spell.get_spell_name()})
 	else:
 		request_replied.emit(true)
-	spell_container.player_spells[recive_index].set_spell(Spell.create_from_save(spell))
-	spell_container.player_spells[recive_index].spell_paper.gain()
+	var spell:=Spell.create_from_save(spell_data)
+	spell_container.player_spells[recive_index].set_spell(spell)
+	spell.animate_charge.emit()
 
 @rpc("any_peer")
 func queue_tile(tile_data:Dictionary):
