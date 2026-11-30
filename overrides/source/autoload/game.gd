@@ -161,6 +161,7 @@ func _on_connected()->void:
 	all_player_names[peer_id]=player_info.name
 	player_connected.emit(peer_id,player_info)
 
+
 func _on_other_connected(id:int)->void:
 	print(id, " connected")
 	if multiplayer.is_server():
@@ -178,6 +179,7 @@ func _on_peer_disconnected(id:int)->void:
 	if id in players:
 		players.erase(id)
 		player_disconnected.emit(id)
+		update_rich_presesnce_player_count()
 	else:
 		print(id, " disconnected, but was already removed from the player list")
 
@@ -194,6 +196,7 @@ func register_player(other_player_info)->void:
 	all_player_names[id]=other_player_info.name
 	id_remaps[id]=id
 	if new_player:
+		update_rich_presesnce_player_count()
 		player_connected.emit(id,other_player_info)
 
 func tag_screenshot(screenshot_handle:int,result:Steam.Result):
@@ -218,10 +221,13 @@ func kill_peer():
 		steam_lobby_id=0
 	if upnp!=null:
 		upnp.delete_port_mapping(multiplayer.multiplayer_peer.host.get_local_port())
+	Bridge.set_rich_presence_key("steam_player_group_size","")
+	Bridge.set_rich_presence_key("steam_player_group","")
 	players.clear()
 	all_player_names.clear()
 
 
+## run when the user selects to join a friends lobby from the steam friends list
 func _on_join_lobby_requested(lobby_id:int, _friend_id:int):
 	Steam.joinLobby(lobby_id)
 	if is_in_run():
@@ -241,3 +247,7 @@ func _on_join_lobby_requested(lobby_id:int, _friend_id:int):
 			#push_error("error connecting peer to lobby: ",error_string(peer_error))
 	else:
 		push_error("error joining lobby, code: ",lobby_joined_response) 
+
+
+func update_rich_presesnce_player_count():
+	Bridge.set_rich_presence_key("steam_player_group_size",str(players.size()))
