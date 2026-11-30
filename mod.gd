@@ -319,9 +319,7 @@ func get_run_save_data() -> Dictionary:
 		all_player_names=Game.all_player_names,
 		
 		# summary stats
-		strawman_taps=Game.main.strawman_taps,
-		screenshots_taken=Game.main.screenshots_taken,
-		deaths=Game.main.deaths,
+		extra_stats=Game.main.extra_stats,
 		}
 	if not Game.main.phone_board.is_slid_out:
 		data.phone_board=Game.main.phone_board.get_save_data()
@@ -341,9 +339,7 @@ func load_run_save_data(data: Dictionary) -> void:
 	
 	
 	# summary stats
-	Game.main.screenshots_taken=data.screenshots_taken
-	Game.main.strawman_taps=data.strawman_taps
-	Game.main.deaths=data.deaths
+	Game.main.extra_stats=data.extra_stats
 	
 	if "phone_board" in data:
 		await get_tree().process_frame

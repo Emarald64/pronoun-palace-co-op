@@ -150,7 +150,7 @@ func get_category_scores()->Dictionary:
 	@warning_ignore("shadowed_variable_base_class")
 	var run_stats=Game.main.run_stats
 	var scores:={
-		strawman_taps=Game.main.strawman_taps,
+		#strawman_taps=Game.main.strawman_taps,
 		time_spent=run_stats.get_total_deliberation_time(),
 		average_word_length=run_stats.get_average_word_length(-1),
 		damage_taken=AchievementManager.total_damage_taken,
@@ -158,9 +158,10 @@ func get_category_scores()->Dictionary:
 		spells_used=0,
 		coop_spells=0,
 		modded_spells=0,
-		screenshots_taken=Game.main.screenshots_taken,
-		deaths=Game.main.deaths,
+		#screenshots_taken=Game.main.screenshots_taken,
+		#deaths=Game.main.deaths,
 	}
+	scores.merge(Game.main.extra_stats)
 	for word_category in tracked_word_categories:
 		scores["%s_played"%word_category]=0
 	var played_words=run_stats.get_words()

@@ -16,9 +16,20 @@ var candy_round:=false
 var is_player_ghost:=false
 
 # end summary stats
-var strawman_taps:int=0
-var screenshots_taken:int=0
-var deaths:int=0
+var extra_stats={
+	strawman_taps=0,
+	screenshots_taken=0,
+	deaths=0,
+	
+	dice_used=0,
+	slashes_used=0,
+	numbers_used=0,
+	greek_letters_used=0,
+	suits_used=0
+}
+#var strawman_taps:int=0
+#var screenshots_taken:int=0
+#var deaths:int=0
 
 @onready var coop_notifications:CoopNotifications=%CoopNotifications
 @onready var coop_spell_effects:CoopSpellEffects=$CoopSpellEffects
@@ -89,7 +100,7 @@ func player_death():
 	peer_died.rpc()
 	word_builder.peer_attacks.clear()
 	peers_ui.reset_peers()
-	deaths+=1
+	extra_stats.deaths+=1
 	print("I died")
 	tile_board.clear_targets()
 	if not force_candy_round and dead_players.size()+players_compleated_floor.size()+1>=Game.players.size():

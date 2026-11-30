@@ -202,7 +202,7 @@ func register_player(other_player_info)->void:
 func tag_screenshot(screenshot_handle:int,result:Steam.Result):
 	if result==Steam.Result.RESULT_OK and multiplayer.has_multiplayer_peer():
 		if is_in_run():
-			main.screenshots_taken+=1
+			main.extra_stats.screenshots_taken+=1
 		for player_id in players:
 			if player_id!=multiplayer.get_unique_id() and players[player_id].steam_id!=0:
 				Steam.tagUser(screenshot_handle,players[player_id].steam_id)

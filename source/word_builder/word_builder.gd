@@ -35,7 +35,6 @@ func peer_submitted_word(peer_damage:int,peer_defense:int,valid:bool,health:int,
 	others_queued_words[multiplayer.get_remote_sender_id()]=words
 	peer_stats_updated(peer_damage,peer_defense,valid,true,health,peer_bruise)
 	
-	
 	#submitted_count+=1
 	if have_all_other_players_submitted():
 		all_peers_submitted.emit()
@@ -81,13 +80,13 @@ func send_attack_and_wait()->void:
 	peer_submitted_word.rpc(get_attack_value(),defense,is_submitting,player.health,get_words().words,bruise)
 	var enemy=main.enemy
 	if not have_all_other_players_submitted():
-		#var verses_label=$"../VersusLabel"
 		word_hint.label.text=StringManager.get_string("mod/co-op/misc/word_hint/wait_for_submit")
 		word_hint.appear()
-		#verses_label.show()
+		
 		waiting_for_peers_to_submit=true
 		print("waiting for other players to submit")
 		await all_peers_submitted
+		
 		print("other players submited")
 		waiting_for_peers_to_submit=false
 		word_hint.disappear()
@@ -142,7 +141,7 @@ func send_attack_and_wait()->void:
 func have_all_other_players_submitted()->int:
 	return peer_attacks.keys().all(
 		func (player_id)->bool:
-			return peer_attacks[player_id].submitted || player_id in main.dead_players
+			return peer_attacks[player_id].submitted or player_id in main.dead_players
 	)
 
 func submit_word() -> void :
@@ -166,6 +165,21 @@ func on_player_turn_ending() -> void :
 	await super()
 
 func confirm_word(do_end_turn: = true, do_charge_spells: = true):
+	# track wildcards for stats
+	for tile in word_holder.tiles:
+		if tile.has_status(TileStatus.DICE):
+			main.extra_stats.dice_used+=1
+		if tile.has_effect(Globals.TileEffect.SLASHED):
+			main.extra_stats.slashes_used+=1
+		for face in tile.faces:
+			for letter in face:
+				if letter in Letters.NUMBERS:
+					main.extra_stats.numbers_used+=1
+				if letter in Letters.GREEK_WILDCARDS:
+					main.extra_stats.greek_letters_used+=1
+				if letter in Letters.SUITS:
+					main.extra_stats.suits_used+=1
+	
 	if not do_end_turn:
 		bonus_damage+=damage
 		damage=0
