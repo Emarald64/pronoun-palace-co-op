@@ -20,7 +20,7 @@
 		:description_normal:
 			Only took {value} damage.
 		:limit:
-			10
+			5
 	:most:
 		:title:
 			Battered and Bruised
@@ -88,6 +88,39 @@
 		Submitted {value} slurs.
 	:limit:
 		3
+
+:suits_used:
+	:title:
+		Card Shark
+	:description:
+		Used {value} suits.
+	:limit:
+		8
+
+:greek_letters_used:
+	:title:
+		Philosopher
+	:description:
+		Used {value} greek letters.
+	:limit:
+		8
+
+:numbers_used:
+	:title:
+		Mathmatition
+	:description:
+		Used {value} numbers.
+	:limit:
+		12
+
+:slashes_used:
+	:title:
+		Shipper
+	:description:
+		Used {value} slashed tiles.
+	:limit:
+		5
+
 :metals_played:
 	:title:
 		Metalic

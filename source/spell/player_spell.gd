@@ -4,26 +4,28 @@ const SPELLS=Globals.SPELLS
 
 var old_spell:Spell
 
-const extra_hidden_spells=[
+const EXTRA_TILE_SELECT_SPELLS=[
 	CoOp.SPELLS.POSTAGE_STAMP,
 	CoOp.SPELLS.BUG_SPRAY,
 	Globals.SPELLS.DIME,
 ]
 
 func get_shimmered_spell()->Spell:
-	var spell_catagory=CoOp.SPELL_CATEGORY.IMAGINARY_INSTANT
-	if spell is TileModifierSpell:
-		spell_catagory=CoOp.SPELL_CATEGORY.IMAGINARY_PICK
-	var spell_pool=SpellRegistry.get_base_spell_pool(spell_catagory)
-	spell_pool.erase(spell.id)
-	print(spell_pool)
-	var spell_id=spell.rng.reroll.weighted_random(spell_pool)
-	if spell.id==SPELLS.SOBRIETY_TEST and SpellRegistry.has_data("bug_13"):
-		spell_id="bug_13"
+	var spell_id:String
+	if spell.id==SPELLS.SOBRIETY_TEST:
+		spell_id=SPELLS.BUG13
+	else:
+		var spell_catagory=CoOp.SPELL_CATEGORY.IMAGINARY_INSTANT
+		if spell is TileModifierSpell or spell.id in EXTRA_TILE_SELECT_SPELLS:
+			spell_catagory=CoOp.SPELL_CATEGORY.IMAGINARY_PICK
+		var spell_pool=SpellRegistry.get_base_spell_pool(spell_catagory)
+		spell_pool.erase(spell.id)
+		#print(spell_pool)
+		spell_id=spell.rng.reroll.weighted_random(spell_pool)
 	var new_spell=SpellRegistry.instantiate(spell_id)
 	if new_spell.id==SPELLS.LIP_BALM:
 		new_spell.state=1
-	print(new_spell.id)
+	#print(new_spell.id)
 	return new_spell
 
 func _on_spell_paper_pressed() -> void:
@@ -31,7 +33,7 @@ func _on_spell_paper_pressed() -> void:
 	if player.is_selecting():
 		return super()
 	
-	if spell.has_curse(CoOp.CURSES.SHIMMERING):# and spell.rng.spell.randi_range(0,2)==0:
+	if spell.has_curse(CoOp.CURSES.SHIMMERING) and spell.rng.spell.randi_range(0,2)==0:
 		#change spell for shimmering
 		old_spell=spell
 		spell=get_shimmered_spell()
@@ -44,7 +46,7 @@ func _on_spell_paper_pressed() -> void:
 		spell.charge = old_spell.charge
 		spell.charge_character=old_spell.charge_character
 		charge_container.link_spell(spell)
-		if not spell is TileModifierSpell and spell.id not in extra_hidden_spells:
+		if spell is not TileModifierSpell and spell.id not in EXTRA_TILE_SELECT_SPELLS:
 			reveal_spell()
 		else:
 			if spell is TileModifierSpell and old_spell is TileModifierSpell:
