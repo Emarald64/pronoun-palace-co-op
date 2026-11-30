@@ -100,3 +100,6 @@ func load_save_data(save: Variant) -> void:
 	if Game.main.is_player_turn:
 		timer.start()
 	update_label()
+
+func preventing_dragging() ->bool:
+	return time_left==0

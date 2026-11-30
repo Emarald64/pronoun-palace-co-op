@@ -5,6 +5,7 @@ const DAMAGE_INDECATOR_SCENE=preload("res://mods/co-op/source/ui/sidebar/peer_da
 
 var pushed_off:=false
 var tween:Tween
+var long_word_offset=Vector2(-32,0)
 
 var damage_indecators:Dictionary[int,Control]={}
 var disable_sorting:=false
@@ -25,7 +26,7 @@ func _on_game_state_updated():
 		if tween:
 			tween.kill()
 		tween=get_tree().create_tween()
-		tween.tween_property(self,"position",Vector2(-24,0),.2)
+		tween.tween_property(self,"position",long_word_offset,.2)
 		pushed_off=true
 		#position.x=-20
 	elif word_builder.tiles.size()<TILES_TO_MOVE and pushed_off:
