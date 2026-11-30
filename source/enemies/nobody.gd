@@ -6,23 +6,21 @@ const RIPPED_BOARD_PROJECTILE_SCENE=preload("res://mods/co-op/source/effects/rip
 
 var swap_partner:int
 var partnerless_players:Array[int]=[]
+var dooming_rows:Array[int]
 
 var board_shake_offset:=Vector2.ZERO
 var recived_board_piece:Dictionary={}
 
-var dooming_rows:Array[int]
-
 var last_move_tiles:Array=[]
 var recived_phone_a_friend_data:Array=[]
+var tile_copies:Array[Tile]=[]
 var regular_board:=true
-
-var tile_copies=[]
 
 signal recived_spell_data
 signal recived_swap_info
 
 # for solo attacks
-#var echo_tiles:=[]
+var echo_tiles:=[]
 var given_word:String
 
 func _init():
@@ -547,8 +545,8 @@ func add_recived_spell(attack:=true):
 
 func _on_word_submitted(words: WordList, _damage: int, _ending_turn: bool) -> void:
 	super(words,_damage,_ending_turn)
+	
 	if next_move=="phone_a_friend_send":
-		#echo_tiles=last_move_tiles
 		last_move_tiles=[]
 		tile_copies=[]
 		for tile in word_builder.word_holder.tiles:
@@ -563,9 +561,10 @@ func _on_word_submitted(words: WordList, _damage: int, _ending_turn: bool) -> vo
 		await Game.timeout(.2)
 		for tile_copy in tile_copies:
 			tile_copy.create_tween().set_ease(Tween.EASE_IN_OUT).tween_property(tile_copy,"position",tile_copy.position+Vector2(0,30),.5)
+		echo_tiles=last_move_tiles
 	elif next_move == "solo_echo":
-		#echo_tiles=last_move_tiles
-		recived_phone_a_friend_data=word_builder.word_holder.tiles.map(func (tile:Tile):return tile.get_save_data())
+		recived_phone_a_friend_data=echo_tiles
+		echo_tiles=word_builder.word_holder.tiles.map(func (tile:Tile):return tile.get_save_data())
 
 @rpc("any_peer")
 func recive_phone_a_friend_data(tiles:Array):
