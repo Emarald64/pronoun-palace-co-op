@@ -1,0 +1,9 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bfyeolwj3whgu"]
+
+[ext_resource type="Texture2D" uid="uid://x43ujp2aoxpe" path="res://mods/co-op/arte/ui/character_icons_ghost.png" id="1_5jbdr"]
+[ext_resource type="Script" uid="uid://ctcd4sga4p7d3" path="res://mods/co-op/source/ui/character_icon_texture.gd" id="2_5wgrv"]
+
+[resource]
+atlas = ExtResource("1_5jbdr")
+region = Rect2(35, 0, 32, 34)
+script = ExtResource("2_5wgrv")

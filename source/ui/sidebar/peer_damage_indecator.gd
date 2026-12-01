@@ -2,10 +2,13 @@ extends Control
 
 @export var color_changing_shadow_cloners:Array[ShadowCloner]
 @onready var button:Button=$Button
+@export var base_attack_sprite_texture:Texture2D
 var peer_id:=0
+var dead:=false
 
 func _ready() -> void:
-	%AttackSprite.texture=%AttackSprite.texture.duplicate()
+	%AttackSprite.texture=base_attack_sprite_texture.duplicate()
+	%HeartSprite.texture=%HeartSprite.texture.duplicate()
 	$HoverHandler.disabled=true
 	$TooltipCollision.enabled=false
 
@@ -17,25 +20,46 @@ func setup(id:int)->void:
 	peer_id=id
 
 func update(damage_info:Dictionary):
-	%AttackSprite.texture.region.position=Vector2(73,91) if damage_info.valid else Vector2(90,145)
+	if not dead:
+		%AttackSprite.texture.region.position=Vector2(73,91) if damage_info.valid else Vector2(90,145)
 
 	%AttackLabel.text=str(damage_info.damage)
 	
 	%DefendLabel.text=str(damage_info.defense)
 	
-	%HealthLabel.text=str(damage_info.health)
+	
+	if Game.players[peer_id].character == Globals.CHARACTERS.EX:
+		if damage_info.health == 15:
+			%HealthLabel.text = "15.0%"
+		else:
+			var abv: float = maxf(0, damage_info.health - 0.5)
+			%HealthLabel.text = str(abv) + "%"
+	else:
+		%HealthLabel.text=str(damage_info.health)
 	
 	#print(damage_info)
 	$Panel.self_modulate=Color("aaff96") if damage_info.submitted else Color.WHITE
 	update_shadow_color()
+	
 	%CharacterIcon.texture=await CoOp.get_character_icon(peer_id)
+	if Game.players[peer_id].character==Globals.CHARACTERS.CRYPTOLOGIST:
+		%HeartSprite.texture.region.position=Vector2(73,3)
+	else:
+		%HeartSprite.texture.region.position=Vector2(1,3)
 	#get_tree().set_group(&"shadow_cloner_change_color","solid_shadow_color",)
 
 #func set_character(character:String)->void:
 	#%CharacterIcon.set_character(character,true)
 
-func set_dead(dead:bool):
-	%Dead.visible=dead
+func set_dead(_dead:bool):
+	dead=_dead
+	if dead:
+		$Panel.add_theme_stylebox_override("panel",load("res://mods/co-op/arte/ui/menu_ticket_left_tiled_dead.png"))
+		%AttackSprite.texture=load("res://mods/co-op/arte/intents/candy_round_healing.png")
+	else:
+		$Panel.remove_theme_stylebox_override("panel")
+		%AttackSprite.texture=base_attack_sprite_texture.duplicate()
+
 
 func update_shadow_color():
 	var shadow_color= Color("c4a1a1")

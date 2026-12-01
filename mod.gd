@@ -376,7 +376,12 @@ static func get_character_icon(peer_id:int,use_steam_avatar:=false)->Texture2D:
 			if steam_avatar.get_size()!=Vector2.ZERO:
 				return steam_avatar
 		
-		var character_texture=load("res://mods/co-op/source/ui/character_icon_texture.tres").duplicate()
+		var character_texture:Texture2D
+		if Game.is_in_run() and peer_id in Game.main.dead_players:
+			character_texture=load("res://mods/co-op/source/ui/character_ghost_icon_texture.tres").duplicate()
+		else:
+			character_texture=load("res://mods/co-op/source/ui/character_icon_texture.tres").duplicate()
+		
 		character_texture.set_character(Game.players[peer_id].character, (Globals.is_character_trans(Game.players[peer_id].character,Game.difficulty,false)))
 		return character_texture
 

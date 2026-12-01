@@ -18,8 +18,12 @@ func _use():
 	#var send_targets=Game.players.keys().filter(func (peer_id:int)->bool:return peer_id not in main.dead_players and peer_id!=my_id)
 	main.coop_notifications.add_spell_notification.rpc_id(target_id,id,{word=word_builder.get_words().words[0]})
 	main.coop_spell_effects.recive_word.rpc_id(target_id,tile_save_datas,word_builder.get_words().words[0])
-	await word_builder.word_holder.clear_tiles(Callable(),false)
-	word_builder.update()
+	await word_builder.clear_word(false)
+	#await word_builder.word_holder.clear_tiles(Callable(),false)
+	if Game.main.is_player_turn:
+		if word_builder.slot_multipliers.size() != 0:
+			await word_builder.word_holder.show_slots()
+	#word_builder.update()
 	await tile_board.settle_board()
 	await tile_board.fill_board()
 	_post_use()

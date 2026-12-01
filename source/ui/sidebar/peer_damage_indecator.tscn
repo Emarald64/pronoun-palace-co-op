@@ -10,13 +10,13 @@
 [ext_resource type="Script" uid="uid://7xvadspst3p5" path="res://source/ui/generic/hover_handler.gd" id="8_1qpu6"]
 [ext_resource type="PackedScene" uid="uid://xrcrntebt85c" path="res://source/ui/tooltip/tooltip_collision.tscn" id="9_htnrk"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1eyvj"]
-atlas = ExtResource("6_geh1x")
-region = Rect2(1, 3, 21, 17)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_a6585"]
 atlas = ExtResource("7_0licq")
 region = Rect2(90, 145, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1eyvj"]
+atlas = ExtResource("6_geh1x")
+region = Rect2(1, 3, 21, 17)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e47e5"]
 atlas = ExtResource("7_0licq")
@@ -31,6 +31,7 @@ offset_bottom = 40.0
 size_flags_horizontal = 0
 script = ExtResource("1_2v5nw")
 color_changing_shadow_cloners = [NodePath("Panel/TextShadowClip/MarginContainer/PeerDamageIndecator/Control/CharacterIcon/ShadowCloner"), NodePath("Panel/TextShadowClip/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/HeartSprite/HealthLabel/ShadowCloner"), NodePath("Panel/TextShadowClip/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/HeartSprite/ShadowCloner"), NodePath("Panel/TextShadowClip/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/AttackSprite/AttackLabel/ShadowCloner"), NodePath("Panel/TextShadowClip/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/AttackSprite/ShadowCloner"), NodePath("Panel/TextShadowClip/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/TextureRect2/DefendLabel/ShadowCloner"), NodePath("Panel/TextShadowClip/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/TextureRect2/ShadowCloner"), NodePath("Panel/TextShadowClip/MarginContainer/PeerDamageIndecator/VBoxContainer/Name/ShadowCloner")]
+base_attack_sprite_texture = SubResource("AtlasTexture_a6585")
 
 [node name="Panel" type="Panel" parent="." unique_id=661252072]
 custom_minimum_size = Vector2(103, 39)
@@ -39,6 +40,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -6.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -107,6 +109,7 @@ centered = false
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel/TextShadowClip/MarginContainer/PeerDamageIndecator" unique_id=1938947579]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/TextShadowClip/MarginContainer/PeerDamageIndecator/VBoxContainer" unique_id=1769622003]
 layout_mode = 2
