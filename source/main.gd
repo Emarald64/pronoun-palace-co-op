@@ -158,7 +158,7 @@ func revive(end_battle_:=true):
 	tile_board.unlock_restock(true)
 	await word_builder.remove_tiles()
 	await word_builder.intent_container.clear_intents()
-	word_builder.submitted_count=0
+	#word_builder.submitted_count=0
 	word_builder.update()
 	await tile_board.reroll_board()
 	is_player_turn=true

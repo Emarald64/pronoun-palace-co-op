@@ -41,8 +41,8 @@ func peer_submitted_word(peer_damage:int,peer_defense:int,valid:bool,health:int,
 
 @rpc("any_peer","unreliable_ordered")
 func peer_stats_updated(peer_damage:int,peer_defense:int,valid:bool,submitted:bool,health:int,peer_bruise:int):
-	if main.candy_round:
-		return
+	#if main.candy_round:
+		#return
 	var id=multiplayer.get_remote_sender_id()
 	if id not in Game.players:
 		push_error("recived stats from non-registed player %s"%id)
@@ -292,13 +292,16 @@ func update_stats() -> void :
 			peer_stats_updated.rpc(get_attack_value(),defense,can_submit(),false,player.health,bruise)
 			main.peers_ui.update_total_damage_counter(get_total_damage())
 	else:
+		peer_stats_updated.rpc(heighest_candy_round_value,0,false,false,0,0)
 		SaveManager.set_show_crit_chance_enabled(show_crit_chance)
 
 
 func get_total_damage()->int:
-	return peer_attacks.values().reduce(
-		func (accum:int,peer_attack)->int:
-			return accum+peer_attack.damage
+	return peer_attacks.keys().reduce(
+		func (accum:int,peer_id:int)->int:
+			if peer_id in main.dead_players:
+				return accum
+			return accum+peer_attacks[peer_id].damage
 	,get_attack_value())
 
 #func clear_word(charges_spells: = true):

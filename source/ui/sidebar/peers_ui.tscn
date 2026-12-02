@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cfib3je6auavs" path="res://mods/co-op/source/ui/sidebar/peers_ui.gd" id="1_3omnc"]
 [ext_resource type="Texture2D" uid="uid://cvccvhijw625p" path="res://arte/ui/intents.png" id="2_l4340"]
+[ext_resource type="Script" uid="uid://cfpkpmdehkp8u" path="res://source/ui/generic/shadow_cloner.gd" id="2_ovgec"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xp132"]
 atlas = ExtResource("2_l4340")
@@ -18,7 +19,7 @@ script = ExtResource("1_3omnc")
 clip_contents = true
 anchors_preset = 0
 offset_right = 110.0
-offset_bottom = 172.0
+offset_bottom = 186.0
 mouse_filter = 2
 
 [node name="ShadowGroup" type="CanvasGroup" parent="Control" unique_id=190152862]
@@ -29,11 +30,11 @@ position = Vector2(0, 2)
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=925131084]
 layout_mode = 1
 offset_right = 109.0
-offset_bottom = 168.0
+offset_bottom = 186.0
 mouse_filter = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1851761039]
-custom_maximum_size = Vector2(-1, 170)
+custom_maximum_size = Vector2(-1, 186)
 layout_mode = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 5
@@ -62,6 +63,11 @@ layout_mode = 2
 theme_type_variation = &"BoldOutlineLabel"
 text = "Total:"
 
+[node name="ShadowCloner" type="Node2D" parent="VBoxContainer/TotalAttackContainer/Label" unique_id=397649435]
+position = Vector2(2, 2)
+script = ExtResource("2_ovgec")
+metadata/_custom_type_script = "uid://cfpkpmdehkp8u"
+
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/TotalAttackContainer" unique_id=1293556676]
 layout_mode = 2
 texture = SubResource("AtlasTexture_xp132")
@@ -78,3 +84,13 @@ theme_type_variation = &"BoldOutlineLabel"
 text = "0"
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="ShadowCloner" type="Node2D" parent="VBoxContainer/TotalAttackContainer/TextureRect/TotalAttackLabel" unique_id=32149227]
+position = Vector2(2, 2)
+script = ExtResource("2_ovgec")
+metadata/_custom_type_script = "uid://cfpkpmdehkp8u"
+
+[node name="ShadowCloner" type="Node2D" parent="VBoxContainer/TotalAttackContainer/TextureRect" unique_id=671865528]
+position = Vector2(2, 2)
+script = ExtResource("2_ovgec")
+metadata/_custom_type_script = "uid://cfpkpmdehkp8u"
