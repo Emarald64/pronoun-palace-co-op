@@ -30,7 +30,7 @@ func _on_start_appearing()->void:
 		%IconSelector.set_icons(selector_icons)
 		
 	var selected_character=SaveManager.get_save_data().selected_character
-	%IconSelector.set_initial_selection(selectable_characters.find(selected_character))
+	%IconSelector.set_initial_selection(selectable_characters.find_custom(func(a: GameData): return a.id == selected_character))
 	select_character(selected_character)
 	%Name.clear()
 	if Bridge.steam_initialized:

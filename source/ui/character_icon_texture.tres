@@ -5,4 +5,5 @@
 
 [resource]
 atlas = ExtResource("1_sybb5")
+region = Rect2(35, 35, 32, 32)
 script = ExtResource("2_sybb5")

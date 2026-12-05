@@ -36,6 +36,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 selection_sound = SubResource("Resource_ooua1")
+scroll_indicator_arrows = true
 
 [node name="CharacterTitle" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer" index="1" unique_id=481420769]
 unique_name_in_owner = true

@@ -61,5 +61,5 @@ func join_lobby(lobby_id:int):
 		push_error("error joining lobby, code: ",lobby_joined_response)
 
 func _on_lobby_data_update(success:bool,lobby_id:int,_member_id:int):
-	if lobby_id in lobby_entries_by_id:
+	if success and lobby_id in lobby_entries_by_id:
 		lobby_entries_by_id[lobby_id].lobby_updated()
