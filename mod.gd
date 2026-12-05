@@ -198,7 +198,7 @@ const CUSTOM_CHARACTER_ICONS:Dictionary[int,Texture2D]={
 	76561198057895955:preload("res://mods/co-op/arte/ui/player_icons/starblock.png"),#Starblock
 	76561199096565403:preload("res://mods/co-op/arte/ui/player_icons/teoc.png"),#TeoC
 	76561199089530630:preload("res://mods/co-op/arte/ui/player_icons/tenex.png"),#Tenex
-	76561198365921509:preload("res://mods/co-op/arte/ui/player_icons/Neco-Arc.png"),#wifflenany
+	76561198365921509:preload("res://mods/co-op/arte/ui/player_icons/wiffleNanny.png"),#wifflenany
 	76561199379043101:preload("res://mods/co-op/arte/ui/player_icons/krispotrait.png"),#niko
 }
 
@@ -251,7 +251,7 @@ func _ready()->void:
 		ResourceLoader.load_threaded_request(intent_icon_path+intent+".png")
 	
 	await get_tree().process_frame
-	Game.coop=self
+	#Game.coop=self
 
 	var cmdline_args:=OS.get_cmdline_args()
 	var connect_arg_pos:=cmdline_args.find("+connect_lobby")
@@ -350,13 +350,15 @@ func load_run_save_data(data: Dictionary) -> void:
 
 
 func get_options_save_data() -> Dictionary:
+	if ModLoader.overridden_resource_refs.is_empty(): return {} 
 	return {
 		dont_bug_me=Game.player_info.dont_bug_me
 	}
 
 
 func load_options_save_data(data: Dictionary) -> void:
-	Game.player_info.dont_bug_me=data.get("dont_bug_me",false)
+	if not ModLoader.overridden_resource_refs.is_empty():
+		Game.player_info.dont_bug_me=data.get("dont_bug_me",false)
 
 
 static func is_bug(peer_id:int)->bool:

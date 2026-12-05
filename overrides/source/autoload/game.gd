@@ -151,6 +151,7 @@ func merge_saves(host_save:Dictionary,local_save:Dictionary):
 		return local_save
 
 func _on_connected()->void:
+	print("connected to server")
 	var peer_id=multiplayer.get_unique_id()
 	if player_info.name.is_empty():
 		if Bridge.steam_initialized:

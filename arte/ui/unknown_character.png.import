@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv3jj3tmlkwae"
-path="res://.godot/imported/Neco-Arc.png-b43a267936330c97846d8c55f19e15af.ctex"
+uid="uid://c431uchm730mv"
+path="res://.godot/imported/unknown_character.png-daabda4b84c8f733e63be2eb05b1b440.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods/co-op/arte/ui/player_icons/Neco-Arc.png"
-dest_files=["res://.godot/imported/Neco-Arc.png-b43a267936330c97846d8c55f19e15af.ctex"]
+source_file="res://mods/co-op/arte/ui/unknown_character.png"
+dest_files=["res://.godot/imported/unknown_character.png-daabda4b84c8f733e63be2eb05b1b440.ctex"]
 
 [params]
 

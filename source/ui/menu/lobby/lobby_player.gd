@@ -17,4 +17,4 @@ func set_player_info(player_info:Dictionary,id:int):
 		#%CharacterIcon.set_character(player_info.character,true)
 
 func update_player_icon():
-	%CharacterIcon.texture=await CoOp.get_character_icon(player_id)
+	%CharacterIcon.texture=await CoOp.get_character_icon(player_id,true)

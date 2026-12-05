@@ -11,3 +11,4 @@
 [x] timed tiles stuck at zero time sometimes
 [x] consored spell sprites not updated when swapping spells with remote object
 [x] can't type spaces in names
+[] moving tiles while the phone board is appearing, causes the tile to be in the wrong place

@@ -16,11 +16,13 @@ func _ready()->void:
 	#super(instant,reset_position)
 
 func _on_start_appearing()->void:
+	var selectable_characters:=CharacterRegistry.get_data_with_flag(Globals.CHARACTER_FLAGS.SELECTABLE)
+	
 	if icons.is_empty():
-		for id in Globals.CHARACTER_ORDER:
+		for character_data in selectable_characters:
 			var icon: CharacterSelectorIcon = icon_scene.instantiate()
 			icon.get_node("%CharacterIcon").show_locked_character=true
-			icon.set_character(id, true)
+			icon.set_character(character_data.id, true)
 			icons.append(icon)
 
 		var selector_icons: Array[SelectorIcon] = []
@@ -28,7 +30,7 @@ func _on_start_appearing()->void:
 		%IconSelector.set_icons(selector_icons)
 		
 	var selected_character=SaveManager.get_save_data().selected_character
-	%IconSelector.set_initial_selection(Globals.CHARACTER_ORDER.find(selected_character))
+	%IconSelector.set_initial_selection(selectable_characters.find(selected_character))
 	select_character(selected_character)
 	%Name.clear()
 	if Bridge.steam_initialized:
@@ -91,7 +93,3 @@ func _on_name_changed(new_text: String) -> void:
 			Game.player_info.name="Client"
 	else:
 		Game.player_info.name=new_text
-
-
-#func select_lexicographer() -> void:
-	#%IconSelector.select(Globals.CHARACTER_ORDER.find(Game.player_info.character))

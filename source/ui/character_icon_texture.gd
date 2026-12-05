@@ -1,5 +1,12 @@
+class_name CharacterIconTexture
 extends AtlasTexture
 
 func set_character(character:String,trans:=true):
-	region.position.x=Globals.CHARACTER_ORDER.find(character)*34+1
-	region.position.y=35 if trans else 1
+	var character_data:= CharacterRegistry.get_data(character)
+	if character_data==null:
+		atlas=load("res://mods/co-op/arte/ui/unknown_character.png")
+		region=Rect2(0,0,32,32)
+	else:
+		atlas=character_data.get_icon_texture(trans)
+		region.size=atlas.get_size()/Vector2(character_data.get_icon_hv_frames(trans))
+		region.position=region.size*Vector2(character_data.get_icon_frame_coords(trans))

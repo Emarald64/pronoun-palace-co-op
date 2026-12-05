@@ -1,9 +1,8 @@
-[gd_resource type="AtlasTexture" format=3 uid="uid://d1hrcojaw1lpk"]
+[gd_resource type="AtlasTexture" script_class="CharacterIconTexture" format=3 uid="uid://d1hrcojaw1lpk"]
 
-[ext_resource type="Texture2D" uid="uid://c31wscg22clcb" path="res://arte/ui/character_icons.png" id="1_sybb5"]
+[ext_resource type="Texture2D" uid="uid://dljfsubl82q4j" path="res://icon.png" id="1_sybb5"]
 [ext_resource type="Script" uid="uid://ctcd4sga4p7d3" path="res://mods/co-op/source/ui/character_icon_texture.gd" id="2_sybb5"]
 
 [resource]
 atlas = ExtResource("1_sybb5")
-region = Rect2(35, 35, 32, 32)
 script = ExtResource("2_sybb5")

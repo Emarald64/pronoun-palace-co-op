@@ -34,13 +34,14 @@ func update_characters(characters:String):
 	print("lobby ",lobby_id," character list ", characters)
 	var new_character_icons:Array;
 	for character in characters.split(",").slice(0,9):
-		var character_icon=character_icons.pop_front()
-		if character_icon==null:
-			character_icon=character_icon_scene.instantiate()
-			#character_icon.show_locked_character=true
-			%CharacterIcons.add_child(character_icon)
-		character_icon.set_character(character,difficulty>0)
-		new_character_icons.append(character_icon)
+		if CharacterRegistry.has_data(character):
+			var character_icon=character_icons.pop_front()
+			if character_icon==null:
+				character_icon=character_icon_scene.instantiate()
+				#character_icon.show_locked_character=true
+				%CharacterIcons.add_child(character_icon)
+			character_icon.set_character(character,difficulty>0)
+			new_character_icons.append(character_icon)
 	for old_character_icon in character_icons:
 		old_character_icon.queue_free()
 	character_icons=new_character_icons
