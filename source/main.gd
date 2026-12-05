@@ -295,7 +295,7 @@ func fix_desyncs():
 		players_compleated_floor.clear()
 		candy_round=false
 		word_builder.peer_attacks.clear()
-		word_builder.submitted_count=0
+		#word_builder.submitted_count=0
 
 @rpc
 func merge_and_load_save(host_save:Dictionary):

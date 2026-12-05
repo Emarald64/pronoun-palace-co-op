@@ -130,7 +130,7 @@ func merge_saves(host_save:Dictionary,local_save:Dictionary):
 				var tile_save=local_save.data.board.tiles[coord]
 				if "statuses" in tile_save:
 					for status in tile_save.statuses:
-						if "destroy_on_turn_end" in StringManager.get_string("/status/%s/flags"%status).split(" ",false):
+						if StatusRegistry.get_data(status).destroy_on_turn_end:
 							tiles_to_remove.append(coord)
 							break 
 			#local_save.data.run_stats.turns_taken=host_save.data.run_stats.turns_taken

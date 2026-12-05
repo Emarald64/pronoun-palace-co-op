@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://7yaxnry66h85"]
 
 [ext_resource type="Script" uid="uid://3aq0up4tmbdo" path="res://mods/co-op/source/ui/menu/lobby/lobby_player.gd" id="1_tjqa4"]
-[ext_resource type="Texture2D" uid="uid://d1hrcojaw1lpk" path="res://mods/co-op/source/ui/character_icon_texture.tres" id="2_mwj5j"]
+[ext_resource type="Texture2D" uid="uid://dlj1ubcrmw0es" path="res://mods/challenge_selector/source/ui/character_icon_texture.tres" id="2_mwj5j"]
 
 [node name="Panel" type="Panel" unique_id=1008252444]
 custom_minimum_size = Vector2(0, 32)
-offset_right = 71.0
+offset_right = 100.0
 offset_bottom = 32.0
 size_flags_horizontal = 3
 theme_type_variation = &"MenuPaperAlt"
@@ -23,6 +23,12 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("2_mwj5j")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="CharacterIcon2" type="TextureRect" parent="HBoxContainer" unique_id=257489595]
+unique_name_in_owner = true
+layout_mode = 2
 expand_mode = 3
 stretch_mode = 5
 
