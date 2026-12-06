@@ -21,6 +21,8 @@ jobs:
           unzip "Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
           rm "Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
           mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
+        env:
+          GH_TOKEN: $[{ secrets.GH_TOKEN }]
       - name: Checkout
         uses: actions/checkout@v7
         with:
