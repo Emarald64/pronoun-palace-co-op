@@ -119,11 +119,15 @@ func merge_saves(host_save:Dictionary,local_save:Dictionary):
 				var tile_save=local_save.data.board.tiles[coord]
 				if "statuses" in tile_save and (
 					(Globals.TileStatus.BOMB in tile_save.statuses and local_save.data.enemy.id in [Enemies.PARADIGM,Enemies.COPYCAT])
+					or (Globals.TileStatus.SHADOW in tile_save.statuses and local_save.data.enemy.id == Enemies.BIG_SISTER) 
+					or (Globals.TileStatus.DICE in tile_save.statuses and local_save.data.enemy.id == Enemies.OMELAS) 
 					or Globals.TileStatus.ETERNAL in tile_save.statuses
 				):
 					tiles_to_remove.append(coord)
 		
-		if true:#local_save.data.run_stats.turns_taken!=host_save.data.run_stats.turns_taken:
+		if local_save.data.run_stats.is_tracking_encounter!=host_save.data.run_stats.is_tracking_encounter \
+		or local_save.data.run_stats.encounter_history.size() != local_save.data.run_stats.encounter_history.size() \
+		or local_save.data.run_stats.encounter_history[-1].turns != local_save.data.run_stats.encounter_history[-1].turns:
 			#difrent turn remove tiles which are removed at the end of the turn
 			print('on diffrent turn')
 			for coord in local_save.data.board.tiles:
@@ -133,6 +137,17 @@ func merge_saves(host_save:Dictionary,local_save:Dictionary):
 						if StatusRegistry.get_data(status).destroy_on_turn_end:
 							tiles_to_remove.append(coord)
 							break 
+			
+			if local_save.data.run_stats.encounter_history.size() != local_save.data.run_stats.encounter_history.size() \
+			and host_save.data.run_stats.is_tracking_encounter:
+				print("on diffrent enemy")
+				local_save.data.run_stats.encounter_history.push_back(local_save.data.run_stats.encounter_history[-1].merged({
+					initial_hp=local_save.data.player.health,
+					time_spent=0,
+					turns=0,
+					words = [],
+					damage = [],
+				},true))
 			#local_save.data.run_stats.turns_taken=host_save.data.run_stats.turns_taken
 		if not tiles_to_remove.is_empty():
 			for coord_to_remove in tiles_to_remove:
@@ -161,6 +176,7 @@ func _on_connected()->void:
 	players[peer_id]=player_info
 	all_player_names[peer_id]=player_info.name
 	player_connected.emit(peer_id,player_info)
+	ask_to_send_register.rpc()
 
 
 func _on_other_connected(id:int)->void:
@@ -173,7 +189,7 @@ func _on_other_connected(id:int)->void:
 				load_joining_game.rpc_id(id,{metadata=main.get_save_metadata(),data=main.get_save_data()})
 		else:
 			set_difficulty.rpc_id(id,difficulty)
-	register_player.rpc_id(id,player_info)
+	#register_player.rpc_id(id,player_info)
 
 func _on_peer_disconnected(id:int)->void:
 	print(id, " disconnected")
@@ -187,7 +203,14 @@ func _on_peer_disconnected(id:int)->void:
 func get_player_name(id:int)->String:
 	if id in all_player_names:
 		return all_player_names[id]
+	push_error("unknown player name for id ",id)
 	return "???"
+
+
+@rpc("any_peer")
+func ask_to_send_register():
+	register_player.rpc_id(multiplayer.get_remote_sender_id(),player_info)
+
 
 @rpc("any_peer")
 func register_player(other_player_info)->void:
@@ -196,6 +219,7 @@ func register_player(other_player_info)->void:
 	players[id]=other_player_info
 	all_player_names[id]=other_player_info.name
 	id_remaps[id]=id
+	print(id, " registered", other_player_info, " new: ",new_player)
 	if new_player:
 		update_rich_presesnce_player_count()
 		player_connected.emit(id,other_player_info)

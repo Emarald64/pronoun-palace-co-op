@@ -263,20 +263,22 @@ func load_save_data(run_save):
 	tile_board.fill_board(true)
 
 func start_run():
+	var new_run=Game.loading_run_save==null
 	await super()
 	player.hide_sprite_on_death=false
 	
-	var non_sync_rng=RNG.new()
-	non_sync_rng.seed=rng.game.randi()^(multiplayer.get_unique_id()-1)
 	spell_select.rng.clown=load("res://mods/co-op/source/f#ed_up_clown_rng.gd").new()
-	spell_select.reseed(non_sync_rng)
-	rng.spell.reseed(non_sync_rng)
-	tile_board.reseed(non_sync_rng)
-	tile_board.pregenerate()
-	for spell in spell_container.get_spells():
-		spell.reseed(non_sync_rng)
-	if original_id==0:
-		original_id=multiplayer.get_unique_id()
+	if new_run:
+		var non_sync_rng=RNG.new()
+		non_sync_rng.seed=rng.game.randi()^(multiplayer.get_unique_id()-1)
+		spell_select.reseed(non_sync_rng)
+		rng.spell.reseed(non_sync_rng)
+		tile_board.reseed(non_sync_rng)
+		tile_board.pregenerate()
+		for spell in spell_container.get_spells():
+			spell.reseed(non_sync_rng)
+		if original_id==0:
+			original_id=multiplayer.get_unique_id()
 	
 	# add coop to the steam rich presence
 	Bridge.set_rich_presence_key("character", "(co-op) "+StringManager.get_string("character/" + player.id + "/title"))
