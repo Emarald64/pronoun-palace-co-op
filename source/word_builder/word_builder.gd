@@ -18,6 +18,7 @@ var waiting_for_peers_to_submit:=false
 var log_all_damage_updates:=false
 
 var edjusted_peers_ui:=false
+var ending_turn:=false
 
 var others_queued_words:Dictionary[int,PackedStringArray]={}
 var others_submitted_words:Dictionary[int,PackedStringArray]={}
@@ -166,7 +167,8 @@ func on_player_turn_ending() -> void :
 
 func confirm_word(do_end_turn: = true, do_charge_spells: = true):
 	# track wildcards for stats
-	for tile in word_holder.tiles:
+	ending_turn=do_end_turn
+	for tile in get_all_tiles():
 		if tile.has_status(TileStatus.DICE):
 			main.extra_stats.dice_used+=1
 		if tile.has_effect(Globals.TileEffect.SLASHED):
@@ -180,15 +182,16 @@ func confirm_word(do_end_turn: = true, do_charge_spells: = true):
 				if letter in Letters.SUITS:
 					main.extra_stats.suits_used+=1
 	
-	if not do_end_turn:
-		bonus_damage+=damage
-		damage=0
+	#if not do_end_turn:
+		#bonus_damage+=damage
+		#damage=0
 	await super(do_end_turn,do_charge_spells)
 	
 	if do_end_turn:
 		var current_encounter=main.run_stats.get_current_encounter()
 		if current_encounter!=null:
 			current_encounter.damage[-1]=last_turn_damage
+	ending_turn=false
 
 func player_disconnected(id:int)->void:
 	peer_attacks.erase(id)
@@ -285,9 +288,14 @@ func update_stats() -> void :
 	
 	if not main.candy_round:
 		if is_submitting:
-			damage=get_total_damage()
-			peer_attacks.clear()
-			bonus_damage=0
+			if ending_turn:
+				damage=get_total_damage()
+				peer_attacks.clear()
+				bonus_damage=0
+			else:
+				bonus_damage+=damage
+				damage=0
+				is_damaging=false
 		elif main.is_player_turn:
 			peer_stats_updated.rpc(get_attack_value(),defense,can_submit(),false,player.health,bruise)
 			main.peers_ui.update_total_damage_counter(get_total_damage())
@@ -326,3 +334,6 @@ func _on_finished_updating_stats(_words):
 			},
 			heighest_cany_round_tiles.filter(func (tile):return is_instance_valid(tile))
 		)
+	elif not is_submitting:
+		if bonus_damage!=0:
+			add_intent(CoOp.INTENTS.BONUS_DAMAGE,{damage=bonus_damage})

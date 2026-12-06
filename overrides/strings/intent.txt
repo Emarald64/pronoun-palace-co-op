@@ -55,3 +55,10 @@
 	:description:
 		Prevent submitting a word and continuing though the fight.
 		When the other players have killed the enemy, you will heal for {heal}, {"half of " if halved}the highest healing value you've obtained.
+
+:bonus_damage:
+	:name:
+		Bonus Damage
+	
+	:description:
+		Bonus damage from submitting without ending your turn. Not affected by multipliers.

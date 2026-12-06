@@ -25,6 +25,7 @@ const INTENTS:Dictionary[String,String]={
 	ECHO="echo",
 	ECHO_CURSED="echo_cursed",
 	CANDY_ROUND_HEALING="candy_round_healing",
+	BONUS_DAMAGE="bonus_damage"
 }
 
 ### Spells
