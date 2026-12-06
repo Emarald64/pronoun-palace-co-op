@@ -28,15 +28,16 @@ func update(damage_info:Dictionary):
 	
 	%DefendLabel.text=str(damage_info.defense)
 	
-	# adapted from battle_unit_bar
 	if Game.players[peer_id].character == Globals.CHARACTERS.EX:
 		if damage_info.health == 15:
 			%HealthLabel.text = "15.0%"
 		else:
 			var abv: float = maxf(0, damage_info.health - 0.5)
 			%HealthLabel.text = str(abv) + "%"
+		%HealthLabel.position.x=-4
 	else:
 		%HealthLabel.text=str(damage_info.health)
+		%HealthLabel.position.x=-12
 	
 	#print(damage_info)
 	$Panel.self_modulate=Color("aaff96") if damage_info.submitted else Color.WHITE
@@ -52,10 +53,11 @@ func set_dead(_dead:bool):
 	if dead:
 		$Panel.add_theme_stylebox_override("panel",load("res://mods/co-op/source/ui/sidebar/menu_ticket_left_dead.tres"))
 		%AttackSprite.texture=load("res://mods/co-op/arte/intents/candy_round_healing.png")
-		$Panel/MarginContainer.add_theme_constant_override("margin_right")
+		$Panel/MarginContainer.add_theme_constant_override("margin_right",10)
 	else:
 		$Panel.remove_theme_stylebox_override("panel")
 		%AttackSprite.texture=base_attack_sprite_texture.duplicate()
+		$Panel/MarginContainer.add_theme_constant_override("margin_right",4)
 	%DefendSprite.visible=not dead
 	%AttackSprite.get_node("ShadowCloner").clone_parent()
 	$Panel.get_node("ShadowCloner").clone_parent()

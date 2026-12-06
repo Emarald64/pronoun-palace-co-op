@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ca0e1cjsuwpar" path="res://mods/co-op/source/ui/sidebar/peer_damage_indecator.gd" id="1_2v5nw"]
 [ext_resource type="Script" uid="uid://djvucd2qnj8ls" path="res://mods/co-op/source/ui/shadow_cloner_stop_shaking.gd" id="2_0mr1q"]
-[ext_resource type="Texture2D" uid="uid://d1hrcojaw1lpk" path="res://mods/co-op/source/ui/character_icon_texture.tres" id="3_hhn7c"]
+[ext_resource type="Texture2D" uid="uid://d1hrcojaw1lpk" path="res://mods/co-op/source/ui/character_icon_texture.tres" id="3_qq0am"]
 [ext_resource type="PackedScene" uid="uid://dat3nkol372xh" path="res://source/ui/menu/generic/menu_page_shadow.tscn" id="4_qxdno"]
 [ext_resource type="Texture2D" uid="uid://riaajkj4lyl5" path="res://arte/ui/hearts.png" id="6_geh1x"]
 [ext_resource type="Texture2D" uid="uid://cvccvhijw625p" path="res://arte/ui/intents.png" id="7_0licq"]
@@ -75,7 +75,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_hhn7c")
+texture = ExtResource("3_qq0am")
 stretch_mode = 3
 
 [node name="ShadowCloner" parent="Panel/MarginContainer/PeerDamageIndecator/Control/CharacterIcon" unique_id=255702735 instance=ExtResource("4_qxdno")]
@@ -102,10 +102,10 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = -12.0
 offset_top = 7.0
-offset_right = 7.0
+offset_right = 8.0
 offset_bottom = 22.000021
 theme_type_variation = &"BoldOutlineLabel"
-text = "0"
+text = "26"
 horizontal_alignment = 2
 vertical_alignment = 2
 
