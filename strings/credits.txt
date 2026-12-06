@@ -36,3 +36,13 @@
 		Art:
 		Sneakernet
 		Redemption Round intent
+		Ghost Chararacter Icons
+
+::
+	Octowave
+	::
+		Art:
+		Blue Box
+		Sneakernet
+		Minute of Hate
+		Ghost Chararacter Icons
