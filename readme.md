@@ -14,7 +14,7 @@ Features:
   * 8 new multiplayer spells
   * Custom final boss fight
 
-<h3><a href="releases">Download here</a></h3>
+<h3><a href="https://github.com/Emarald64/pronoun-palace-co-op/releases">Download here</a></h3>
 
 # Send Love Letters
 
