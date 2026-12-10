@@ -16,18 +16,6 @@ var version_number:String
 
 const intent_icon_path:="res://mods/co-op/arte/intents/"
 
-const INTENTS:Dictionary[String,String]={
-	SPELL_SWAP="spell_swap",
-	PHONE_A_FRIEND_SEND="send_tiles",
-	PHONE_A_FRIEND_RECEIVE="receive_tiles",
-	PHONE_A_FRIEND_SEND_CURSED="send_tiles_cursed",
-	PHONE_A_FRIEND_RECIVE_CURSED="receive_tiles_cursed",
-	ECHO="echo",
-	ECHO_CURSED="echo_cursed",
-	CANDY_ROUND_HEALING="candy_round_healing",
-	BONUS_DAMAGE="bonus_damage"
-}
-
 ### Spells
 const SPELLS:Dictionary[StringName,String]={
 	PARTY_TELEPHONE=NAMESPACE+"party_telephone",
@@ -155,6 +143,40 @@ const TILE_DECOR={
 	TIMER=NAMESPACE+"timer",
 }
 
+
+#region Intents
+
+const INTENTS:Dictionary[String,String]={
+	SPELL_SWAP=NAMESPACE+"spell_swap",
+	PHONE_A_FRIEND_SEND=NAMESPACE+"send_tiles",
+	PHONE_A_FRIEND_RECEIVE=NAMESPACE+"receive_tiles",
+	PHONE_A_FRIEND_SEND_CURSED=NAMESPACE+"send_tiles_cursed",
+	PHONE_A_FRIEND_RECIVE_CURSED=NAMESPACE+"receive_tiles_cursed",
+	ECHO=NAMESPACE+"echo",
+	ECHO_CURSED=NAMESPACE+"echo_cursed",
+	CANDY_ROUND_HEALING=NAMESPACE+"candy_round_healing",
+	BONUS_DAMAGE=NAMESPACE+"bonus_damage",
+}
+
+const INTENT_FRAME={
+	INTENTS.SPELL_SWAP:0,
+	INTENTS.PHONE_A_FRIEND_RECEIVE:1,
+	INTENTS.PHONE_A_FRIEND_SEND:2,
+	INTENTS.ECHO:3,
+	INTENTS.PHONE_A_FRIEND_RECIVE_CURSED:4,
+	INTENTS.PHONE_A_FRIEND_SEND_CURSED:5,
+	INTENTS.ECHO_CURSED:6,
+	INTENTS.CANDY_ROUND_HEALING:7,
+	INTENTS.BONUS_DAMAGE:8,
+}
+
+const INTENT_STATUSES={
+	INTENTS.PHONE_A_FRIEND_RECIVE_CURSED:[Globals.TileStatus.CURSED],
+	INTENTS.PHONE_A_FRIEND_SEND_CURSED:[Globals.TileStatus.CURSED],
+	INTENTS.ECHO_CURSED:[Globals.TileStatus.CURSED],
+}
+#endregion
+
 ## Callbacks
 const CALLBACKS={
 	REVIVE_EARLY=NAMESPACE+"player_pre_revived",
@@ -218,16 +240,16 @@ const CURSES={
 var unloaded_intents:Array[String]=INTENTS.values()
 
 
-func _process(_delta: float) -> void:
-	for intent in unloaded_intents:
-		var path=intent_icon_path+intent+".png"
-		var status=ResourceLoader.load_threaded_get_status(path)
-		if status==ResourceLoader.THREAD_LOAD_LOADED:
-			CustomIntent.custom_intent_icons[intent]=ResourceLoader.load_threaded_get(path)
-			unloaded_intents.erase(intent)
-		elif status!=ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			push_error("Error threaded loading ",path," code: ",status)
-			unloaded_intents.erase(intent)
+#func _process(_delta: float) -> void:
+	#for intent in unloaded_intents:
+		#var path=intent_icon_path+intent+".png"
+		#var status=ResourceLoader.load_threaded_get_status(path)
+		#if status==ResourceLoader.THREAD_LOAD_LOADED:
+			#CustomIntent.custom_intent_icons[intent]=ResourceLoader.load_threaded_get(path)
+			#unloaded_intents.erase(intent)
+		#elif status!=ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			#push_error("Error threaded loading ",path," code: ",status)
+			#unloaded_intents.erase(intent)
 
 
 func _ready()->void:
@@ -248,8 +270,8 @@ func _ready()->void:
 	print("coop mod version:",COOP_VERSION)
 	#var scene_tree=get_tree()
 		
-	for intent in INTENTS.values():
-		ResourceLoader.load_threaded_request(intent_icon_path+intent+".png")
+	#for intent in INTENTS.values():
+		#ResourceLoader.load_threaded_request(intent_icon_path+intent+".png")
 	
 	await get_tree().process_frame
 	#Game.coop=self
@@ -284,6 +306,7 @@ func register_callbacks(helper: CallbackHelper) -> void:
 	helper.add_callback(Callbacks.REGISTER_SPELLS.MOD,register_spells,0)
 	helper.add_callback(Callbacks.REGISTER_STATUSES.MOD,register_statuses,0)
 	helper.add_callback(Callbacks.REGISTER_TILE_DECOR.MOD,register_tile_decor,0)
+	helper.add_callback(Callbacks.REGISTER_INTENTS.MOD,register_intents,0)
 
 
 func register_spells():
@@ -307,8 +330,8 @@ func register_tile_decor() -> void:
 	TileDecorRegistry.register(self, TILE_DECOR.values())
 
 
-func get_spell_ids() -> Array[String]:
-	return SPELLS.values()
+func register_intents() -> void:
+	IntentRegistry.register(self, INTENTS.values(), load("res://mods/co-op/source/ui/intents/coop_intent_data.gd"))
 
 
 func get_run_save_data() -> Dictionary:

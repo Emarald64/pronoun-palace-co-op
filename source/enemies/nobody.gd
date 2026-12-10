@@ -217,44 +217,34 @@ func _on_player_died_or_dc(peer_id:int):
 func display_intent():
 	match next_move:
 		"swap_big":
-			add_intent(Intent.EXPAND_BOARD, {size_x = 4, size_y = 5})
+			add_intent(Intents.EXPAND_BOARD, {size_x = 4, size_y = 5})
 			var swapping_board:bool=tile_board.num_columns==5 and tile_board.num_rows==2
 			if swapping_board:
-				add_intent(Intent.ATTACK, {damage=moves.swap_big.second_damage})
+				add_intent(Intents.ATTACK, {damage=moves.swap_big.second_damage})
 			else:
-				add_intent(Intent.ATTACK, {damage=moves.swap.first_damage})
+				add_intent(Intents.ATTACK, {damage=moves.swap.first_damage})
 			#add_intent(Intent.ATTACK, {damage=(moves.swap.first_damage if regular_board else moves.swap_big.second_damage)})
 			add_intent(CoOp.INTENTS.SPELL_SWAP)
 		"swap_small":
-			add_intent(Intent.EXPAND_BOARD, {size_x = 2, size_y = 5})
+			add_intent(Intents.EXPAND_BOARD, {size_x = 2, size_y = 5})
 			if tile_board.num_columns==5 and tile_board.num_rows==4:
-				add_intent(Intent.ATTACK,{damage=moves.swap_small.second_damage})
+				add_intent(Intents.ATTACK,{damage=moves.swap_small.second_damage})
 			else:
-				add_intent(Intent.ATTACK,{damage=moves.swap.first_damage})
-			#add_intent(Intent.ATTACK, {damage=(moves.swap.first_damage if regular_board else moves.swap_small.second_damage)})
+				add_intent(Intents.ATTACK,{damage=moves.swap.first_damage})
+			#add_intent(Intents.ATTACK, {damage=(moves.swap.first_damage if regular_board else moves.swap_small.second_damage)})
 			add_intent(CoOp.INTENTS.SPELL_SWAP)
 		"phone_a_friend_recive":
 			add_intent(CoOp.INTENTS.PHONE_A_FRIEND_RECEIVE, {partner=Game.players[swap_partner].name})
-			add_intent(Intent.APPLY_STATUS, {
-				name_override=CoOp.INTENTS.PHONE_A_FRIEND_RECIVE_CURSED,
-				description_override=CoOp.INTENTS.PHONE_A_FRIEND_RECIVE_CURSED,
-				count=moves.phone_a_friend_recive.cursed_num,
-				status=TileStatus.CURSED
-			})
-			add_intent(Intent.PREPARING)
+			add_intent(CoOp.INTENTS.PHONE_A_FRIEND_RECIVE_CURSED, {count=moves.phone_a_friend_recive.cursed_num})
+			add_intent(Intents.PREPARING)
 		"phone_a_friend_send":
 			add_intent(CoOp.INTENTS.PHONE_A_FRIEND_SEND, {partner=Game.players[swap_partner].name})
-			add_intent(Intent.APPLY_STATUS, {
-				name_override=CoOp.INTENTS.PHONE_A_FRIEND_SEND_CURSED,
-				description_override=CoOp.INTENTS.PHONE_A_FRIEND_SEND_CURSED,
-				count=moves.phone_a_friend_recive.cursed_num,
-				status=TileStatus.CURSED
-			})
-			add_intent(Intent.ATTACK, {damage=moves.phone_a_friend_send.damage})
+			add_intent(CoOp.INTENTS.PHONE_A_FRIEND_SEND_CURSED, {count=moves.phone_a_friend_recive.cursed_num})
+			add_intent(Intents.ATTACK, {damage=moves.phone_a_friend_send.damage})
 		"attack_big","attack_small":
-			add_intent(Intent.ATTACK, get_general_attack_intent_context())
+			add_intent(Intents.ATTACK, get_general_attack_intent_context())
 		"solo_concentration":
-			add_intent(Intent.CONCENTRATION,{
+			add_intent(Intents.CONCENTRATION,{
 				damage=get_multitude_attack_damage(),
 				original_damage=moves.solo_concentration.damage,
 				reduce_by = 1, 
@@ -263,23 +253,18 @@ func display_intent():
 			if Game.players.size()>main.dead_players.size()+1:
 				add_intent(CoOp.INTENTS.SPELL_SWAP)
 			if tile_board.num_columns!=4:
-				add_intent(Intent.SHRINK_BOARD, {size_x = 4, size_y = 4})
+				add_intent(Intents.SHRINK_BOARD, {size_x = 4, size_y = 4})
 		"solo_echo":
 			add_intent(CoOp.INTENTS.ECHO,{first_time=recived_phone_a_friend_data.is_empty()})
 			#add_intent("echo_cursed", {count=moves.solo_echo.cursed,status=TileStatus.CURSED})
-			add_intent(Intent.APPLY_STATUS, {
-				name_override=CoOp.INTENTS.ECHO_CURSED,
-				description_override=CoOp.INTENTS.ECHO_CURSED,
-				count=moves.solo_echo.cursed_num,
-				status=TileStatus.CURSED
-			})
+			add_intent(CoOp.INTENTS.ECHO_CURSED, {count=moves.solo_echo.cursed_num})
 			#add_intent(Intent.ATTACK,{damage=moves.solo_attack.damage})
 			if tile_board.num_columns!=4:
-				add_intent(Intent.SHRINK_BOARD, {size_x = 4, size_y = 4})
+				add_intent(Intents.SHRINK_BOARD, {size_x = 4, size_y = 4})
 		"solo_attack":
-			add_intent(Intent.ATTACK, {damage=moves.solo_attack.damage})
+			add_intent(Intents.ATTACK, {damage=moves.solo_attack.damage})
 			if tile_board.num_columns!=4:
-				add_intent(Intent.SHRINK_BOARD, {size_x = 4, size_y = 4})
+				add_intent(Intents.SHRINK_BOARD, {size_x = 4, size_y = 4})
 
 func _get_health_scaling():
 	return [65, 75, 85, 100]
