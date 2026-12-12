@@ -18,3 +18,17 @@ func set_player_info(player_info:Dictionary,id:int):
 
 func update_player_icon():
 	%CharacterIcon.texture=await CoOp.get_character_icon(player_id,true)
+
+
+func kick_player():
+	if multiplayer.is_server():
+		multiplayer.multiplayer_peer.disconnect_peer(player_id)
+
+
+func _on_mouse_entered() -> void:
+	if multiplayer.is_server():
+		%ServerButtons.show()
+
+
+func _on_mouse_exited() -> void:
+	%ServerButtons.hide()

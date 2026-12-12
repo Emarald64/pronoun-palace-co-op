@@ -60,12 +60,14 @@ func host_pressed():
 		var responce=await Steam.lobby_created
 		if responce[0]==Steam.Result.RESULT_OK:
 			Game.steam_lobby_id=responce[1]
-			Steam.setLobbyData(Game.steam_lobby_id,"co-op_version",CoOp.COOP_VERSION)
 			Steam.setLobbyData(Game.steam_lobby_id,"difficulty",str(Game.difficulty))
 			Steam.setLobbyData(Game.steam_lobby_id,"seed"," ")
 			Steam.setLobbyData(Game.steam_lobby_id,"challenge",Game.active_challenge)
+			Steam.setLobbyData(Game.steam_lobby_id,"co-op_version",CoOp.COOP_VERSION)
+			Steam.setLobbyData(Game.steam_lobby_id,"mods",",".join(ModLoader.get_active_mod_ids(true)).left(8191))
 			print("sucessfully created lobby with id ",Game.steam_lobby_id)
 			var peer=SteamMultiplayerPeer.new()
+			peer.set_debug_level(SteamMultiplayerPeer.DEBUG_LEVEL_PEER)
 			peer.server_relay=true
 			peer.host_with_lobby(Game.steam_lobby_id)
 			multiplayer.multiplayer_peer=peer
@@ -113,6 +115,7 @@ func go_to_lobby():
 		#await screen_wipe.screen_covered
 		var saved_run=SaveManager.get_save().get_saved_run(true)
 		Steam.setLobbyData(Game.steam_lobby_id,"seed",saved_run.metadata.seed)
+		Steam.setLobbyData(Game.steam_lobby_id,"difficulty",str(saved_run.metadata.difficulty))
 		Game.load_run(saved_run)
 	else:
 		menu_controller.set_menu(lobby)

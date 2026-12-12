@@ -1,6 +1,8 @@
 extends MenuPanel
 @export var steam_join_menu:MenuPanel
 
+@onready var filter_menu=%LobbyFilterMenu
+
 func animate_appear(instant: bool = false) -> void:
 	await sequenced_appear([$LobbySearch,$LobbyFilterMenu,$RefreshButton],instant,.05,true)
 

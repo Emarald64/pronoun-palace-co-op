@@ -221,7 +221,7 @@ const CUSTOM_CHARACTER_ICONS:Dictionary[int,Texture2D]={
 	76561198057895955:preload("res://mods/co-op/arte/ui/player_icons/starblock.png"),#Starblock
 	76561199096565403:preload("res://mods/co-op/arte/ui/player_icons/teoc.png"),#TeoC
 	76561199089530630:preload("res://mods/co-op/arte/ui/player_icons/tenex.png"),#Tenex
-	76561198365921509:preload("res://mods/co-op/arte/ui/player_icons/wiffleNanny.png"),#wifflenany
+	76561198365921509:preload("res://mods/co-op/arte/ui/player_icons/wiffleNanny.png"),#wifflenanny
 	76561199379043101:preload("res://mods/co-op/arte/ui/player_icons/krispotrait.png"),#niko
 }
 
@@ -237,7 +237,7 @@ const CURSES={
 	SHIMMERING="shimmering"
 }
 
-var unloaded_intents:Array[String]=INTENTS.values()
+# var unloaded_intents:Array[String]=INTENTS.values()
 
 
 #func _process(_delta: float) -> void:
@@ -275,6 +275,9 @@ func _ready()->void:
 	
 	await get_tree().process_frame
 	#Game.coop=self
+
+	Steam.initAuthentication()
+	Steam.initRelayNetworkAccess()
 
 	var cmdline_args:=OS.get_cmdline_args()
 	var connect_arg_pos:=cmdline_args.find("+connect_lobby")
@@ -403,7 +406,7 @@ static func get_character_icon(peer_id:int,use_steam_avatar:=false)->Texture2D:
 				return steam_avatar
 		
 		var character_texture:Texture2D
-		if Game.is_in_run() and peer_id in Game.main.dead_players:
+		if Game.is_in_run() and Game.main and peer_id in Game.main.dead_players:
 			character_texture=load("res://mods/co-op/source/ui/character_ghost_icon_texture.tres").duplicate()
 		else:
 			character_texture=load("res://mods/co-op/source/ui/character_icon_texture.tres").duplicate()
@@ -414,3 +417,22 @@ static func get_character_icon(peer_id:int,use_steam_avatar:=false)->Texture2D:
 
 static func get_mod_callback_ids(indetifiers:Array[String])->Array[int]:
 	return indetifiers.map(CallbackManager.get_mod_callback_id)
+
+static func can_join_lobby(lobby_id:int) -> bool:
+	if Steam.getLobbyData(lobby_id,"co-op_version") != CoOp.COOP_VERSION:
+		return false
+	
+	#print(Steam.getLobbyData(lobby_id,"mods"))
+	#print(",".join(ModLoader.get_active_mod_ids(true)).left(8191))
+	if Steam.getLobbyData(lobby_id,"mods") != ",".join(ModLoader.get_active_mod_ids(true)).left(8191):
+		return false
+	
+	var lobby_seed=Steam.getLobbyData(lobby_id,"seed")
+	if lobby_seed!=" ":
+		var metadata=SaveManager.get_save().get_saved_run(false).metadata
+		
+		if not SaveFile.get_run_playable(metadata,false).playable \
+		or metadata.seed != lobby_seed:
+			return false
+	
+	return true

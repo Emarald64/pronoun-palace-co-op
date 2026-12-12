@@ -1,5 +1,7 @@
 extends Status
 
+static var tiles_waiting_on_remove:=0
+
 var time_left:=60000
 var timer_decor:TileDecor
 #var timer_label:DebossLabel
@@ -71,6 +73,9 @@ func update_label():
 func time_out():
 	if tile.is_preview or tile.is_projectile:
 		return
+	
+	tiles_waiting_on_remove+=1
+	Game.main.interrupting_player=true
 	await tile.word_builder.remove_tiles()
 	var tile_board=tile.tile_board
 	await tile_board.wait_for_idle_tiles()
@@ -82,6 +87,11 @@ func time_out():
 	
 	if not tile.has_status(TileStatus.BOMB):
 		tile_board.launch_tile(tile)
+	
+	tiles_waiting_on_remove-=1 
+	if tiles_waiting_on_remove<=0:
+		assert(tiles_waiting_on_remove==0, "negative tiles waiting to be removed, you double removed a tile, you dumb idiot")
+		Game.main.interrupting_player=false
 	
 
 func _on_timer_stopped(elapsed_time:int):

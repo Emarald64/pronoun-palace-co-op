@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dkg0g441tk014" path="res://mods/co-op/source/ui/menu/lobby_search/steam_lobby_entry.gd" id="1_mnnfb"]
 [ext_resource type="PackedScene" uid="uid://bmihv37bkvnyh" path="res://source/ui/icons/difficulty_icon.tscn" id="2_gge1b"]
-[ext_resource type="Script" uid="uid://blxt2xfbu02t5" path="res://source/ui/generic/string_key_label.gd" id="3_yekkh"]
+[ext_resource type="PackedScene" uid="uid://dat3nkol372xh" path="res://source/ui/menu/generic/menu_page_shadow.tscn" id="3_2aji6"]
+[ext_resource type="Script" uid="uid://7xvadspst3p5" path="res://source/ui/generic/hover_handler.gd" id="4_3naas"]
+[ext_resource type="PackedScene" uid="uid://dbhaaf1t7g5wh" path="res://source/ui/menu/save_select/save_edit_button.tscn" id="4_7o4wp"]
+[ext_resource type="Texture2D" uid="uid://b8nfwhbkg2j6b" path="res://mods/co-op/arte/ui/join_icon.png" id="5_2aji6"]
+[ext_resource type="PackedScene" uid="uid://dgtvtcn5lo1dl" path="res://source/ui/tooltip/menu_tooltip_collision.tscn" id="5_ai503"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yekkh"]
 bg_color = Color(0.1, 0.1, 0.1, 0.6)
@@ -12,76 +16,125 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="MarginContainer" type="MarginContainer" unique_id=996799715]
-offset_right = 191.0
-offset_bottom = 36.0
+[node name="SteamLobbyEntry" type="MarginContainer" unique_id=1763615599]
+offset_right = 187.0
+offset_bottom = 44.0
+script = ExtResource("1_mnnfb")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=996799715]
+layout_mode = 2
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
-script = ExtResource("1_mnnfb")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1411186859]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1411186859]
 layout_mode = 2
 
-[node name="Control" type="Control" parent="HBoxContainer" unique_id=246109428]
+[node name="Control" type="Button" parent="MarginContainer/HBoxContainer" unique_id=611351756]
 custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_vertical = 4
+flat = true
 
-[node name="DifficultyIcon" parent="HBoxContainer/Control" unique_id=872184676 instance=ExtResource("2_gge1b")]
+[node name="DifficultyIcon" parent="MarginContainer/HBoxContainer/Control" unique_id=872184676 instance=ExtResource("2_gge1b")]
 unique_name_in_owner = true
 frame = 11
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1024463485]
+[node name="ShadowCloner" parent="MarginContainer/HBoxContainer/Control/DifficultyIcon" unique_id=255702735 node_paths=PackedStringArray("clone_offset") instance=ExtResource("3_2aji6")]
+position = Vector2(2, 2)
+clone_offset = NodePath("..")
+
+[node name="HoverHandler" type="Node2D" parent="MarginContainer/HBoxContainer/Control" unique_id=2116940461 node_paths=PackedStringArray("hovering", "source")]
+script = ExtResource("4_3naas")
+hovering = NodePath("../DifficultyIcon")
+source = NodePath("..")
+hovered_position = Vector2(0, -2)
+pressed_position = Vector2(0, -1)
+metadata/_custom_type_script = "uid://7xvadspst3p5"
+
+[node name="MenuTooltipCollision" parent="MarginContainer/HBoxContainer/Control" unique_id=1758529479 node_paths=PackedStringArray("focus_source") instance=ExtResource("5_ai503")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+string_identifier = "/mod/co-op/menu/join"
+position_offset = Vector2(0, -4)
+focus_source = NodePath("..")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1024463485]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="Title" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=68395152]
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=68395152]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MainMenuLabel"
 text = "Title"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1337194852]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1337194852]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="CharacterIcons" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=560878767]
+[node name="CharacterIcons" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=560878767]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = -4
 
-[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=301439360]
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=301439360]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 
-[node name="MemberCount" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1331773961]
+[node name="MemberCount" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1331773961]
 unique_name_in_owner = true
 layout_mode = 2
 text = "2/16"
 
-[node name="Button" type="Button" parent="HBoxContainer" unique_id=206948259]
+[node name="JoinContainer" type="MarginContainer" parent="MarginContainer" unique_id=662374206]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/margin_right = 24
+
+[node name="JoinButton" parent="MarginContainer/JoinContainer" unique_id=1209508982 instance=ExtResource("4_7o4wp")]
+visible = false
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+string_identifier = "/mod/co-op/menu/join"
+
+[node name="MenuIcon" parent="MarginContainer/JoinContainer/JoinButton" index="0" unique_id=7840853]
+custom_minimum_size = Vector2(30, 30)
+offset_right = 30.0
+offset_bottom = 30.0
+texture = ExtResource("5_2aji6")
+hv_frames = Vector2i(1, 1)
+string_identifier = "/mod/co-op/menu/join"
+shadow_offset = Vector2(2, 2)
+
+[node name="Button" type="Button" parent="." unique_id=206948259]
+visible = false
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_yekkh")
+flat = true
 
-[node name="StringKeyLabel" type="Label" parent="HBoxContainer/Button" unique_id=130250589]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 14
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("3_yekkh")
-key = "/mod/co-op/menu/join"
-metadata/_custom_type_script = "uid://blxt2xfbu02t5"
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/Control" to="." method="_join_pressed"]
+[connection signal="pressed" from="MarginContainer/JoinContainer/JoinButton" to="." method="_join_pressed"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_join_pressed"]
 
-[connection signal="pressed" from="HBoxContainer/Button" to="." method="_join_pressed"]
+[editable path="MarginContainer/JoinContainer/JoinButton"]

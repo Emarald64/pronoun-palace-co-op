@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://c7vkruvb0xnsn" path="res://fonts/RobotoSlab-Bold.ttf" id="1_ths84"]
 [ext_resource type="Texture2D" uid="uid://bgwg7l7342mks" path="res://arte/ui/not_radio_button.png" id="2_30tqj"]
 [ext_resource type="Texture2D" uid="uid://ba6saom44vi0c" path="res://mods/co-op/arte/ui/checkbox_disabled.png" id="3_30tqj"]
+[ext_resource type="Texture2D" uid="uid://cq4pqb6ei6weh" path="res://arte/ui/menu_paper/pink_ticket_extra_wide.png" id="4_3jide"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dsnvv"]
 atlas = ExtResource("2_30tqj")
@@ -34,18 +35,26 @@ bg_color = Color(0, 0, 0, 0)
 border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83nx3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3jide"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.25, 0.25, 0.25, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.175, 0.175, 0.175, 1)
+bg_color = Color(1, 1, 1, 0.1882353)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 corner_detail = 5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qb3rt"]
+texture = ExtResource("4_3jide")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 20.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [resource]
 CheckBox/colors/font_color = Color(0, 0, 0, 1)
@@ -72,8 +81,11 @@ LineEdit/colors/selection_color = Color(0.5, 0.5, 0.5, 1)
 LineEdit/font_sizes/font_size = 14
 LineEdit/styles/normal = SubResource("StyleBoxFlat_n4y2n")
 OptionButton/font_sizes/font_size = 12
+PopupMenu/colors/font_color = Color(0, 0, 0, 1)
+PopupMenu/colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
 PopupMenu/font_sizes/font_size = 12
-PopupMenu/styles/panel = SubResource("StyleBoxFlat_83nx3")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_3jide")
+PopupMenu/styles/panel = SubResource("StyleBoxTexture_qb3rt")
 SpinBox/colors/down_icon_modulate = Color(0, 0, 0, 1)
 SpinBox/colors/down_pressed_icon_modulate = Color(0.050980393, 0.050980393, 0.050980393, 1)
 SpinBox/colors/up_icon_modulate = Color(0, 0, 0, 1)

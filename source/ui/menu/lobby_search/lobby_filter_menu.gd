@@ -14,10 +14,20 @@ func _ready():
 func _on_start_appearing():
 	apply_filters()
 
+
+func is_rejoining_game() -> bool:
+	return %CheckSeed.button_pressed
+
+
+func is_friends_lobbies() -> bool:
+	return %FriendsLobbies.is_friends_only()
+
+
 func apply_filters():
-	Steam.addRequestLobbyListDistanceFilter(%Distance.get_selected_id())
-	#var metadata=SaveManager.get_save().get_saved_run(false)
-	if not Input.is_key_pressed(KEY_PAGEDOWN):
-		Steam.addRequestLobbyListStringFilter("co-op_version",CoOp.COOP_VERSION,Steam.LobbyComparison.LOBBY_COMPARISON_EQUAL)
-		Steam.addRequestLobbyListStringFilter("seed",run_seed if %CheckSeed.button_pressed else " ",Steam.LobbyComparison.LOBBY_COMPARISON_EQUAL)
+	if not is_friends_lobbies():
+		Steam.addRequestLobbyListDistanceFilter(%Distance.get_selected_id())
+		#var metadata=SaveManager.get_save().get_saved_run(false)
+		if not Input.is_key_pressed(KEY_PAGEDOWN):
+			Steam.addRequestLobbyListStringFilter("co-op_version",CoOp.COOP_VERSION,Steam.LobbyComparison.LOBBY_COMPARISON_EQUAL)
+			Steam.addRequestLobbyListStringFilter("seed",run_seed if is_rejoining_game() else " ",Steam.LobbyComparison.LOBBY_COMPARISON_EQUAL)
 	refresh.emit()

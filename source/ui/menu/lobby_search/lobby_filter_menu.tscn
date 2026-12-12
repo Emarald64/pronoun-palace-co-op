@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://drgtw8sp4tp8n" path="res://source/library/anim_player.gd" id="2_7as0y"]
 [ext_resource type="Script" uid="uid://cfpkpmdehkp8u" path="res://source/ui/generic/shadow_cloner.gd" id="2_7ktls"]
 [ext_resource type="Script" uid="uid://blxt2xfbu02t5" path="res://source/ui/generic/string_key_label.gd" id="2_j06b6"]
+[ext_resource type="PackedScene" uid="uid://w0t8yta2bxfi" path="res://source/ui/menu/leaderboard/leaderboard_filter_button.tscn" id="3_xlk7a"]
+[ext_resource type="Texture2D" uid="uid://b5rkrkahaes77" path="res://arte/ui/leaderboard_filter_icons.png" id="4_4odvo"]
 
 [sub_resource type="Animation" id="Animation_7ktls"]
 length = 0.001
@@ -92,7 +94,7 @@ anchor_bottom = 0.5
 offset_left = -133.0
 offset_top = -97.0
 offset_right = 7.999817
-offset_bottom = 3.0
+offset_bottom = 6.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_type_variation = &"MenuTicketRight"
@@ -111,10 +113,11 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer" unique_id=1770059088]
 layout_mode = 2
+theme_override_constants/separation = 3
 
 [node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer" unique_id=753497270]
 layout_mode = 2
-theme_type_variation = &"HeaderLarge"
+theme_type_variation = &"MainMenuLabel"
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 script = ExtResource("2_j06b6")
@@ -133,6 +136,7 @@ metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
 [node name="Distance" type="OptionButton" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1471246346]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 8
@@ -148,6 +152,35 @@ popup/item_2/id = 2
 popup/item_3/text = "Worldwide"
 popup/item_3/id = 3
 
+[node name="FriendsLobbies" parent="PositionRoot/Panel/MarginContainer/VBoxContainer" unique_id=2095180669 instance=ExtResource("3_xlk7a")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/FriendsLobbies" index="0" unique_id=1749457158]
+alignment = 2
+
+[node name="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/FriendsLobbies/HBoxContainer" index="1" unique_id=676907346]
+size_flags_horizontal = 3
+theme_type_variation = &"MenuDescriptionLabel"
+
+[node name="Button" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/FriendsLobbies/HBoxContainer" index="2" unique_id=1366708631]
+custom_minimum_size = Vector2(25, 20)
+
+[node name="MenuIcon" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/FriendsLobbies/HBoxContainer/Button" index="0" unique_id=7840853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/FriendsLobbies/HBoxContainer/Button/MenuIcon" index="0" unique_id=1061120260]
+texture = ExtResource("4_4odvo")
+offset = Vector2(12.5, 10)
+hframes = 2
+
 [node name="RejoinGame" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer" unique_id=783470405]
 unique_name_in_owner = true
 layout_mode = 2
@@ -162,6 +195,7 @@ metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
 [node name="CheckSeed" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/RejoinGame" unique_id=1326600486]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(-1, 20)
 layout_mode = 2
 
 [node name="ShadowCloner" type="Node2D" parent="PositionRoot/Panel" unique_id=508375791]
@@ -173,3 +207,6 @@ metadata/_custom_type_script = "uid://cfpkpmdehkp8u"
 libraries/ = SubResource("AnimationLibrary_mu8uq")
 script = ExtResource("2_7as0y")
 metadata/_custom_type_script = "uid://drgtw8sp4tp8n"
+
+[editable path="PositionRoot/Panel/MarginContainer/VBoxContainer/FriendsLobbies"]
+[editable path="PositionRoot/Panel/MarginContainer/VBoxContainer/FriendsLobbies/HBoxContainer/Button/MenuIcon"]

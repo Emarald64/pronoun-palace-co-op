@@ -1,14 +1,17 @@
 extends MenuPanel
 
 var lobby_entries:Array[Control]=[]
+var hidden_lobby_entries:Array[Control]=[]
 var lobby_entries_by_id:Dictionary[int,Control]={}
 var lobby_entry_scene:PackedScene=load("res://mods/co-op/source/ui/menu/lobby_search/steam_lobby_entry.tscn")
+var loading_friends_lobbies:Dictionary[int,Array]={}
+
 signal go_to_join_menu
 
 #signal apply_filters
 
 func _ready():
-	Steam.lobby_match_list.connect(_on_lobby_match_list)
+	Steam.lobby_match_list.connect(set_lobby_ids)
 	start_appearing.connect(_on_start_appear)
 	Steam.lobby_data_update.connect(_on_lobby_data_update)
 
@@ -18,36 +21,79 @@ func _on_start_appear() -> void:
 func refresh_lobbies():
 	for lobby_entry in lobby_entries:
 		lobby_entry.hide()
+	%SearchingLobbies.show()
+	%NoLobbies.hide()
+	hidden_lobby_entries=lobby_entries
+	lobby_entries=[]
+	loading_friends_lobbies.clear()
 	%SectionedPanel.update_panels()
 	#apply_filters.emit()
 	#Steam.addRequestLobbyListStringFilter("seed","",Steam.LobbyComparison.LOBBY_COMPARISON_EQUAL)
-	Steam.requestLobbyList()
-	print("requested lobbies refresh")
+	#add_lobby_entry(0)
+	#add_lobby_entry(0)
+	#add_lobby_entry(0)
+	if get_parent().filter_menu.is_friends_lobbies():
+		get_friends_lobbies()
+	else:
+		Steam.requestLobbyList()
+		print("requested lobbies refresh")
 
-func _on_lobby_match_list(lobby_ids:Array):
+func get_friends_lobbies():
+	const PROPAL_STEAM_ID=3618850
+	#var lobby_id_to_friends={}
+	print("getting friends' lobbies")
+	for i in Steam.getFriendCount(Steam.FRIEND_FLAG_IMMEDIATE):
+		var friend_id=Steam.getFriendByIndex(i,Steam.FRIEND_FLAG_IMMEDIATE)
+		var game_info=Steam.getFriendGamePlayed(friend_id)
+		#print(friend_id,": ",game_info)
+		if not game_info.is_empty() and game_info.id==PROPAL_STEAM_ID and game_info.lobby is not String and game_info.lobby>0:
+			if game_info.lobby not in loading_friends_lobbies:
+				Steam.requestLobbyData(game_info.lobby)
+				loading_friends_lobbies[game_info.lobby]=[friend_id]
+			else:
+				loading_friends_lobbies[game_info.lobby].append(friend_id)
+	
+	#%SearchingLobbies.hide()
+	#for lobby_id in loading_friends_lobbies:
+		#add_lobby_entry(lobby_id)
+	
+	if loading_friends_lobbies.is_empty():
+		%NoLobbies.show()
+
+func set_lobby_ids(lobby_ids:Array):
 	#print_debug(lobby_ids)
-	var new_lobby_entries:Array[Control]=[]
+	#var new_lobby_entries:Array[Control]=[]
 	
 	for lobby_id in lobby_ids:
-		var lobby_entry:Control
-		if lobby_entries.is_empty():
-			lobby_entry=lobby_entry_scene.instantiate()
-			%SectionedPanel.contents_box.add_child(lobby_entry)
-			lobby_entry.pressed.connect(join_lobby)
-		else:
-			lobby_entry=lobby_entries.pop_front()
-			lobby_entry.show()
-		lobby_entry.set_lobby_id(lobby_id)
-		new_lobby_entries.append(lobby_entry)
-		lobby_entries_by_id[lobby_id]=lobby_entry
+		add_lobby_entry(lobby_id)
 	
-	for old_lobby_entry in lobby_entries:
-		old_lobby_entry.queue_free()
+	#for old_lobby_entry in lobby_entries:
+		#old_lobby_entry.queue_free()
 	
-	lobby_entries=new_lobby_entries
+	#lobby_entries=new_lobby_entries
+	%SearchingLobbies.hide()
+	if lobby_ids.is_empty():
+		%NoLobbies.show()
+
+
+func add_lobby_entry(lobby_id:int):
+	var lobby_entry:Control
+	if hidden_lobby_entries.is_empty():
+		lobby_entry=lobby_entry_scene.instantiate()
+		%SectionedPanel.contents_box.add_child(lobby_entry)
+		lobby_entry.pressed.connect(join_lobby)
+	else:
+		lobby_entry=hidden_lobby_entries.pop_front()
+		lobby_entry.show()
+	lobby_entry.set_lobby_id(lobby_id)
+	lobby_entries.append(lobby_entry)
+	lobby_entries_by_id[lobby_id]=lobby_entry
 	%SectionedPanel.update_panels()
+	%SearchingLobbies.hide()
+
 
 func join_lobby(lobby_id:int):
+	if not active: return
 	AudioManager.play_sound(Sounds.UI.MENU_BUTTON)
 	Steam.joinLobby(lobby_id)
 	Game.steam_lobby_id=lobby_id
@@ -61,5 +107,18 @@ func join_lobby(lobby_id:int):
 		push_error("error joining lobby, code: ",lobby_joined_response)
 
 func _on_lobby_data_update(success:bool,lobby_id:int,_member_id:int):
-	if success and lobby_id in lobby_entries_by_id:
-		lobby_entries_by_id[lobby_id].lobby_updated()
+	if success:
+		if lobby_id in lobby_entries_by_id:
+			lobby_entries_by_id[lobby_id].lobby_updated()
+		if lobby_id in loading_friends_lobbies:
+			if CoOp.can_join_lobby(lobby_id) \
+			and (Steam.getLobbyData(lobby_id,"seed")==" ") != get_parent().filter_menu.is_rejoining_game():
+				add_lobby_entry(lobby_id)
+				add_lobby_entry(lobby_id)
+				add_lobby_entry(lobby_id)
+			
+			loading_friends_lobbies.erase(lobby_id)
+			
+			if loading_friends_lobbies.is_empty() and lobby_entries.is_empty():
+				%SearchingLobbies.hide()
+				%NoLobbies.show()

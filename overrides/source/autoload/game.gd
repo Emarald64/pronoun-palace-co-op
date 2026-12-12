@@ -12,7 +12,7 @@ var all_player_names:Dictionary[int,String]={}
 var upnp:UPNP
 var sync_start:=false
 var steam_lobby_id:=0
-var coop:CoOp
+#var coop:CoOp
 signal player_connected(peer_id:int,player_info)
 signal player_disconnected(peer_id:int)
 
@@ -176,7 +176,8 @@ func _on_connected()->void:
 	players[peer_id]=player_info
 	all_player_names[peer_id]=player_info.name
 	player_connected.emit(peer_id,player_info)
-	ask_to_send_register.rpc()
+	#ask_to_send_register.rpc()
+	#register_player.rpc(player_info)
 
 
 func _on_other_connected(id:int)->void:
@@ -184,19 +185,20 @@ func _on_other_connected(id:int)->void:
 	if multiplayer.is_server():
 		if main!=null:
 			if enemy!=null and enemy.id=="nobody":
-				multiplayer.disconnect_peer(id)
+				multiplayer.multiplayer_peer.disconnect_peer(id)
 			else:
 				load_joining_game.rpc_id(id,{metadata=main.get_save_metadata(),data=main.get_save_data()})
 		else:
+			# send the difficulty so the other player's character icons can have the right trans-ness in the lobby
 			set_difficulty.rpc_id(id,difficulty)
-	#register_player.rpc_id(id,player_info)
+	register_player.rpc_id(id,player_info)
 
 func _on_peer_disconnected(id:int)->void:
 	print(id, " disconnected")
 	if id in players:
 		players.erase(id)
 		player_disconnected.emit(id)
-		update_rich_presesnce_player_count()
+		_on_lobby_players_changed()
 	else:
 		print(id, " disconnected, but was already removed from the player list")
 
@@ -209,6 +211,7 @@ func get_player_name(id:int)->String:
 
 @rpc("any_peer")
 func ask_to_send_register():
+	print("asked to send register")
 	register_player.rpc_id(multiplayer.get_remote_sender_id(),player_info)
 
 
@@ -221,7 +224,7 @@ func register_player(other_player_info)->void:
 	id_remaps[id]=id
 	print(id, " registered", other_player_info, " new: ",new_player)
 	if new_player:
-		update_rich_presesnce_player_count()
+		_on_lobby_players_changed()
 		player_connected.emit(id,other_player_info)
 
 func tag_screenshot(screenshot_handle:int,result:Steam.Result):
@@ -274,5 +277,8 @@ func _on_join_lobby_requested(lobby_id:int, _friend_id:int):
 		push_error("error joining lobby, code: ",lobby_joined_response) 
 
 
-func update_rich_presesnce_player_count():
+func _on_lobby_players_changed():
 	Bridge.set_rich_presence_key("steam_player_group_size",str(players.size()))
+	if multiplayer.is_server() and steam_lobby_id!=0:
+		var character_list=",".join(Game.players.values().map(func (player_data:Dictionary)->String:return player_data.character))
+		Steam.setLobbyData(Game.steam_lobby_id,"characters",character_list)

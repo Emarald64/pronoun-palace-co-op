@@ -33,20 +33,30 @@ func add_player(id:int,player_info:Dictionary)->void:
 		block.set_player_info(player_info,id)
 		%Players.add_child(block)
 		player_blocks[id]=block
-		if player_info.steam_id and player_info.steam_id!=Bridge.own_user_id:
-			Steam.setPlayedWith(player_info.steam_id)
-		if Game.steam_lobby_id:
-			#Bridge.set_rich_presence_key("steam_player_group_size",str(Game.players.size()))
-			if multiplayer.is_server():
-				var character_list=",".join(Game.players.values().map(func (player_data:Dictionary)->String:return player_data.character))
-				Steam.setLobbyData(Game.steam_lobby_id,"characters",character_list)
-				print("character list ",character_list)
-		
+		#if player_info.steam_id and player_info.steam_id!=Bridge.own_user_id:
+			#Steam.setPlayedWith(player_info.steam_id)
+		#if Game.steam_lobby_id:
+			##Bridge.set_rich_presence_key("steam_player_group_size",str(Game.players.size()))
+			#if multiplayer.is_server():
+				#var character_list=",".join(Game.players.values().map(func (player_data:Dictionary)->String:return player_data.character))
+				#Steam.setLobbyData(Game.steam_lobby_id,"characters",character_list)
+
+
+func update_player_info(player_id:int):
+	player_blocks[player_id].set_player_info(Game.players[player_id],player_id)
+
 
 func remove_player(id:int)->void:
 	var block=player_blocks[id]
 	player_blocks.erase(id)
 	block.queue_free()
+
+
+#func update_players_metadata():
+	#if multiplayer.is_server():
+		#var character_list=",".join(Game.players.values().map(func (player_data:Dictionary)->String:return player_data.character))
+		#Steam.setLobbyData(Game.steam_lobby_id,"characters",character_list)
+
 
 func start_game():
 	var run_seed=Game.main_menu.get_node("%CharacterSelect").seed_button.get_seed()

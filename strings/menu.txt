@@ -56,9 +56,9 @@
 			Public
 		:description:
 			Anyone can join. Visible in the lobby search.
-:extra_hate_time:
-	Easier Time Limits
 :lobby_title:
 	Players
 :invite:
 	Invite Friends
+:kick:
+	Kick Player

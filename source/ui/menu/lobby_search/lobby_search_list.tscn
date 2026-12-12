@@ -22,4 +22,39 @@ size_flags_vertical = 3
 [node name="AlternatingPageBox" parent="PositionRoot/Panel/SectionedPanel/PageMask/MarginContainer/LinkedScrollContainer/MarginContainer" parent_id_path=PackedInt32Array(1400204219, 1393533725) index="0" unique_id=1381074398]
 last_panel_must_be_base = true
 
+[node name="SearchingLobbies" type="Label" parent="PositionRoot/Panel" parent_id_path=PackedInt32Array(1955025572) index="2" unique_id=379000802]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -6.0
+offset_right = 40.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"MainMenuLabel"
+text = "Searching for lobbies..."
+
+[node name="NoLobbies" type="Label" parent="PositionRoot/Panel" parent_id_path=PackedInt32Array(1955025572) index="3" unique_id=1706110]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -6.0
+offset_right = 40.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"MainMenuLabel"
+text = "No Lobbies Found"
+
 [editable path="PositionRoot/Panel/SectionedPanel"]
