@@ -34,20 +34,17 @@ grow_vertical = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer" index="0" unique_id=1695579042]
-layout_mode = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer" index="0" unique_id=515589435]
+[node name="ScrollContainer" type="ScrollContainer" parent="PositionRoot/Panel/MarginContainer" index="0" unique_id=515589435]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer" index="0" unique_id=891331376]
+[node name="VBoxContainer" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer" index="0" unique_id=891331376]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Header" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" index="0" unique_id=1764923486]
+[node name="Header" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer" index="0" unique_id=1764923486]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MainMenuLabel"
@@ -56,82 +53,92 @@ script = ExtResource("4_040ac")
 key = "/mod/co-op/menu/host"
 metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" index="1" unique_id=1595444729]
+[node name="ContinueWarning" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer" index="1" unique_id=1839018012]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("4_040ac")
+key = "/mod/co-op/menu/continue_warning"
+metadata/_custom_type_script = "uid://blxt2xfbu02t5"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer" index="2" unique_id=1595444729]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" index="0" unique_id=717161970]
+[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer2" index="0" unique_id=717161970]
 layout_mode = 2
 theme_type_variation = &"MainMenuLabel"
 script = ExtResource("4_040ac")
 key = "/mod/co-op/menu/name"
 metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
-[node name="Name" type="LineEdit" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" index="1" unique_id=1586746348]
+[node name="Name" type="LineEdit" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer2" index="1" unique_id=1586746348]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 13
 max_length = 20
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" index="2" unique_id=294778016]
+[node name="HBoxContainer3" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer" index="3" unique_id=294778016]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer3" index="0" unique_id=1457768145]
+[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer3" index="0" unique_id=1457768145]
 layout_mode = 2
 theme_type_variation = &"MainMenuLabel"
 script = ExtResource("4_040ac")
 key = "/mod/co-op/menu/max_players"
 metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
-[node name="MaxPlayers" type="SpinBox" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer3" index="1" unique_id=625778567]
+[node name="MaxPlayers" type="SpinBox" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/HBoxContainer3" index="1" unique_id=625778567]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/down_hover_icon_modulate = Color(0.050980393, 0.050980393, 0.050980393, 1)
 min_value = 1.0
 value = 16.0
 
-[node name="NetworkingMethod" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" index="3" unique_id=1958147952]
+[node name="NetworkingMethod" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer" index="4" unique_id=1958147952]
 layout_mode = 2
 theme_override_constants/separation = 23
 alignment = 1
 
-[node name="IP" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/NetworkingMethod" index="0" unique_id=768458419]
+[node name="IPTicker" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/NetworkingMethod" index="0" unique_id=768458419]
+unique_name_in_owner = true
 layout_mode = 2
-button_pressed = true
 button_group = SubResource("ButtonGroup_a6585")
 text = "IP"
 
-[node name="Steam" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/NetworkingMethod" index="1" unique_id=1783556428]
+[node name="SteamTicker" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/NetworkingMethod" index="1" unique_id=1783556428]
 unique_name_in_owner = true
 layout_mode = 2
+button_pressed = true
 button_group = SubResource("ButtonGroup_a6585")
 text = "Steam"
 
-[node name="IPSettings" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" index="4" unique_id=1629222056]
+[node name="IPSettings" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer" index="5" unique_id=1629222056]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings" index="0" unique_id=1978642974]
+[node name="HBoxContainer5" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings" index="0" unique_id=1978642974]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/HBoxContainer5" index="0" unique_id=497268185]
+[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/HBoxContainer5" index="0" unique_id=497268185]
 layout_mode = 2
 theme_type_variation = &"MainMenuLabel"
 script = ExtResource("4_040ac")
 key = "/mod/co-op/menu/port"
 metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
-[node name="Port" type="SpinBox" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/HBoxContainer5" index="1" unique_id=678295482]
+[node name="Port" type="SpinBox" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/HBoxContainer5" index="1" unique_id=678295482]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 65535.0
 value = 7000.0
 
-[node name="UPnP Option" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings" index="1" unique_id=1769431622]
+[node name="UPnP Option" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings" index="1" unique_id=1769431622]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Option" index="0" unique_id=855675781]
+[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Option" index="0" unique_id=855675781]
 layout_mode = 2
 theme_type_variation = &"OptionsLabel"
 theme_override_font_sizes/font_size = 13
@@ -139,30 +146,30 @@ script = ExtResource("4_040ac")
 key = "mod/co-op/menu/upnp"
 metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
-[node name="CheckBox" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Option" index="1" unique_id=1376439678]
+[node name="CheckBox" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Option" index="1" unique_id=1376439678]
 layout_mode = 2
 
-[node name="UPnP Stuff" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings" index="2" unique_id=1783118323]
+[node name="UPnP Stuff" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings" index="2" unique_id=1783118323]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff" index="0" unique_id=1143341906]
+[node name="HBoxContainer" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff" index="0" unique_id=1143341906]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/HBoxContainer" index="0" unique_id=1979019667]
+[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/HBoxContainer" index="0" unique_id=1979019667]
 layout_mode = 2
 theme_type_variation = &"MainMenuLabel"
 text = "IP: "
 
-[node name="ShowIPButton" type="Button" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/HBoxContainer" index="1" unique_id=155111474]
+[node name="ShowIPButton" type="Button" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/HBoxContainer" index="1" unique_id=155111474]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 13
 text = "Show"
 
-[node name="IP" type="TextEdit" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/HBoxContainer" index="2" unique_id=1928515433]
+[node name="IP" type="TextEdit" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/HBoxContainer" index="2" unique_id=1928515433]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -173,25 +180,24 @@ theme_override_font_sizes/font_size = 13
 text = "Couldn't get IP"
 editable = false
 
-[node name="UPnP Port Forward" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff" index="1" unique_id=1435588992]
+[node name="UPnP Port Forward" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff" index="1" unique_id=1435588992]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/UPnP Port Forward" index="0" unique_id=1662641242]
+[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/UPnP Port Forward" index="0" unique_id=1662641242]
 layout_mode = 2
 theme_type_variation = &"OptionsLabel"
 theme_override_font_sizes/font_size = 13
 text = "UPnP Port Forward:"
 
-[node name="ForwardPort" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/UPnP Port Forward" index="1" unique_id=398108800]
+[node name="ForwardPort" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/UPnP Port Forward" index="1" unique_id=398108800]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="SteamSettings" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" index="5" unique_id=885009588]
+[node name="SteamSettings" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer" index="6" unique_id=885009588]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SteamSettings" index="0" unique_id=38857167]
+[node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/SteamSettings" index="0" unique_id=38857167]
 layout_mode = 2
 theme_type_variation = &"MainMenuLabel"
 horizontal_alignment = 1
@@ -199,22 +205,22 @@ script = ExtResource("4_040ac")
 key = "/mod/co-op/menu/visibility"
 metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
-[node name="VisibilitySelector" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SteamSettings" index="1" unique_id=1130161940 instance=ExtResource("5_ualr1")]
+[node name="VisibilitySelector" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/SteamSettings" index="1" unique_id=1130161940 instance=ExtResource("5_ualr1")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 1
 selection_sound = SubResource("Resource_aecc4")
 
-[node name="ScrollContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SteamSettings/VisibilitySelector" index="1" unique_id=1746078341]
+[node name="ScrollContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/SteamSettings/VisibilitySelector" index="1" unique_id=1746078341]
 custom_minimum_size = Vector2(0, 0)
 horizontal_scroll_mode = 0
 
-[node name="IconContainer" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SteamSettings/VisibilitySelector/ScrollContainer" index="0" unique_id=1136885849]
+[node name="IconContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/SteamSettings/VisibilitySelector/ScrollContainer" index="0" unique_id=1136885849]
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="LobbyTypeHeader" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SteamSettings" index="2" unique_id=641234611]
+[node name="LobbyTypeHeader" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/SteamSettings" index="2" unique_id=641234611]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MainMenuLabel"
@@ -223,7 +229,7 @@ script = ExtResource("4_040ac")
 key = "/mod/co-op/menu/lobby_type/friends_only/name"
 metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
-[node name="LobbyTypeDescription" type="Label" parent="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SteamSettings" index="3" unique_id=1835884942]
+[node name="LobbyTypeDescription" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/SteamSettings" index="3" unique_id=1835884942]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 23)
 layout_mode = 2
@@ -236,11 +242,6 @@ script = ExtResource("4_040ac")
 key = "/mod/co-op/menu/lobby_type/friends_only/description"
 metadata/_custom_type_script = "uid://blxt2xfbu02t5"
 
-[node name="Button" type="Button" parent="PositionRoot/Panel/MarginContainer/VBoxContainer" index="1" unique_id=1806416797]
-visible = false
-layout_mode = 2
-text = "Host"
-
 [node name="HostButton" parent="." index="2" unique_id=159128984 instance=ExtResource("7_82q5v")]
 layout_mode = 0
 offset_left = 480.0
@@ -249,12 +250,11 @@ offset_right = 480.0
 offset_bottom = 220.0
 text = "/mod/co-op/menu/host"
 
-[connection signal="pressed" from="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/NetworkingMethod/IP" to="." method="select_ip"]
-[connection signal="pressed" from="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/NetworkingMethod/Steam" to="." method="select_steam"]
-[connection signal="pressed" from="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Option/CheckBox" to="." method="enable_upnp"]
-[connection signal="pressed" from="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/HBoxContainer/ShowIPButton" to="." method="show_ip"]
-[connection signal="selected" from="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SteamSettings/VisibilitySelector" to="." method="_on_visibility_selector_selected"]
-[connection signal="pressed" from="PositionRoot/Panel/MarginContainer/VBoxContainer/Button" to="." method="host_pressed"]
+[connection signal="pressed" from="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/NetworkingMethod/IPTicker" to="." method="select_ip"]
+[connection signal="pressed" from="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/NetworkingMethod/SteamTicker" to="." method="select_steam"]
+[connection signal="pressed" from="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Option/CheckBox" to="." method="enable_upnp"]
+[connection signal="pressed" from="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings/UPnP Stuff/HBoxContainer/ShowIPButton" to="." method="show_ip"]
+[connection signal="selected" from="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/SteamSettings/VisibilitySelector" to="." method="_on_visibility_selector_selected"]
 [connection signal="pressed" from="HostButton" to="." method="host_pressed"]
 
-[editable path="PositionRoot/Panel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SteamSettings/VisibilitySelector"]
+[editable path="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/SteamSettings/VisibilitySelector"]

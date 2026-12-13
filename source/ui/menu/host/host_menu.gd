@@ -2,7 +2,7 @@ extends MenuPanel
 
 @export var lobby:MenuPanel
 var continuing_game:=false
-var steam_networking:=false
+var steam_networking:=true
 var created_icons:=false
 #var upnp:UPNP
 const lobby_type_order=[
@@ -23,7 +23,8 @@ func _ready() -> void:
 	start_disappearing.connect(_on_start_disappearing)
 
 func _on_start_appearing():
-	%Steam.disabled=not Bridge.steam_initialized
+	%SteamTicker.disabled=not Bridge.steam_initialized
+	%ContinueWarning.visible=continuing_game
 	
 	# create lobby visibility icons
 	if Bridge.steam_initialized and not created_icons:
@@ -37,9 +38,14 @@ func _on_start_appearing():
 		created_icons=true
 	
 	if Bridge.steam_initialized:
-			%Name.placeholder_text=Bridge.get_username(Bridge.own_user_id)
+		%Name.placeholder_text=Bridge.get_username(Bridge.own_user_id)
 	else:
 		%Name.placeholder_text="Host"
+		steam_networking=false
+		%IPTicker.set_pressed_no_signal(true)
+		%SteamTicker.set_pressed_no_signal(false)
+		%IPSettings.show()
+		%SteamSettings.hide()
 	
 	if %Name.text.is_empty():
 		Game.player_info.name=%Name.placeholder_text
@@ -136,11 +142,13 @@ func show_ip():
 	%IP.show()
 
 func select_steam():
+	AudioManager.play_sound(Sounds.UI.MENU_BUTTON)
 	steam_networking=true
 	%IPSettings.hide()
 	%SteamSettings.show()
 	
 func select_ip():
+	AudioManager.play_sound(Sounds.UI.MENU_BUTTON)
 	steam_networking=false
 	%IPSettings.show()
 	%SteamSettings.hide()

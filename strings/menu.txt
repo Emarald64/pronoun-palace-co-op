@@ -62,3 +62,5 @@
 	Invite Friends
 :kick:
 	Kick Player
+:continue_warning:
+	To rejoin a game, select "Join", not "Continue".
