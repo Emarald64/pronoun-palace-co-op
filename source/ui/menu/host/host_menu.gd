@@ -71,14 +71,20 @@ func host_pressed():
 			Steam.setLobbyData(Game.steam_lobby_id,"challenge",Game.active_challenge)
 			Steam.setLobbyData(Game.steam_lobby_id,"co-op_version",CoOp.COOP_VERSION)
 			Steam.setLobbyData(Game.steam_lobby_id,"mods",",".join(ModLoader.get_active_mod_ids(true)).left(8191))
-			print("sucessfully created lobby with id ",Game.steam_lobby_id)
 			var peer=SteamMultiplayerPeer.new()
+			if Input.is_key_label_pressed(KEY_SHIFT):
+				Steam.setLobbyData(Game.steam_lobby_id,"no_server_relay","true")
+				print("set no server relay for lobby")
+				peer.server_relay=false
+			else:
+				peer.server_relay=true
+			print("sucessfully created lobby with id ",Game.steam_lobby_id)
 			peer.set_debug_level(SteamMultiplayerPeer.DEBUG_LEVEL_PEER)
-			peer.server_relay=true
 			peer.host_with_lobby(Game.steam_lobby_id)
 			multiplayer.multiplayer_peer=peer
 			Bridge.set_rich_presence_display("#Custom")
 			Bridge.set_rich_presence_key("custom", StringManager.get_string("mod/co-op/misc/rich_presence/lobby"))
+			
 			go_to_lobby()
 		else:
 			push_error("Lobby creation error: ",responce[0])

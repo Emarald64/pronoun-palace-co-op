@@ -15,7 +15,8 @@ func _on_start_appearing()->void:
 func connect_to_server() -> void:
 	AudioManager.play_sound(Sounds.UI.MENU_BUTTON)
 	var peer:=SteamMultiplayerPeer.new()
-	peer.server_relay=true
+	peer.server_relay=not Steam.getLobbyData(Game.steam_lobby_id,"no_server_relay")=="true"
+	print("server relay: ",peer.server_relay)
 	var error=peer.connect_to_lobby(Game.steam_lobby_id)
 	if error:
 		push_error("failed to connect to server ",error_string(error))
@@ -33,5 +34,7 @@ func disappear(instant: bool = false) -> void:
 	await super(instant)
 
 func connection_ok():
+	if menu_controller.menu_path.back()==self:
+		menu_controller.menu_path.pop_back()
 	joining_game=true
 	super()
