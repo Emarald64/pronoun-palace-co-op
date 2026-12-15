@@ -9,10 +9,10 @@ func _ready():
 		run_seed=metadata.seed
 	else:
 		%RejoinGame.hide()
-	start_appearing.connect(_on_start_appearing)
+	#start_appearing.connect(_on_start_appearing)
 
-func _on_start_appearing():
-	apply_filters()
+#func _on_start_appearing():
+	#apply_filters()
 
 
 func is_rejoining_game() -> bool:
@@ -21,6 +21,9 @@ func is_rejoining_game() -> bool:
 
 func is_friends_lobbies() -> bool:
 	return %FriendsLobbies.is_friends_only()
+
+func set_friends_only(active:bool):
+	%FriendsLobbies.set_friends_only(active)
 
 
 func apply_filters():

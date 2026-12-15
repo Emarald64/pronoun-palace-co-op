@@ -19,10 +19,11 @@ script = ExtResource("1_1vkev")
 full_screen_menu = true
 metadata/_custom_type_script = "uid://bsqibr4dgehl3"
 
-[node name="LobbySearch" parent="." unique_id=1499490309 instance=ExtResource("2_gltn2")]
+[node name="LobbySearch" parent="." unique_id=1499490309 node_paths=PackedStringArray("filter_menu") instance=ExtResource("2_gltn2")]
 layout_mode = 1
 offset_left = -20.0
 offset_right = -20.0
+filter_menu = NodePath("../LobbyFilterMenu")
 
 [node name="LobbyFilterMenu" parent="." unique_id=1526431567 instance=ExtResource("3_jb2nq")]
 unique_name_in_owner = true

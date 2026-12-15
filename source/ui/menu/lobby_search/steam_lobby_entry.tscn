@@ -21,14 +21,24 @@ offset_right = 187.0
 offset_bottom = 44.0
 script = ExtResource("1_mnnfb")
 
+[node name="Button" type="Button" parent="." unique_id=206948259]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_yekkh")
+flat = true
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=996799715]
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 2
 theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
+theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 4
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1411186859]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Control" type="Button" parent="MarginContainer/HBoxContainer" unique_id=611351756]
 custom_minimum_size = Vector2(32, 32)
@@ -69,6 +79,7 @@ focus_source = NodePath("..")
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1024463485]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_constants/separation = 0
 
 [node name="Title" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=68395152]
@@ -80,12 +91,14 @@ text = "Title"
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1337194852]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 0
 
 [node name="CharacterIcons" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=560878767]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = -4
+mouse_filter = 2
+theme_override_constants/separation = -2
 
 [node name="Control" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=301439360]
 layout_mode = 2
@@ -121,20 +134,8 @@ hv_frames = Vector2i(1, 1)
 string_identifier = "/mod/co-op/menu/join"
 shadow_offset = Vector2(2, 2)
 
-[node name="Button" type="Button" parent="." unique_id=206948259]
-visible = false
-custom_minimum_size = Vector2(40, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-theme_override_styles/normal = SubResource("StyleBoxFlat_yekkh")
-flat = true
-
-[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_join_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/Control" to="." method="_join_pressed"]
 [connection signal="pressed" from="MarginContainer/JoinContainer/JoinButton" to="." method="_join_pressed"]
-[connection signal="mouse_entered" from="Button" to="." method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Button" to="." method="_on_mouse_exited"]
-[connection signal="pressed" from="Button" to="." method="_join_pressed"]
 
 [editable path="MarginContainer/JoinContainer/JoinButton"]

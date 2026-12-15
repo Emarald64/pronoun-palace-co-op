@@ -25,10 +25,10 @@ func kick_player():
 		multiplayer.multiplayer_peer.disconnect_peer(player_id)
 
 
-func _on_mouse_entered() -> void:
-	if multiplayer.is_server():
-		%ServerButtons.show()
+#func _on_mouse_entered() -> void:
+	#if multiplayer.is_server():
+		#%ServerButtons.show()
 
 
-func _on_mouse_exited() -> void:
-	%ServerButtons.hide()
+#func _on_mouse_exited() -> void:
+	#%ServerButtons.hide()
