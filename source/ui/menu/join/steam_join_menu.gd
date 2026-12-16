@@ -34,7 +34,7 @@ func disappear(instant: bool = false) -> void:
 	await super(instant)
 
 func connection_ok():
-	if menu_controller.menu_path.back()==self:
+	if active:
 		menu_controller.menu_path.pop_back()
-	joining_game=true
+		joining_game=true
 	super()

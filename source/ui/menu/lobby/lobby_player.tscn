@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://3aq0up4tmbdo" path="res://mods/co-op/source/ui/menu/lobby/lobby_player.gd" id="1_tjqa4"]
 [ext_resource type="Texture2D" uid="uid://d1hrcojaw1lpk" path="res://mods/co-op/source/ui/character_icon_texture.tres" id="2_mwj5j"]
 [ext_resource type="PackedScene" uid="uid://dbhaaf1t7g5wh" path="res://source/ui/menu/save_select/save_edit_button.tscn" id="3_802eq"]
+[ext_resource type="Texture2D" uid="uid://chphqyshc0sel" path="res://arte/ui/save_edit_icons.png" id="4_ri48d"]
 
 [node name="LobbyPlayer" type="Panel" unique_id=1008252444]
 custom_minimum_size = Vector2(0, 32)
@@ -42,16 +43,31 @@ text = "Name"
 text_overrun_behavior = 1
 
 [node name="ServerButtons" type="MarginContainer" parent="HBoxContainer" unique_id=1895174785]
-visible = false
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/margin_right = 1
 
-[node name="SaveEditButton" parent="HBoxContainer/ServerButtons" unique_id=1209508982 instance=ExtResource("3_802eq")]
+[node name="KickButton" parent="HBoxContainer/ServerButtons" unique_id=1209508982 instance=ExtResource("3_802eq")]
 layout_mode = 2
 size_flags_vertical = 4
 string_identifier = "/mod/co-op/menu/kick"
 frame = 4
 
+[node name="MenuIcon" parent="HBoxContainer/ServerButtons/KickButton" index="0" unique_id=7840853]
+frame = 4
+string_identifier = "/mod/co-op/menu/kick"
+
+[node name="Sprite2D" parent="HBoxContainer/ServerButtons/KickButton/MenuIcon" index="0" unique_id=1061120260]
+texture = ExtResource("4_ri48d")
+hframes = 7
+frame = 4
+
+[node name="MenuTooltipCollision" parent="HBoxContainer/ServerButtons/KickButton/MenuIcon" index="1" unique_id=1758529479]
+string_identifier = "/mod/co-op/menu/kick"
+
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
-[connection signal="pressed" from="HBoxContainer/ServerButtons/SaveEditButton" to="." method="kick_player"]
+[connection signal="pressed" from="HBoxContainer/ServerButtons/KickButton" to="." method="kick_player"]
+
+[editable path="HBoxContainer/ServerButtons/KickButton"]
+[editable path="HBoxContainer/ServerButtons/KickButton/MenuIcon"]

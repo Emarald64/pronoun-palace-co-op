@@ -29,6 +29,11 @@ func _on_start_appearing()->void:
 func add_player(id:int,player_info:Dictionary)->void:
 	if id not in player_blocks:
 		#Bridge.set_rich_presence_key("steam_player_group_size",str(Game.players.size()))
+		# play join sound
+		var bell_sound=Sounds.UI.ACHIEVEMENT_POPUP.duplicate()
+		bell_sound.PLAY_FROM=.58
+		AudioManager.play_sound(bell_sound)
+		
 		var block=lobby_player_scene.instantiate()
 		block.set_player_info(player_info,id)
 		%Players.add_child(block)
