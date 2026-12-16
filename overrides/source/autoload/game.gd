@@ -33,22 +33,23 @@ func _ready() -> void:
 @rpc("call_local")
 func start_game(run_seed:int, _difficulty:int, challenge:String):
 	print("starting game")
-	difficulty=_difficulty
+	#difficulty=_difficulty
 	DailyManager.set_process(false)
 	AudioManager.fade_music()
 	AudioManager.fade_sounds()
 	
-	active_challenge=challenge
-	if not active_challenge.is_empty():
-		run_modifiers=Challenges.get_challenge_data(active_challenge)
+	#active_challenge=challenge
+	#if not active_challenge.is_empty():
+	#	run_modifiers=Challenges.get_challenge_data(active_challenge)
+	#
+	#debug_run = false
+	#new_run_character = player_info.character
+	#new_run_seed = run_seed
+	#active_daily = null
+	#is_seeded = true
+	#loading_run_save = null
 	
-	debug_run = false
-	new_run_character = player_info.character
-	new_run_seed = run_seed
-	active_daily = null
-	is_seeded = true
-	loading_run_save = null
-	get_tree().change_scene_to_file("res://source/main.tscn")
+	get_tree().change_scene_to_file("res://mods/co-op/flatformer/source/main.tscn")
 	#start_run(player_info.character,run_seed)
 
 @rpc

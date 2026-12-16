@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c2xj5cwgbsovm"]
+
+[ext_resource type="PackedScene" uid="uid://btqcr0ytko34g" path="res://source/orb.tscn" id="1"]
+[ext_resource type="Script" uid="uid://2uylpj1krtdq" path="res://source/bounce_orb.gd" id="2"]
+
+[node name="BounceOrb" unique_id=710908636 groups=["bounce_orb"] instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Sprite2D" parent="." index="0" unique_id=771879598]
+self_modulate = Color(0.26666668, 0.4, 1, 1)
+
+[node name="Area2D" parent="." index="1" unique_id=579691079 groups=["bounce_orb"]]

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bbn885yhum77t"]
+
+[ext_resource type="Script" uid="uid://dj6vu4pr2x7ww" path="res://mods/co-op/flatformer/source/player.gd" id="1_v76sf"]
+[ext_resource type="Texture2D" uid="uid://cmlqg4xwnjpgv" path="res://mods/co-op/flatformer/arte/player.png" id="2_nkxhx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gpccy"]
+size = Vector2(14, 26)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q3abu"]
+radius = 17.117243
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_v76sf"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="Player" type="CharacterBody2D" unique_id=1847278626]
+z_index = 10
+script = ExtResource("1_v76sf")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=517006459]
+position = Vector2(-3.33786e-06, -7.6293945e-06)
+texture = ExtResource("2_nkxhx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2094769847]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_gpccy")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=354071190]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=586045024]
+shape = SubResource("CircleShape2D_q3abu")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1454075372]
+replication_config = SubResource("SceneReplicationConfig_v76sf")
