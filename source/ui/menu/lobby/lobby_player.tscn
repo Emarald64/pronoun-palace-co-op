@@ -44,6 +44,7 @@ text_overrun_behavior = 1
 
 [node name="ServerButtons" type="MarginContainer" parent="HBoxContainer" unique_id=1895174785]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_constants/margin_right = 1
 

@@ -67,4 +67,9 @@ theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 5
 columns = 2
 
+[node name="JoiningNotificationCooldown" type="Timer" parent="." index="2" unique_id=1864018114]
+wait_time = 0.3
+one_shot = true
+ignore_time_scale = true
+
 [connection signal="pressed" from="PositionRoot/Panel/MarginContainer/VBoxContainer/SteamStuff/InviteFriendsButton" to="." method="invite_friends"]
