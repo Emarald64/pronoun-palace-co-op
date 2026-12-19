@@ -223,13 +223,14 @@ const CUSTOM_CHARACTER_ICONS:Dictionary[int,Texture2D]={
 	76561199089530630:preload("res://mods/co-op/arte/ui/player_icons/tenex.png"),#Tenex
 	76561198365921509:preload("res://mods/co-op/arte/ui/player_icons/wiffleNanny.png"),#wifflenanny
 	76561199379043101:preload("res://mods/co-op/arte/ui/player_icons/krispotrait.png"),#niko
+	76561199213183953:preload("res://mods/co-op/arte/ui/player_icons/octowave.png"),# octowave
 }
 
 const CHALLENGES={
 	all_ssn_printer={
 		every_spell = Globals.SPELLS.FRIENDS_SSN,
 		daily_star_texture="res://mods/co-op/arte/spells/ssn_printer.png",
-		name="All SSN printer"
+		name="All SSN printer",
 	}
 }
 
