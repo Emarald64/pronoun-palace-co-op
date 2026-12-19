@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://ca0e1cjsuwpar" path="res://mods/co-op/source/ui/sidebar/peer_damage_indecator.gd" id="1_2v5nw"]
 [ext_resource type="Script" uid="uid://djvucd2qnj8ls" path="res://mods/co-op/source/ui/shadow_cloner_stop_shaking.gd" id="2_0mr1q"]
+[ext_resource type="Material" uid="uid://dhb7ch54jmg2h" path="res://data/materials/menu_shadow_color.tres" id="3_85pwe"]
 [ext_resource type="Texture2D" uid="uid://d1hrcojaw1lpk" path="res://mods/co-op/source/ui/character_icon_texture.tres" id="3_qq0am"]
+[ext_resource type="Shader" uid="uid://b7hiqkp5e08g1" path="res://source/shaders/recolor.gdshader" id="4_ni0pu"]
 [ext_resource type="PackedScene" uid="uid://dat3nkol372xh" path="res://source/ui/menu/generic/menu_page_shadow.tscn" id="4_qxdno"]
+[ext_resource type="Material" uid="uid://df3fxxpvixm6r" path="res://data/materials/menu_disabled_shadow_color.tres" id="5_bj5xp"]
 [ext_resource type="Texture2D" uid="uid://riaajkj4lyl5" path="res://arte/ui/hearts.png" id="6_geh1x"]
 [ext_resource type="Texture2D" uid="uid://cvccvhijw625p" path="res://arte/ui/intents.png" id="7_0licq"]
 [ext_resource type="Script" uid="uid://7xvadspst3p5" path="res://source/ui/generic/hover_handler.gd" id="8_1qpu6"]
@@ -12,6 +15,22 @@
 [sub_resource type="AtlasTexture" id="AtlasTexture_a6585"]
 atlas = ExtResource("7_0licq")
 region = Rect2(90, 145, 16, 16)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7t77p"]
+shader = ExtResource("4_ni0pu")
+shader_parameter/recolor = Color(0.45490196, 0.6901961, 0.32941177, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ljrrp"]
+shader = ExtResource("4_ni0pu")
+shader_parameter/recolor = Color(0.47843137, 0.34901962, 0.7882353, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ot2e6"]
+shader = ExtResource("4_ni0pu")
+shader_parameter/recolor = Color(0.30588236, 0.45882353, 0.22745098, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kojmh"]
+shader = ExtResource("4_ni0pu")
+shader_parameter/recolor = Color(0.36078432, 0.3019608, 0.5019608, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1eyvj"]
 atlas = ExtResource("6_geh1x")
@@ -31,6 +50,16 @@ size_flags_horizontal = 0
 script = ExtResource("1_2v5nw")
 color_changing_shadow_cloners = [NodePath("Panel/MarginContainer/PeerDamageIndecator/Control/CharacterIcon/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/HeartSprite/HealthLabel/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/HeartSprite/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/AttackSprite/AttackLabel/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/AttackSprite/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/DefendSprite/DefendLabel/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/DefendSprite/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/Name/ShadowCloner")]
 base_attack_sprite_texture = SubResource("AtlasTexture_a6585")
+shadow_materials = Dictionary[int, Material]({
+0: ExtResource("3_85pwe"),
+1: SubResource("ShaderMaterial_7t77p"),
+2: SubResource("ShaderMaterial_ljrrp")
+})
+disabled_shadow_materials = Dictionary[int, Material]({
+0: ExtResource("5_bj5xp"),
+1: SubResource("ShaderMaterial_ot2e6"),
+2: SubResource("ShaderMaterial_kojmh")
+})
 
 [node name="Panel" type="Panel" parent="." unique_id=661252072]
 custom_minimum_size = Vector2(103, 43)

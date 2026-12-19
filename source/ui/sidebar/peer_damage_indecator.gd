@@ -1,8 +1,17 @@
 extends Control
 
+enum PlayerColor{
+	default,
+	submitted,
+	dead,
+}
+
 @export var color_changing_shadow_cloners:Array[ShadowCloner]
-@onready var button:Button=$Button
 @export var base_attack_sprite_texture:Texture2D
+@export var shadow_materials:Dictionary[PlayerColor,Material]
+@export var disabled_shadow_materials:Dictionary[PlayerColor,Material]
+
+@onready var button:Button=$Button
 var peer_id:=0
 var dead:=false
 
@@ -72,27 +81,35 @@ func update_character_icon():
 	else:
 		%HeartSprite.texture.region.position=Vector2(1,3)
 
+
 func update_shadow_color():
-	var shadow_color= Color("c4a1a1")
+	var state=PlayerColor.default
+	var current_shadow_materials=shadow_materials
+	#var shadow_color= Color("c4a1a1")
 	if is_selecting_players() and not Game.player.passes_selection_condition(peer_id):
-		if peer_id in Game.word_builder.peer_attacks and Game.word_builder.peer_attacks[peer_id].submitted:
-			shadow_color= Color("4e753aff")
-		elif dead:
-			shadow_color=Color("5c4d80ff")
-		else:
-			shadow_color= Color("735e5e")
-	elif peer_id in Game.word_builder.peer_attacks and Game.word_builder.peer_attacks[peer_id].submitted:
-		shadow_color=Color("74b054")
+		current_shadow_materials=disabled_shadow_materials
+	#	if peer_id in Game.word_builder.peer_attacks and Game.word_builder.peer_attacks[peer_id].submitted:
+	#		shadow_color= Color("4e753aff")
+	#	elif dead:
+	#		shadow_color=Color("5c4d80ff")
+	#	else:
+	#		shadow_color= Color("735e5e")
+	if peer_id in Game.word_builder.peer_attacks and Game.word_builder.peer_attacks[peer_id].submitted:
+		state=PlayerColor.submitted
+		#shadow_color=Color("74b054")
 	elif dead:
-		shadow_color=Color("7a59c9ff")
+		state=PlayerColor.dead
+		#shadow_color=Color("7a59c9ff")
 	
 	for shadow_cloner in color_changing_shadow_cloners:
-		shadow_cloner.solid_shadow_color=shadow_color
+		shadow_cloner.shadow_material=current_shadow_materials[state]
+
 
 func _on_button_pressed() -> void:
 	if is_selecting_players():
 		Game.main.player.selected.emit(peer_id)
 		AudioManager.play_sound(Sounds.SPELLS.SPELL_CLICK)
+
 
 func start_selecting()->void:
 	if is_selecting_players():
