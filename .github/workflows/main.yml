@@ -2,7 +2,7 @@ name: "Pack Mod"
 on: push
 
 env:
-  GODOT_VERSION: 4.7.2
+  GODOT_VERSION: 4.8
   MOD_ID: co-op
 
 jobs:
