@@ -63,8 +63,14 @@ func recive_word(tiles:Array,word:String)->void:
 			if tile.get_parent() == main.tile_container:
 				tile.sway_handler.disabled = true
 				tile.reparent(main.tile_board.tile_mask)
+		
+		var new_board_position=180
+		var big_board_offset=11*(main.tile_board.num_columns-4)
+		new_board_position-=big_board_offset
+		phone_board.position.x+=big_board_offset
+		
 		var tween=create_tween()
-		tween.tween_property(main.tile_board,"position:x",180,.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+		tween.tween_property(main.tile_board,"position:x",new_board_position,.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 		tween.finished.connect(main.tile_board.finish_animating)
 		await get_tree().create_timer(.1).timeout
 	phone_board.prepare_to_animate()
@@ -182,32 +188,36 @@ func apply_tile_overlay(path:String,search_parameters:Dictionary={},delay:=0.1,o
 
 @rpc("any_peer")
 func swap_board(board_data:Dictionary,reply:bool):
-	if main.is_player_turn:
-		in_coop_spell_animation=true
-		var sender_id=multiplayer.get_remote_sender_id()
-		if reply:
-			var tile_state=tile_board.get_tile_state_save_data()
-			tile_state.size.preview_rows=null
-			swap_board.rpc_id(sender_id,tile_state,false)
-		else:
-			request_replied.emit(true)
-		await word_builder.remove_tiles()
-		await tile_board.wait_for_idle_tiles()
-		if reply:
-			coop_notifications.add_spell_notification("co-op:sneakernet",{success=true},sender_id)
-		await tile_board.slide_out()
-		if randf()<.1:
-			tile_board.load_tile_state_save_data(board_data)
-			await tile_board.slide_in()
-			get_tree().create_timer(0.3).timeout.connect(AudioManager.play_sound.bind(Sounds.BRUTALIST.RETREAT))
-			await tile_board.settle_board()
-		else:
-			tile_board.load_tile_state_save_data(board_data,true)
-			await tile_board.slide_in()
-		in_coop_spell_animation=false
-		animation_finished.emit()
+	in_coop_spell_animation=true
+	var sender_id=multiplayer.get_remote_sender_id()
+	if reply:
+		var tile_state=tile_board.get_tile_state_save_data()
+		tile_state.size.preview_rows=null
+		swap_board.rpc_id(sender_id,tile_state,false)
 	else:
-		failed_request.rpc_id(multiplayer.get_remote_sender_id(),"tried to swap board when it wasn't the other player's turn")
+		request_replied.emit(true)
+	
+	if not main.is_player_turn:
+		await main.player_action_started
+	
+	await word_builder.remove_tiles()
+	await tile_board.wait_for_idle_tiles()
+	if reply:
+		coop_notifications.add_spell_notification("co-op:sneakernet",{success=true},sender_id)
+	await tile_board.slide_out()
+	if randf()<.1:
+		tile_board.load_tile_state_save_data(board_data)
+		await tile_board.slide_in()
+		get_tree().create_timer(0.3).timeout.connect(AudioManager.play_sound.bind(Sounds.BRUTALIST.RETREAT))
+	else:
+		tile_board.load_tile_state_save_data(board_data,true)
+		await tile_board.slide_in()
+	await tile_board.settle_board()
+	await tile_board.fill_board()
+	in_coop_spell_animation=false
+	animation_finished.emit()
+	#else:
+	#	failed_request.rpc_id(multiplayer.get_remote_sender_id(),"tried to swap board when it wasn't the other player's turn")
 
 @rpc("any_peer")
 func damage_player(amount:=1):

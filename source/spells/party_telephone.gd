@@ -10,7 +10,7 @@ func _use():
 	while target_id<0 or target_id in main.dead_players:
 		target_id= await player.get_selection(CoOp.PEER_SELECTION_TYPE,
 			func (player_id:int)->bool:
-				return not word_builder.peer_attacks[player_id].submitted
+				return not word_builder.peer_attacks[player_id].submitted and player_id not in main.dead_players
 		)
 		if target_id==null:
 			_end_use()

@@ -16,6 +16,8 @@ func _process(delta: float) -> void:
 	if time>.4:
 		queue_free()
 	if time>.2 and not applied_frozen:
-		get_parent().add_status(Globals.TileStatus.FROZEN)
+		var tile:Tile=get_parent()
+		tile.randomize_if_faceless(Game.main.rng.mod)
+		tile.add_status(Globals.TileStatus.FROZEN)
 		applied_frozen=true
 	set_instance_shader_parameter("time",time)
