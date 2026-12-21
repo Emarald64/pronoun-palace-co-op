@@ -89,13 +89,21 @@
 	:limit:
 		3
 
+:slashes_used:
+	:title:
+		Shipper
+	:description:
+		Used {value} slashed tiles.
+	:limit:
+		6
+
 :suits_used:
 	:title:
 		Card Shark
 	:description:
 		Used {value} suits.
 	:limit:
-		8
+		10
 
 :greek_letters_used:
 	:title:
@@ -103,23 +111,15 @@
 	:description:
 		Used {value} greek letters.
 	:limit:
-		8
+		10
 
 :numbers_used:
 	:title:
-		Mathmatition
+		Mathematician
 	:description:
 		Used {value} numbers.
 	:limit:
-		12
-
-:slashes_used:
-	:title:
-		Shipper
-	:description:
-		Used {value} slashed tiles.
-	:limit:
-		5
+		14
 
 :metals_played:
 	:title:
