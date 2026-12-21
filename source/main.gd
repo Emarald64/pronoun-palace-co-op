@@ -72,7 +72,7 @@ func _on_peer_disconnected(id:int):
 					super.player_death()
 			elif dead_players.size()+players_compleated_floor.size()+1>=Game.players.size():
 				revive()
-			if players_compleated_floor.size()>=Game.players.size()-1:
+			elif players_compleated_floor.size()>=Game.players.size()-1:
 				all_players_compleated_floor.emit()
 
 @rpc
@@ -120,16 +120,22 @@ func player_death():
 		if not (enemy!=null and enemy.id==Enemies.CHIMERA and enemy.last_move=="bite" and player.defense<enemy.moves.bite.damage):
 			make_player_ghost_after_death()
 		
-		tile_board.unlock_restock()
-		tile_board.clear_targets()
-		await tile_board.fill_board()
-		for tile in tile_board.get_tiles():
-			tile.randomize_if_faceless(rng.mod)
-			tile.add_status(Globals.TileStatus.CANDY)
-			await Game.timeout(0.1)
-		start_player_action()
+		disable_turn_timer()
+		make_board_candy()
 	else:
 		instant_death_revive()
+
+
+func make_board_candy():
+	tile_board.unlock_restock()
+	tile_board.clear_targets()
+	await tile_board.fill_board()
+	for tile in tile_board.get_tiles():
+		tile.randomize_if_faceless(rng.mod)
+		tile.add_status(Globals.TileStatus.CANDY)
+		await Game.timeout(0.1)
+	start_player_action()
+
 
 func instant_death_revive():
 	candy_round=true
@@ -187,6 +193,8 @@ func revive(end_battle_:=true):
 	player._play_idle()
 	player.heal(maxi(word_builder.heighest_candy_round_value,1))
 	await player.health_bar.appear()
+	if player.has_turn_timer():
+		turn_timer.enable()
 	
 	await CallbackManager.await_callbacks([CallbackManager.get_mod_callback_id(CoOp.CALLBACKS.REVIVE_LATE)],null)
 	
@@ -199,9 +207,10 @@ func revive(end_battle_:=true):
 func kill_the_player_for_real():
 	super.player_death()
 
-#func start_enemy_turn():
-	#if not candy_round:
-		#await super()
+func disable_turn_timer():
+	turn_timer.enabled=false
+	turn_timer.set_process(false)
+	turn_timer.hide()
 
 @rpc("any_peer")
 func peer_died():
