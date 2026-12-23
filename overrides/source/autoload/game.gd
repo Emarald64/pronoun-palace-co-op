@@ -56,7 +56,8 @@ func load_joining_game(host_save:Dictionary)->void:
 	var save=SaveManager.get_save().get_saved_run()
 	loading_run_save=merge_saves(host_save,save)
 	if loading_run_save==null:
-		multiplayer.multiplayer_peer=OfflineMultiplayerPeer.new()
+		#multiplayer.multiplayer_peer=OfflineMultiplayerPeer.new()
+		kill_peer()
 		if main_menu!=null and main_menu.menu_controller!=null:
 			if main_menu.menu_controller.currently_processing:
 				await main_menu.menu_controller.done_processing
