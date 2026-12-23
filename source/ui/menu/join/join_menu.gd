@@ -81,7 +81,8 @@ func _on_icon_selector_selected(icon: SelectorIcon) -> void:
 
 func select_character(character:String):
 	SaveManager.get_save_data().selected_character = character
-	%CharacterTitle.key="character/%s/select_title" % character
+	var character_data=CharacterRegistry.get_data(character)
+	%CharacterTitle.key=character_data.get_string("select_title")
 	Game.player_info.character=character
 
 
