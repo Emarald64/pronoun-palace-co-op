@@ -48,7 +48,7 @@ offset_right = 103.0
 offset_bottom = 43.0
 size_flags_horizontal = 0
 script = ExtResource("1_2v5nw")
-color_changing_shadow_cloners = [NodePath("Panel/MarginContainer/PeerDamageIndecator/Control/CharacterIcon/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/HeartSprite/HealthLabel/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/HeartSprite/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/AttackSprite/AttackLabel/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/AttackSprite/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/DefendSprite/DefendLabel/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/DefendSprite/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/Name/ShadowCloner")]
+color_changing_shadow_cloners = [NodePath("Panel/MarginContainer/PeerDamageIndecator/Control/CharacterIcon/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/HeartSprite/HealthLabel/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/HeartSprite/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/AttackSprite/AttackLabel/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/AttackSprite/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/DefendSprite/DefendLabel/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/DefendSprite/ShadowCloner"), NodePath("Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/MarginContainer/Name/ShadowCloner")]
 base_attack_sprite_texture = SubResource("AtlasTexture_a6585")
 shadow_materials = Dictionary[int, Material]({
 0: ExtResource("3_85pwe"),
@@ -88,6 +88,7 @@ theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 2
 
 [node name="PeerDamageIndecator" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=2069571735]
+clip_contents = true
 layout_mode = 2
 theme_override_constants/separation = 3
 
@@ -196,14 +197,18 @@ position = Vector2(2, 2)
 [node name="ShadowCloner" parent="Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/HBoxContainer/DefendSprite" unique_id=1178598485 instance=ExtResource("4_qxdno")]
 position = Vector2(2, 2)
 
-[node name="Name" type="Label" parent="Panel/MarginContainer/PeerDamageIndecator/VBoxContainer" unique_id=940881744]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/PeerDamageIndecator/VBoxContainer" unique_id=1862830422]
+layout_mode = 2
+theme_override_constants/margin_right = 3
+
+[node name="Name" type="Label" parent="Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/MarginContainer" unique_id=940881744]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BoldOutlineLabel"
 text = "Xanderath"
 text_overrun_behavior = 5
 
-[node name="ShadowCloner" parent="Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/Name" unique_id=1064793705 instance=ExtResource("4_qxdno")]
+[node name="ShadowCloner" parent="Panel/MarginContainer/PeerDamageIndecator/VBoxContainer/MarginContainer/Name" unique_id=1064793705 instance=ExtResource("4_qxdno")]
 position = Vector2(2, 2)
 
 [node name="ShadowCloner" type="Node2D" parent="Panel" unique_id=1669253373]
