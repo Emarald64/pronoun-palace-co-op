@@ -46,7 +46,7 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	if Input.is_key_pressed(KEY_R) and candy_round:
-		revive(true)
+		revive()
 	
 	if Input.is_key_pressed(KEY_P):
 		all_players_compleated_floor.emit()
@@ -103,7 +103,8 @@ func player_death():
 	extra_stats.deaths+=1
 	print("I died")
 	tile_board.clear_targets()
-	if not force_candy_round and dead_players.size()+players_compleated_floor.size()+1>=Game.players.size():
+	var debug_candy_round=force_candy_round and (Game.players.size()==1 and Bridge.is_debug_build())
+	if not debug_candy_round and dead_players.size()+players_compleated_floor.size()+1>=Game.players.size():
 		# all players have either completed the floor or died
 		if players_compleated_floor.is_empty():
 			await super()
@@ -111,7 +112,7 @@ func player_death():
 			instant_death_revive()
 	elif enemy.id==Enemies.NOBODY:
 		await super()
-	elif dead_players.size()+1<Game.players.size() or force_candy_round:
+	elif dead_players.size()+1<Game.players.size() or debug_candy_round:
 		candy_round=true
 		
 		# ghost aquired :D
@@ -167,7 +168,6 @@ func revive(end_battle_:=true):
 	#word_builder.submitted_count=0
 	word_builder.update()
 	await tile_board.reroll_board()
-	is_player_turn=true
 	#player.anim_player.clear_queue()
 	if is_player_ghost:
 		player.anim_player.play_backwards("ghost_appear")
