@@ -5,7 +5,7 @@ const ID="co-op"
 #const id=ID
 const NAMESPACE=ID+":"
 const AUTHOR="Xanderath"
-const COOP_VERSION="1.4 - 12/18"
+const COOP_VERSION="1.4.1 - 12/23"
 
 const PEER_SELECTION_TYPE=3
 
@@ -16,7 +16,7 @@ var version_number:String
 
 const intent_icon_path:="res://mods/co-op/arte/intents/"
 
-### Spells
+#region Spells
 const SPELLS:Dictionary[StringName,String]={
 	PARTY_TELEPHONE=NAMESPACE+"party_telephone",
 	POSTAGE_STAMP=NAMESPACE+"postage_stamp",
@@ -132,6 +132,7 @@ const SPELL_CATEGORIES:Dictionary[String,Array]={
 		SPELLS.BUG_SPRAY,
 	]
 }
+#endregion
 
 const STATUS={
 	STAMPED=NAMESPACE+"stamped",
@@ -145,7 +146,6 @@ const TILE_DECOR={
 
 
 #region Intents
-
 const INTENTS:Dictionary[String,String]={
 	SPELL_SWAP=NAMESPACE+"spell_swap",
 	PHONE_A_FRIEND_SEND=NAMESPACE+"send_tiles",
@@ -238,20 +238,6 @@ const CURSES={
 	SHIMMERING="shimmering"
 }
 
-# var unloaded_intents:Array[String]=INTENTS.values()
-
-
-#func _process(_delta: float) -> void:
-	#for intent in unloaded_intents:
-		#var path=intent_icon_path+intent+".png"
-		#var status=ResourceLoader.load_threaded_get_status(path)
-		#if status==ResourceLoader.THREAD_LOAD_LOADED:
-			#CustomIntent.custom_intent_icons[intent]=ResourceLoader.load_threaded_get(path)
-			#unloaded_intents.erase(intent)
-		#elif status!=ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			#push_error("Error threaded loading ",path," code: ",status)
-			#unloaded_intents.erase(intent)
-
 
 func _ready()->void:
 	ProjectSettings.set_setting("application/run/flush_stdout_on_print",true) # not sure if this actually does anything
@@ -280,6 +266,7 @@ func _ready()->void:
 	Steam.initAuthentication()
 	Steam.initRelayNetworkAccess()
 
+	# read command line argument to join a lobby
 	var cmdline_args:=OS.get_cmdline_args()
 	var connect_arg_pos:=cmdline_args.find("+connect_lobby")
 	if connect_arg_pos>=0 and cmdline_args.size()>connect_arg_pos+1:
