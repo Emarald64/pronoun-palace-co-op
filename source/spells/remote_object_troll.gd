@@ -12,7 +12,7 @@ func _use():
 	
 	var old_spells:=spell_container.get_spells()
 	selecting_spell=false
-	var peer_id:int
+	var peer_id
 	#if get_meta("imaginary_shadow",false):
 		#peer_id=rng.spell.pick_random(Game.players.keys())
 	#else:
