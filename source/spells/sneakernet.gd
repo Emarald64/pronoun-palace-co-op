@@ -1,7 +1,7 @@
 extends CoopSpell
 
 func _use():
-	var peer_id:int
+	var peer_id
 	if get_meta("imaginary_shadow",false):
 		var players=Game.players.keys()
 		peer_id=rng.spell.pick_random(players.filter(can_select_player))
