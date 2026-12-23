@@ -2,7 +2,7 @@ extends MenuPanel
 
 @export var lobby:MenuPanel
 var continuing_game:=false
-var steam_networking:=true
+var steam_networking:=false
 var created_icons:=false
 #var upnp:UPNP
 const lobby_type_order=[
@@ -36,16 +36,19 @@ func _on_start_appearing():
 		%VisibilitySelector.set_icons(icons)
 		%VisibilitySelector.selected_index=1
 		created_icons=true
+		
+		if not Bridge.is_debug_build():
+			steam_networking=true
+			%IPTicker.set_pressed_no_signal(false)
+			%SteamTicker.set_pressed_no_signal(true)
+			%IPSettings.hide()
+			%SteamSettings.show()
 	
 	if Bridge.steam_initialized:
 		%Name.placeholder_text=Bridge.get_username(Bridge.own_user_id)
 	else:
 		%Name.placeholder_text="Host"
-		steam_networking=false
-		%IPTicker.set_pressed_no_signal(true)
-		%SteamTicker.set_pressed_no_signal(false)
-		%IPSettings.show()
-		%SteamSettings.hide()
+		
 	
 	if %Name.text.is_empty():
 		Game.player_info.name=%Name.placeholder_text

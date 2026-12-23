@@ -103,19 +103,18 @@ alignment = 1
 [node name="IPTicker" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/NetworkingMethod" index="0" unique_id=768458419]
 unique_name_in_owner = true
 layout_mode = 2
+button_pressed = true
 button_group = SubResource("ButtonGroup_a6585")
 text = "IP"
 
 [node name="SteamTicker" type="CheckBox" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/NetworkingMethod" index="1" unique_id=1783556428]
 unique_name_in_owner = true
 layout_mode = 2
-button_pressed = true
 button_group = SubResource("ButtonGroup_a6585")
 text = "Steam"
 
 [node name="IPSettings" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer" index="5" unique_id=1629222056]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
 [node name="HBoxContainer5" type="HBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/IPSettings" index="0" unique_id=1978642974]
@@ -195,6 +194,7 @@ layout_mode = 2
 
 [node name="SteamSettings" type="VBoxContainer" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer" index="6" unique_id=885009588]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PositionRoot/Panel/MarginContainer/ScrollContainer/VBoxContainer/SteamSettings" index="0" unique_id=38857167]
