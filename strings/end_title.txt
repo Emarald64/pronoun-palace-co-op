@@ -65,8 +65,8 @@
 		:description:
 			Spent only {value time "mm:ss"} deliberating.
 		:limit:
-			# 20 minutes
-			1200000
+			# 25 minutes
+			1500000
 :strawman_taps:
 	:title:
 		Objectum
@@ -102,6 +102,14 @@
 		Card Shark
 	:description:
 		Used {value} suits.
+	:limit:
+		10
+
+:dice_used:
+	:title:
+		Yahtzee
+	:description:
+		Used {value} dice.
 	:limit:
 		10
 
