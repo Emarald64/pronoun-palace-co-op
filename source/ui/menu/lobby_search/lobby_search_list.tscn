@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://bd1kelblt38w4"]
 
 [ext_resource type="PackedScene" uid="uid://c6vvnk61vcc48" path="res://source/ui/menu/generic/big_menu_panel.tscn" id="1_1jk6l"]
+[ext_resource type="Theme" uid="uid://qdmbpmrdx538" path="res://mods/co-op/connection_menu_theme.tres" id="2_kpkhu"]
 [ext_resource type="Script" uid="uid://b3lkh8f5fec2u" path="res://mods/co-op/source/ui/menu/lobby_search/lobby_search_list.gd" id="2_yghdq"]
 [ext_resource type="PackedScene" uid="uid://c5b7lvbrglom8" path="res://source/ui/menu/generic/sectioned_panel.tscn" id="3_v5vwi"]
 
 [node name="LobbySearch" unique_id=1499490309 instance=ExtResource("1_1jk6l")]
+theme = ExtResource("2_kpkhu")
 script = ExtResource("2_yghdq")
 
 [node name="SectionedPanel" parent="PositionRoot/Panel" parent_id_path=PackedInt32Array(1955025572) index="1" unique_id=1400204219 instance=ExtResource("3_v5vwi")]
@@ -21,6 +23,24 @@ size_flags_vertical = 3
 
 [node name="AlternatingPageBox" parent="PositionRoot/Panel/SectionedPanel/PageMask/MarginContainer/LinkedScrollContainer/MarginContainer" parent_id_path=PackedInt32Array(1400204219, 1393533725) index="0" unique_id=1381074398]
 last_panel_must_be_base = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PositionRoot/Panel/SectionedPanel/MainMask/MarginContainer/ScrollContainer/MarginContainer/ContentsBox" parent_id_path=PackedInt32Array(1400204219, 828913805) index="0" unique_id=1630697654 groups=["no_bg_panel"]]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="PositionRoot/Panel/SectionedPanel/MainMask/MarginContainer/ScrollContainer/MarginContainer/ContentsBox/HBoxContainer" index="0" unique_id=2099934202]
+layout_mode = 2
+text = "Enter lobby id:"
+
+[node name="LobbyID" type="LineEdit" parent="PositionRoot/Panel/SectionedPanel/MainMask/MarginContainer/ScrollContainer/MarginContainer/ContentsBox/HBoxContainer" index="1" unique_id=314229838]
+unique_name_in_owner = true
+layout_mode = 2
+max_length = 6
+
+[node name="Button" type="Button" parent="PositionRoot/Panel/SectionedPanel/MainMask/MarginContainer/ScrollContainer/MarginContainer/ContentsBox/HBoxContainer" index="2" unique_id=1363878035]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Join"
 
 [node name="SearchingLobbies" type="Label" parent="PositionRoot/Panel" parent_id_path=PackedInt32Array(1955025572) index="2" unique_id=379000802]
 unique_name_in_owner = true
@@ -56,5 +76,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"MainMenuLabel"
 text = "No Lobbies Found"
+
+[connection signal="text_submitted" from="PositionRoot/Panel/SectionedPanel/MainMask/MarginContainer/ScrollContainer/MarginContainer/ContentsBox/HBoxContainer/LobbyID" to="." method="join_entered_lobby_id" unbinds=1]
+[connection signal="pressed" from="PositionRoot/Panel/SectionedPanel/MainMask/MarginContainer/ScrollContainer/MarginContainer/ContentsBox/HBoxContainer/Button" to="." method="join_entered_lobby_id"]
 
 [editable path="PositionRoot/Panel/SectionedPanel"]

@@ -145,3 +145,9 @@ func initial_refresh():
 		filter_menu.apply_filters()
 	else:
 		filter_menu.set_friends_only(true)
+
+
+func join_entered_lobby_id():
+	var id_text:String=%LobbyID.text
+	var lobby_id=Marshalls.base64_to_raw(id_text).decode_u32(0) | 0x0186000000000000
+	join_lobby(lobby_id)
