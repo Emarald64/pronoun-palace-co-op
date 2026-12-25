@@ -20,7 +20,7 @@ func _on_start_appearing()->void:
 	if Game.steam_lobby_id:
 		var lobby_id_array=PackedByteArray()
 		lobby_id_array.resize(4)
-		lobby_id_array.encode_u64(0,Game.steam_lobby_id&0xFFFFFFFF)
+		lobby_id_array.encode_u32(0,Game.steam_lobby_id&0xFFFFFFFF)
 		%LobbyID.text="Lobby ID: "+Marshalls.raw_to_base64(lobby_id_array)
 		Steam.setLobbyMemberData(Game.steam_lobby_id,"character",Game.player_info.character)
 		Bridge.set_rich_presence_key("steam_player_group",str(Game.steam_lobby_id))

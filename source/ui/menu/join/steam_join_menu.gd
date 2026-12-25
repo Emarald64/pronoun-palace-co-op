@@ -7,7 +7,7 @@ func _on_start_appearing()->void:
 	joining_game=false
 	var lobby_id_array=PackedByteArray()
 	lobby_id_array.resize(4)
-	lobby_id_array.encode_u64(0,Game.steam_lobby_id&0xFFFFFFFF)
+	lobby_id_array.encode_u32(0,Game.steam_lobby_id&0xFFFFFFFF)
 	%LobbyInfo.text="Lobby id: "+Marshalls.raw_to_base64(lobby_id_array)
 	Bridge.set_rich_presence_display("#Custom")
 	Bridge.set_rich_presence_key("custom", StringManager.get_string("mod/co-op/misc/rich_presence/lobby"))
