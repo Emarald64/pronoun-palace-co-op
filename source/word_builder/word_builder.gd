@@ -140,7 +140,7 @@ func send_attack_and_wait()->void:
 		enemy.heal(bite_healing)
 
 func have_all_other_players_submitted()->int:
-	return peer_attacks.keys().all(
+	return Game.players.keys().all(
 		func (player_id)->bool:
 			return peer_attacks[player_id].submitted or player_id in main.dead_players
 	)

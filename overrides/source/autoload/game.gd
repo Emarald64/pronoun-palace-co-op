@@ -1,7 +1,7 @@
 extends "res://source/autoload/game.gd"
 
 var players:Dictionary[int,Dictionary]={}
-var id_remaps:Dictionary[int,int]
+#var id_remaps:Dictionary[int,int]
 var player_info = {
 	name="Client",
 	character="lexicographer",
@@ -79,7 +79,7 @@ func set_difficulty(_difficulty:int):
 @rpc("any_peer","call_local")
 func set_original_id(original_id:int):
 	var id=multiplayer.get_remote_sender_id()
-	id_remaps[original_id]=id
+	#id_remaps[original_id]=id
 	word_builder.others_submitted_words[id]=word_builder.others_submitted_words.get(original_id,PackedStringArray())
 	word_builder.player_total_damage[id]=word_builder.player_total_damage.get(original_id,0)
 	word_builder.others_submitted_words.erase(original_id)
@@ -222,7 +222,7 @@ func register_player(other_player_info)->void:
 	var new_player=id not in players
 	players[id]=other_player_info
 	all_player_names[id]=other_player_info.name
-	id_remaps[id]=id
+	#id_remaps[id]=id
 	print(id, " registered", other_player_info, " new: ",new_player)
 	if new_player:
 		_on_lobby_players_changed()
