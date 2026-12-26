@@ -27,6 +27,8 @@ func setup(id:int)->void:
 	Game.player.selection_finished.connect(stop_selecting)
 	%Name.text=Game.players[id].name
 	peer_id=id
+	if id in Game.main.dead_players:
+		set_dead(true)
 
 
 func update(damage_info:Dictionary):

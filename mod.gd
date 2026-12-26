@@ -298,6 +298,7 @@ func register_callbacks(helper: CallbackHelper) -> void:
 	helper.add_callback(Callbacks.REGISTER_STATUSES.MOD,register_statuses,0)
 	helper.add_callback(Callbacks.REGISTER_TILE_DECOR.MOD,register_tile_decor,0)
 	helper.add_callback(Callbacks.REGISTER_INTENTS.MOD,register_intents,0)
+	helper.add_callback(Callbacks.POST_RUN_STARTED.MAIN,_on_run_start,0)
 
 
 func register_spells():
@@ -325,6 +326,14 @@ func register_intents() -> void:
 	IntentRegistry.register(self, INTENTS.values(), load("res://mods/co-op/source/ui/intents/coop_intent_data.gd"))
 
 
+func _on_run_start(loading_save:bool):
+	if loading_save and Game.player.health<=0:
+		Game.main.candy_round=true
+		Game.main.instant_ghost()
+		Game.main.disable_turn_timer()
+		Game.main.peer_died.rpc()
+
+
 func get_run_save_data() -> Dictionary:
 	var data= {
 		others_submitted_words=Game.word_builder.others_submitted_words,
@@ -333,8 +342,14 @@ func get_run_save_data() -> Dictionary:
 		original_id=Game.main.original_id,
 		all_player_names=Game.all_player_names,
 		
+		bonus_damage=Game.main.word_builder.bonus_damage,
+		heighest_candy_round_value=Game.main.word_builder.heighest_candy_round_value,
+		
 		# summary stats
 		extra_stats=Game.main.extra_stats,
+		
+		new_turn=false, #unused. will be used to recharge spells when loading a save
+		new_battle=false,
 		}
 	if not Game.main.phone_board.is_slid_out:
 		data.phone_board=Game.main.phone_board.get_save_data()

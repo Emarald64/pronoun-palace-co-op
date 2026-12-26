@@ -129,7 +129,9 @@ func merge_saves(host_save:Dictionary,local_save:Dictionary):
 		if local_save.data.run_stats.is_tracking_encounter!=host_save.data.run_stats.is_tracking_encounter \
 		or local_save.data.run_stats.encounter_history.size() != local_save.data.run_stats.encounter_history.size() \
 		or local_save.data.run_stats.encounter_history[-1].turns != local_save.data.run_stats.encounter_history[-1].turns:
-			#difrent turn remove tiles which are removed at the end of the turn
+			#difrent turn 
+			
+			#remove tiles which are removed at the end of the turn
 			print('on diffrent turn')
 			for coord in local_save.data.board.tiles:
 				var tile_save=local_save.data.board.tiles[coord]
@@ -138,6 +140,9 @@ func merge_saves(host_save:Dictionary,local_save:Dictionary):
 						if StatusRegistry.get_data(status).destroy_on_turn_end:
 							tiles_to_remove.append(coord)
 							break 
+			
+			# recharge auto range spells
+			
 			
 			if local_save.data.run_stats.encounter_history.size() != local_save.data.run_stats.encounter_history.size() \
 			and host_save.data.run_stats.is_tracking_encounter:

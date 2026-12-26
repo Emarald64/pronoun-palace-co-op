@@ -142,7 +142,7 @@ func send_attack_and_wait()->void:
 func have_all_other_players_submitted()->int:
 	return Game.players.keys().all(
 		func (player_id)->bool:
-			return peer_attacks[player_id].submitted or player_id in main.dead_players
+			return (player_id in peer_attacks and peer_attacks[player_id].submitted) or player_id in main.dead_players
 	)
 
 func submit_word() -> void :

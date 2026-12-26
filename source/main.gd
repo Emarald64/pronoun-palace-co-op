@@ -98,8 +98,8 @@ func player_death():
 	if candy_round:
 		return 
 	peer_died.rpc()
-	word_builder.peer_attacks.clear()
-	peers_ui.reset_peers()
+	#word_builder.peer_attacks.clear()
+	#peers_ui.reset_peers()
 	extra_stats.deaths+=1
 	print("I died")
 	tile_board.clear_targets()
@@ -152,6 +152,13 @@ func make_player_ghost_after_death():
 	player.anim_player.play("ghost_appear")
 	player.anim_player.queue("ghost_idle")
 	is_player_ghost=true
+
+
+func instant_ghost():
+	player.sprite.sprite.hide()
+	player.anim_player.play("ghost_idle")
+	is_player_ghost=true
+
 
 func revive(end_battle_:=true):
 	assert(candy_round,"tried to revive while not in candy round")
