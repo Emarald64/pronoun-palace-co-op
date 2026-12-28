@@ -19,6 +19,7 @@ func _use():
 	if selection is Tile:
 		await spray_tile(selection)
 	elif selection is int:
+		AudioManager.play_sound(Sounds.SPELLS.SPRAY_SHORT)
 		main.coop_spell_effects.damage_player.rpc_id(selection)
 
 	_post_use()
