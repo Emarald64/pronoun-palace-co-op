@@ -33,6 +33,7 @@ var extra_stats={
 
 @onready var coop_notifications:CoopNotifications=%CoopNotifications
 @onready var coop_spell_effects:CoopSpellEffects=$CoopSpellEffects
+@onready var preview_handler=$PreviewHandler
 @onready var peers_ui=%PeersUI
 @onready var phone_board:TileBoard=%PhoneBoard
 
@@ -263,7 +264,7 @@ func increment_floor():
 
 
 func is_game_actionable(include_spell_select: = false, include_summary_continue: = false, include_tutorial: = false):
-	return (not coop_spell_effects.in_coop_spell_animation or not include_spell_select) and super(include_spell_select,include_summary_continue,include_tutorial)
+	return not coop_spell_effects.in_coop_spell_animation and super(include_spell_select,include_summary_continue,include_tutorial)
 
 
 func load_save_data(run_save):

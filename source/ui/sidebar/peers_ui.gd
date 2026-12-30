@@ -47,8 +47,9 @@ func update_damage_indecator(id:int,data:Dictionary):
 		damage_indecator=DAMAGE_INDECATOR_SCENE.instantiate()
 		damage_indecators[id]=damage_indecator
 		damage_indecator_holder.add_child(damage_indecator)
+		damage_indecator.peers_ui=self
 		damage_indecator.setup(id)
-	damage_indecator.update(data)
+	damage_indecator.update_stats(data)
 	
 	if not disable_sorting:
 		# move damage indecator to match attack
@@ -86,6 +87,10 @@ func stop_selecting():
 	if disable_sorting:
 		sort_peers()
 		disable_sorting=false
+
+func update_all_selecting():
+	for indecator in damage_indecators.values():
+		indecator.update_selecting()
 
 func sort_peers():
 	var sorted_idecators=damage_indecators.values()

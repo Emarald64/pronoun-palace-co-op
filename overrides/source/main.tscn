@@ -8,7 +8,12 @@
 [ext_resource type="PackedScene" uid="uid://d268ojbynpbue" path="res://mods/co-op/source/ui/sidebar/peers_ui.tscn" id="5_2w87v"]
 [ext_resource type="PackedScene" uid="uid://i22cj8xh1npk" path="res://mods/co-op/source/ui/notification/coop_notifications.tscn" id="7_2w87v"]
 [ext_resource type="PackedScene" uid="uid://btuhthp5narxg" path="res://source/ui/menu/buttons/menu_button_right.tscn" id="8_2w87v"]
+[ext_resource type="PackedScene" uid="uid://cutynma5d3spf" path="res://mods/co-op/source/tile/preview_board.tscn" id="8_vyaiy"]
+[ext_resource type="Texture2D" uid="uid://c4yatrg4yh15f" path="res://mods/co-op/arte/ui/phone_board.png" id="9_hor3q"]
 [ext_resource type="Script" uid="uid://rb07pgduhbcu" path="res://mods/co-op/source/coop_spell_effects.gd" id="9_o8jme"]
+[ext_resource type="Script" uid="uid://bkuxusir1pw4m" path="res://source/spell/spell_container.gd" id="9_tpfua"]
+[ext_resource type="Texture2D" uid="uid://ban3f2w2agtx" path="res://mods/co-op/arte/ui/phone_board_inside.png" id="10_s4c6y"]
+[ext_resource type="Script" uid="uid://cc1ap1opway5q" path="res://mods/co-op/source/preview_handler.gd" id="11_tpfua"]
 
 [node name="Main" unique_id=180122661 instance=ExtResource("1_n0165")]
 script = ExtResource("2_8s84c")
@@ -42,6 +47,32 @@ offset_bottom = 122.0
 grow_horizontal = 0
 grow_vertical = 1
 
+[node name="CanvasLayer" type="CanvasLayer" parent="GameUILayer" parent_id_path=PackedInt32Array(1903357470) index="18" unique_id=1699064011]
+
+[node name="PreviewBoard" parent="GameUILayer/CanvasLayer" index="0" unique_id=824057296 instance=ExtResource("8_vyaiy")]
+position = Vector2(240, 169)
+
+[node name="PreviewPhoneBoard" parent="GameUILayer/CanvasLayer" index="1" unique_id=516363371 instance=ExtResource("8_vyaiy")]
+position = Vector2(240, 169)
+
+[node name="Board" parent="GameUILayer/CanvasLayer/PreviewPhoneBoard/BoardPosition" parent_id_path=PackedInt32Array(516363371, 1855108311) index="0" unique_id=629802601]
+texture = ExtResource("9_hor3q")
+
+[node name="PreviewMask" parent="GameUILayer/CanvasLayer/PreviewPhoneBoard/BoardPosition/Board" index="0" unique_id=1392933849]
+visible = false
+
+[node name="TileBox" parent="GameUILayer/CanvasLayer/PreviewPhoneBoard/BoardPosition/Board" index="1" unique_id=1106987208]
+texture = ExtResource("10_s4c6y")
+
+[node name="SpectateWordCenter" type="Marker2D" parent="GameUILayer/CanvasLayer" index="2" unique_id=980768338]
+position = Vector2(240, 58)
+
+[node name="SpectateSpellContainer" type="Marker2D" parent="GameUILayer" parent_id_path=PackedInt32Array(1903357470) index="19" unique_id=459924214]
+unique_name_in_owner = true
+position = Vector2(240, 270)
+script = ExtResource("9_tpfua")
+metadata/_edit_lock_ = true
+
 [node name="FixDesync" parent="MenuLayer/PauseMenu" parent_id_path=PackedInt32Array(574455430) index="1" unique_id=159128984 groups=["multipanel_position_exclude"] instance=ExtResource("8_2w87v")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -55,6 +86,14 @@ use_string_key = false
 [node name="CoopSpellEffects" type="Node" parent="." index="9" unique_id=2116904675]
 script = ExtResource("9_o8jme")
 
+[node name="PreviewHandler" type="Node" parent="." index="10" unique_id=1206544805 node_paths=PackedStringArray("preview_board", "preview_phone_board", "word_center", "preview_spell_container")]
+script = ExtResource("11_tpfua")
+preview_board = NodePath("../GameUILayer/CanvasLayer/PreviewBoard")
+preview_phone_board = NodePath("../GameUILayer/CanvasLayer/PreviewPhoneBoard")
+word_center = NodePath("../GameUILayer/CanvasLayer/SpectateWordCenter")
+preview_spell_container = NodePath("../GameUILayer/SpectateSpellContainer")
+
 [connection signal="pressed" from="MenuLayer/PauseMenu/FixDesync" to="." method="fix_desyncs"]
 
 [editable path="GameUILayer/TileBoard"]
+[editable path="GameUILayer/CanvasLayer/PreviewPhoneBoard"]

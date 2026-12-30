@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://0t2cvqn8tc60"]
+
+[ext_resource type="Script" uid="uid://cnioptctmhie1" path="res://mods/co-op/source/ui/banner/spectate_banner.gd" id="1_wjtro"]
+[ext_resource type="Texture2D" uid="uid://d1hrcojaw1lpk" path="res://mods/co-op/source/ui/character_icon_texture.tres" id="2_wjtro"]
+
+[node name="SpectateBanner" type="HBoxContainer" unique_id=30256751]
+offset_right = 40.0
+offset_bottom = 32.0
+script = ExtResource("1_wjtro")
+
+[node name="Control" type="Control" parent="." unique_id=1276217311]
+custom_minimum_size = Vector2(32, 34)
+layout_mode = 2
+
+[node name="PlayerIcon" type="Sprite2D" parent="Control" unique_id=1538704465]
+unique_name_in_owner = true
+texture = ExtResource("2_wjtro")
+centered = false
+
+[node name="Label" type="Label" parent="." unique_id=570712664]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Spectating {}."
