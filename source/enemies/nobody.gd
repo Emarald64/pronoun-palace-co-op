@@ -668,7 +668,7 @@ func general_attack():
 	print("board size ",tile_board.num_columns,tile_board.num_rows," damage: ",damage,"x",count)
 	for i in count:
 		var continuing=i<count-1
-		hit_player(moves.attack_small.damage,not continuing)
+		hit_player(damage,not continuing)
 		if continuing:
 			await Game.timeout(0.24)
 	#if swap_partner==-1:
